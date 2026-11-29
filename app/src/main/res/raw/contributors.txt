@@ -14,13 +14,13 @@ Silvério Santos
 Katharine Chui / Katie
 Liner Seven
 Fjuro
-mondstern
 IllusiveMan196
+mondstern
 Edgars Andersons
 Joel A
 Максим Горпиніч
-GitSpoon
 Priit Jõerüüt
+GitSpoon
 Altonss
 Michael Moroni
 Eric
@@ -30,21 +30,21 @@ Petr Novák
 laralem
 Vasilis
 Taco
+NooB9496
+delvani
 109247019824
 Milo Ivir
 nadiafekihahmed
 pfaffenrodt
 Aayush Gupta
-NooB9496
+Hosted Weblate user 54392
 Scrambled777
 josé m
-delvani
 Kachelkaiser
 ikanakova
 Nyatsuki
 Jiri Grönroos
 Giovanni Donisi
-Hosted Weblate user 54392
 HudobniVolk
 Warder
 AMIR-G98
@@ -55,17 +55,18 @@ mdvhimself
 Stephan Paternotte
 Feike
 Arno-github
+justcontributor
 Sergio Paredes
-Cliff Heraldo
 Ankit Tiwari
+Cliff Heraldo
+josé m.
+Watchman89
 Jose Delvani
 Robin
 Milan Šalka
-josé m.
 தமிழ்நேரம்
-justcontributor
+ssantos
 huuhaa
-Watchman89
 Skrripy
 Yadav
 Gideon
@@ -75,6 +76,7 @@ JungHee Lee
 pacavarn
 ngocanhtve
 aradxxx
+Sylvain Pichon
 StellarSand
 Quentin PAGÈS
 Projjal Moitra
@@ -84,23 +86,24 @@ e-michalak
 தமிழ் நேரம்
 mrestivill
 hajertabbane
-Denis Shilin
-Renko
-Ricky Tigg
-Robin Liu
-Ziad OUALHADJ
 ezn24
+Ziad OUALHADJ
+Robin Liu
+Ricky Tigg
+Renko
+Denis Shilin
+Damjan Gerl
 しいたけ
 Alexander Ivanov
-Miha Frangež
-stavpup
-ehrt74
-dukezas
-Virginie
-Tim Trek
-Thu-Trang Pham
-Sylvain Pichon
+PRATHAMESH BHAGAT 
 Peter Dave Hello
+Thu-Trang Pham
+Tim Trek
+Virginie
+dukezas
+ehrt74
+stavpup
+Miha Frangež
 Alì Mortacci
 Andre Costa
 Arif Budiman
@@ -114,5 +117,4 @@ Libre
 echo r"0xX4H" | rev
 rudy3
 Michael Gangolf
-PRATHAMESH BHAGAT 
 Thomas Bertels

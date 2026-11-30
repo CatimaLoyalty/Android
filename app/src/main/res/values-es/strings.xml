@@ -127,7 +127,7 @@
     <string name="noBarcodeFound">No se encontró código de barras</string>
     <string name="balanceSentence">Saldo: <xliff:g>%s</xliff:g></string>
     <string name="addFromImage">Selecciona una imagen de la galería</string>
-    <string name="settings_disable_lockscreen_while_viewing_card">Evitar el bloqueo de pantalla</string>
+    <string name="settings_disable_lockscreen_while_viewing_card">Mostrar sobre la pantalla de bloqueo</string>
     <string name="settings_keep_screen_on">Mantener pantalla encendida</string>
     <plurals name="selectedCardCount">
         <item quantity="one"><xliff:g>%d</xliff:g> seleccionada</item>
@@ -234,12 +234,12 @@
     <string name="permissionReadCardsDescription">lea sus tarjetas Catima y todos sus detalles, incluyendo notas e imágenes</string>
     <string name="settings_allow_content_provider_read_title">Sincronizar con Gadgetbridge</string>
     <string name="settings_display_barcode_max_brightness_summary">Necesario para que funcione en algunos escáneres</string>
-    <string name="settings_keep_screen_on_summary">Deshabilita el tiempo de espera de la pantalla mientras se ve una tarjeta</string>
+    <string name="settings_keep_screen_on_summary">Extiende el tiempo de espera de la pantalla mientras se ve una tarjeta</string>
     <string name="settings_allow_content_provider_read_summary">Permite a la app Gadgetbridge sincronizar tus tarjetas con los relojes soportados</string>
     <string name="settings_oled_dark_summary">Reduce el uso de batería en pantallas OLED</string>
     <string name="settings_category_title_cards">Vista de tarjeta</string>
     <string name="settings_category_title_general">General</string>
-    <string name="settings_disable_lockscreen_while_viewing_card_summary">Deshabilita el bloqueo de pantalla mientras se ve una tarjeta</string>
+    <string name="settings_disable_lockscreen_while_viewing_card_summary">Omitir el bloqueo de pantalla mientras se ve una tarjeta</string>
     <string name="settings_category_title_privacy">Privacidad</string>
     <string name="view_online">Ver en línea</string>
     <string name="show_archived_cards">Mostrar las tarjetas archivadas</string>
@@ -355,4 +355,5 @@
     <string name="wear_bt_failed_foreground_notification_title">Fallo al iniciar el servicio de sincronización de Wear OS</string>
     <string name="wear_bt_critical_error_channel_name">Error crítico de sincronización con Wear OS</string>
     <string name="android_blocked_startup">Android ha bloqueado el arranque del servicio Wear OS</string>
+    <string name="view_more">Ver más</string>
 </resources>

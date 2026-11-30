@@ -11,6 +11,7 @@ Con esta herramienta esencial para llevar a diario (EDC), puedes sustituir el pl
 - Importa tarjetas y códigos de archivos, Catima, FidMe, Loyalty Card Keychain, Stocard y Voucher Vault.
 - Haz una copia de seguridad de todas tus tarjetas y transfiérelas a un nuevo dispositivo si lo deseas.
 - Comparte cupones, ofertas exclusivas, códigos promocionales o tarjetas y códigos utilizando cualquier aplicación.
+- Sincroniza con smartwatches Gadgetbridge o Wear OS compatibles.
 - Tema oscuro y opciones de accesibilidad para usuarios con problemas de visión.
 - Hecho para todos por la comunidad del software libre.
 - Traducciones localizadas a mano para más de 40 idiomas.

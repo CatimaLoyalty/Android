@@ -1,4 +1,4 @@
 - Mejora del apoyo a la gestión de grupos
-- Soporte imágenes de recorte
-- Fijar la pérdida de datos de imagen al guardar después de girar en la vista de edición
+- Soporte para recorte de imágenes
+- Corregir la pérdida de datos de imagen al guardar después de girar en la vista de edición
 - Capacidad para establecer una imagen personalizada como icono de tarjeta

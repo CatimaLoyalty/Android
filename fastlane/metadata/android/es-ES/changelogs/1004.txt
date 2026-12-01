@@ -1,0 +1,3 @@
+- Corrige el widget de la lista que no se actualiza al abrir una tarjeta de la misma
+- Corrige fallos ocasionales en la apertura de archivos pkpass/pdf desde ubicaciones de red
+- Corrige el bloqueo en la sincronización de Wear OS cuando Bluetooth está deshabilitado

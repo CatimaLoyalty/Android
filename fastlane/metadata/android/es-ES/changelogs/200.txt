@@ -1,0 +1,1 @@
+- Lanzamiento inicial de la aplicación complementaria para Wear OS

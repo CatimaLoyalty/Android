@@ -1,0 +1,4 @@
+- Añadir barra de desplazamiento a la lista de tarjetas
+- Añadir pantalla de inicio
+- Arreglar algunos problemas de relleno (padding)
+- Eliminar el valor del código de barras de la vista de la tarjeta

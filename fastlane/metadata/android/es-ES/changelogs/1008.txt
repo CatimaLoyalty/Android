@@ -1,0 +1,3 @@
+- Objetivo Android 17
+- Enviar nota de tarjeta, origen válido y caducidad a través del servidor Bluetooth
+- Notificar al proveedor de contenido sobre el cambio de tarjeta (permite a Gadgetbridge notar instantáneamente los cambios de tarjeta)

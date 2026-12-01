@@ -1,0 +1,2 @@
+- Añade un servidor Bluetooth para el soporte de aplicaciones complementarias de Wear OS
+- Elimina el registro de cambios integrado

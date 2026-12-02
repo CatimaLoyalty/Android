@@ -1,0 +1,3 @@
+- Iniciar la sincronización de Wear OS si está activado al activar Bluetooth
+- Limitar el tiempo adicional de pantalla encendida mientras ve una tarjeta a 5 minutos para evitar el sobrecalentamiento
+- Evitar el recuadro de la cámara en la vista de pantalla completa

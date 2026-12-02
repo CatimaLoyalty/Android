@@ -1,0 +1,1 @@
+- Corregir el bloqueo en el widget de lista para algunos usuarios de Android 17

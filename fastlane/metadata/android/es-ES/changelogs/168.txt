@@ -1,0 +1,1 @@
+- Añadir opción para abrir la imagen en el visor de imágenes interno en la galería

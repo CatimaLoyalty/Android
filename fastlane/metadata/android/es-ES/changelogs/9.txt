@@ -1,3 +1,7 @@
-El "Locker" parte del nombre no fue intuitivo. Para ayudar remedio esto un icono de aplicación nuevo estuvo creado por betsythefc qué mejor representa el propósito de la aplicación: para almacenar cartas de lealtad qué uso barcodes. Junto con este icono nuevo el nombre de la aplicación ha sido cambiado a "Carta de Lealtad Keychain".
+La parte "Locker" del nombre no era intuitiva. Para remediar esto, betsythefc creó un nuevo icono que representa mejor el propósito de la aplicación: almacenar tarjetas de fidelidad que usan códigos de barras. Junto con este nuevo icono el nombre de la aplicación se ha cambiado a "Cartera para tarjetas".
 
-Mejoras de/características adicionales:
+Mejoras/características adicionales:
+
+- Importación/Exportación de tarjetas más flexible (pull #76).
+- Traducción al lituano(pull #62).
+- Traducción al francés(pull #80).

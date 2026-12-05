@@ -1,22 +1,23 @@
-Smetti di cercare le carte fedeltà di plastica, ogni volta che devi pagare.
+Smetti di cercare le carte fedeltà di plastica quando paghi in negozio o online.
 <b>Scansiona i codici a barre sul tuo dispositivo usando la sua fotocamera e dimentica le carte.</b>
 
 Non usare più il portafoglio o tienilo ultraleggero solo per le cose che contano.
 
 Questo strumento essenziale per la quotidianità permette di sostituire la plastica inutile con i contanti.
 
-- Evita di essere spiati necessita di pochissimi permessi. Non richiede nessun accesso a Internet e non ha nessuna pubblicità.
+- Evita di essere spiato grazie a pochissimi permessi. Nessun accesso a Internet e nessuna pubblicità.
 - Aggiungi carte o codici con nomi e colori personalizzabili.
-- Inserisci manualmente il codice se non c'è un codice a barre da memorizzare o non può viene scansito.
-- Importa carte fedeltà e codici da files, Catima, FidMe, Loyalty Card Keychain, Stocard e Voucher Vault.
-- Fai un backup di tutte le tue carte e trasferiscile su un altro telefono, se vuoi.
+- Inserisci manualmente il codice se non c'è un codice a barre da memorizzare o se non può essere usato.
+- Importa carte e codici da file, Catima, FidMe, Loyalty Card Keychain e Voucher Vault.
+- Fai un backup di tutte le tue carte e trasferiscile su un nuovo dispositivo, se vuoi.
 - Condividi coupon, offerte esclusive, codici promozionali o carte e codici utilizzando qualsiasi app.
+- Sincronizza con gli smartwatch Gadgetbridge o Wear OS supportati.
 - Tema scuro e opzioni di accessibilità per gli utenti con problemi di vista.
 - Fatto per tutti dalla comunità del software libero.
 - Traduzioni localizzate a mano per 40+ lingue.
 - Gratis, supportato dai contributi della comunità.
 - Usa l'app, studiala, cambiala e condividila come vuoi; <i>con tutti</i>.
-- Non solo un software libero ed open source. <i>Copylefted</i> software libero (GPLv3+).
+- Non solo software libero / open source. Gestione delle carte con software libero <i>copyleft</i> (GPLv3+).
 
-Semplifica la tua vita e gli acquisti e non perdere mai più una ricevuta cartacea, una carta regalo o un biglietto aereo
+Semplifica la tua vita e gli acquisti e non perdere mai più una ricevuta cartacea, una carta regalo o un biglietto aereo.
 Porta con te tutti i tuoi premi e bonus e risparmia mentre vai.

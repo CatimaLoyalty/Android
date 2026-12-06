@@ -1,0 +1,3 @@
+- Corretto il mancato aggiornamento del widget elenco quando si apre una carta da esso
+- Corretti gli errori occasionali nell'apertura di file pkpass/pdf da percorsi di rete
+- Corretto l'arresto anomalo nella sincronizzazione Wear OS con il Bluetooth disattivato

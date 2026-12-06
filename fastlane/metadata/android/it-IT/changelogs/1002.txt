@@ -1,0 +1,2 @@
+- Aggiunto un server Bluetooth per il supporto all'app complementare per Wear OS
+- Rimosso il CHANGELOG incorporato

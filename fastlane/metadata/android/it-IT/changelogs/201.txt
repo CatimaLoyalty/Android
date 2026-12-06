@@ -1,0 +1,4 @@
+- Aggiunta la barra di scorrimento all'elenco delle carte
+- Aggiunta la schermata di avvio
+- Corretti alcuni problemi di spaziatura
+- Rimosso il valore del codice a barre dalla visualizzazione della carta

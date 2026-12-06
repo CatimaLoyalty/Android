@@ -339,4 +339,5 @@
     <string name="wear_bt_failed_foreground_notification_title">Khởi động dịch vụ đồng bộ Wear OS thất bại</string>
     <string name="wear_bt_critical_error_channel_name">Lỗi nghiêm trọng đồng bộ Wear OS</string>
     <string name="android_blocked_startup">Android chặn khởi động dịch vụ Wear OS</string>
+    <string name="view_more">Xem thêm</string>
 </resources>

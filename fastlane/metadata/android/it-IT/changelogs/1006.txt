@@ -1,0 +1,3 @@
+- Avviata la sincronizzazione Wear OS, se abilitata, all'attivazione del Bluetooth
+- Limitato a 5 minuti il tempo extra di schermo acceso durante la visualizzazione di una carta, per evitare il surriscaldamento
+- Evitato il margine per la fotocamera nella visualizzazione a schermo intero

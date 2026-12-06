@@ -347,4 +347,5 @@
     <string name="settings_category_title_smartwatch">Stöd för smartklockor</string>
     <string name="wear_bt_failed_foreground_notification_title">Kunde inte starta synkroniseringstjänsten för Wear OS</string>
     <string name="android_blocked_startup">Android blockerade starten av Wear OS-tjänsten</string>
+    <string name="view_more">Visa mer</string>
 </resources>

@@ -1,0 +1,2 @@
+- Compatibilità con Android 17
+- Aggiunta la possibilità di scorrere verso l'alto nella schermata della carta per mostrarne i dettagli

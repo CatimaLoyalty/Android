@@ -83,7 +83,7 @@
     <string name="action_display_options">Tùy chỉnh hiển thị</string>
     <string name="settings_display_barcode_max_brightness_summary">Cần thiết để một vài máy quét có thể hoạt động</string>
     <plurals name="deleteCardsTitle">
-        <item quantity="other">Xóa <xliff:g>%d</xliff:g> thẻ</item>
+        <item quantity="one">Xóa <xliff:g>%d</xliff:g> thẻ</item>
     </plurals>
     <string name="starImage">Ngôi sao ưa thích</string>
     <string name="settings_oled_dark_summary">Tiết kiệm pin khi dùng màn hình OLED</string>
@@ -126,7 +126,7 @@
     <string name="editGroup">Sửa nhóm: <xliff:g>%s</xliff:g></string>
     <string name="noGroups">Bấm vào dấu cộng + để thêm nhóm cho việc phân loại</string>
     <plurals name="groupCardCountWithArchived">
-        <item quantity="other"><xliff:g>%1$d</xliff:g> thẻ (lưu trữ <xliff:g id="archivedCount">%2$d</xliff:g>)</item>
+        <item quantity="one"><xliff:g>%1$d</xliff:g> thẻ (lưu trữ <xliff:g id="archivedCount">%2$d</xliff:g>)</item>
     </plurals>
     <string name="importExport">Nhập/Xuất dữ liệu</string>
     <string name="settings_disable_lockscreen_while_viewing_card">Hiển thị trên màn hình khoá</string>
@@ -184,7 +184,7 @@
     <string name="photos">Ảnh</string>
     <string name="storageReadPermissionRequired">Tác vụ này cần được cấp quyền đọc bộ nhớ…</string>
     <plurals name="deleteCardsConfirmation">
-        <item quantity="other">Xóa hẳn <xliff:g>%d</xliff:g> thẻ này chứ\?</item>
+        <item quantity="one">Xóa hẳn <xliff:g>%d</xliff:g> thẻ này chứ?</item>
     </plurals>
     <string name="noGroupCards">Nhóm này đang trống</string>
     <string name="exportPassword">Đặt mật khẩu để bảo vệ dữ liệu xuất ra (tùy chọn)</string>
@@ -213,16 +213,16 @@
     <string name="share">Chia sẻ</string>
     <string name="nextCard">Kế tiếp</string>
     <plurals name="groupCardCount">
-        <item quantity="other"><xliff:g>%d</xliff:g> thẻ</item>
+        <item quantity="one"><xliff:g>%d</xliff:g> thẻ</item>
     </plurals>
     <plurals name="selectedCardCount">
-        <item quantity="other"><xliff:g>%d</xliff:g> đã được chọn</item>
+        <item quantity="one"><xliff:g>%d</xliff:g> đã được chọn</item>
     </plurals>
     <string name="version_history">Lịch sử phiên bản</string>
     <string name="note">Ghi chú</string>
     <string name="importCatimaMessage">Chọn tập tin được xuất từ Catima để nhập liệu.\nTạo tập tin từ menu Nhập/Xuất dữ liệu ở ứng dụng Catima khác và bấm Xuất dữ liệu.</string>
     <plurals name="balancePoints">
-        <item quantity="other"><xliff:g>%s</xliff:g> điểm</item>
+        <item quantity="one"><xliff:g>%s</xliff:g> điểm</item>
     </plurals>
     <string name="importFidmeMessage">Chọn tập tin được xuất từ FidMe để nhập liệu, sau đó chọn thủ công loại mã vạch. \nTạo tập tin này bằng cách vào tài khoản FidMe, chọn Data Protection, rồi bấm Extract my data.</string>
     <string name="action_add">Thêm</string>
@@ -309,13 +309,13 @@
     <string name="settings_wear_sync_devices_summary">Quản lý các thiết bị được phép đồng bộ qua Bluetooth</string>
     <string name="settings_wear_sync_no_devices">Không có thiết bị được cho phép</string>
     <plurals name="settings_wear_sync_devices_summary_count">
-        <item quantity="other"><xliff:g>%d</xliff:g> thiết bị được cho phép</item>
+        <item quantity="one"><xliff:g>%d</xliff:g> thiết bị được cho phép</item>
     </plurals>
     <string name="settings_wear_sync_blocked_devices">Các thiết bị Wear OS bị chặn</string>
     <string name="settings_wear_sync_blocked_devices_summary">Quản lý các thiết bị Wear OS bị chặn</string>
     <string name="settings_wear_sync_no_blocked_devices">Không có thiết bị đã chặn</string>
     <plurals name="settings_wear_sync_blocked_devices_summary_count">
-        <item quantity="other"><xliff:g>%d</xliff:g> thiết bị đã chặn</item>
+        <item quantity="one"><xliff:g>%d</xliff:g> thiết bị đã chặn</item>
     </plurals>
     <string name="settings_wear_sync_unpair_title">Xoá thiết bị?</string>
     <string name="settings_wear_sync_unpair_message">Xoá <xliff:g>%1$s</xliff:g> khỏi Catima? Thiết bị sẽ không thể đồng bộ các thẻ của bạn nữa.</string>

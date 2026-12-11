@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.net.Uri;
 
 import com.google.zxing.BarcodeFormat;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -42,7 +43,7 @@ public class ImportURITest {
         // Generate card
         Date date = new Date();
 
-        DBHelper.insertLoyaltyCard(mDatabase, activity, "store", "This note contains evil symbols like & and = that will break the parser if not escaped right $#!%()*+;:á", date, date, new BigDecimal("100"), null, BarcodeFormat.UPC_E.toString(), BarcodeFormat.UPC_A.toString(), CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, Color.BLACK, 1, null,0);
+        DBHelper.insertLoyaltyCard(mDatabase, activity, "store", "This note contains evil symbols like & and = that will break the parser if not escaped right $#!%()*+;:á", date, date, new BigDecimal("100"), null, BarcodeFormat.UPC_E.toString(), BarcodeFormat.UPC_A.toString(), CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, null, Color.BLACK, 1, null,0);
 
         // Get card
         LoyaltyCard card = DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 1);
@@ -73,7 +74,7 @@ public class ImportURITest {
     @Test
     public void ensureNoCrashOnMissingHeaderFields() throws InvalidObjectException, UnsupportedEncodingException {
         // Generate card
-        DBHelper.insertLoyaltyCard(mDatabase, activity, "store", "note", null, null, new BigDecimal("10.00"), Currency.getInstance("EUR"), BarcodeFormat.UPC_A.toString(), null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.ISO_8859_1, null, 0, null,0);
+        DBHelper.insertLoyaltyCard(mDatabase, activity, "store", "note", null, null, new BigDecimal("10.00"), Currency.getInstance("EUR"), BarcodeFormat.UPC_A.toString(), null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.ISO_8859_1, null, null, 0, null,0);
 
         // Get card
         LoyaltyCard card = DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 1);
@@ -104,7 +105,7 @@ public class ImportURITest {
     @Test
     public void parseWithTrailingSlash() throws InvalidObjectException, UnsupportedEncodingException {
         // Generate card
-        DBHelper.insertLoyaltyCard(mDatabase, activity, "store", "note", null, null, new BigDecimal("10.00"), Currency.getInstance("EUR"), BarcodeFormat.UPC_A.toString(), null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, null, 0, null,0);
+        DBHelper.insertLoyaltyCard(mDatabase, activity, "store", "note", null, null, new BigDecimal("10.00"), Currency.getInstance("EUR"), BarcodeFormat.UPC_A.toString(), null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, null, null, 0, null,0);
 
         // Get card
         LoyaltyCard card = DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 1);
@@ -131,6 +132,24 @@ public class ImportURITest {
         // No export of starStatus for export URL foreseen therefore 0 will be imported
         assertEquals(0, parsedCard.starStatus);
         assertEquals(0, parsedCard.archiveStatus);
+    }
+
+    @Test
+    public void barcodeErrorCorrectionLevel() throws InvalidObjectException, UnsupportedEncodingException {
+        DBHelper.insertLoyaltyCard(mDatabase, activity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.ISO_8859_1, ErrorCorrectionLevel.M, null, 0, null, 0);
+        LoyaltyCard card = DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 1);
+
+        assertEquals(ErrorCorrectionLevel.M, importURIHelper.parse(importURIHelper.toUri(card)).barcodeErrorCorrectionLevel);
+
+        // Old URLs have no error correction level, invalid or non-QR values must be ignored
+        assertNull(importURIHelper.parse(Uri.parse("https://catima.app/share#store%3Dstore%26note%3Dnote%26cardid%3D12345%26barcodetype%3DQR_CODE")).barcodeErrorCorrectionLevel);
+        assertNull(importURIHelper.parse(Uri.parse("https://catima.app/share#store%3Dstore%26note%3Dnote%26cardid%3D12345%26barcodetype%3DQR_CODE%26barcodeerrorcorrectionlevel%3DX")).barcodeErrorCorrectionLevel);
+        assertNull(importURIHelper.parse(Uri.parse("https://catima.app/share#store%3Dstore%26note%3Dnote%26cardid%3D12345%26barcodetype%3DAZTEC%26barcodeerrorcorrectionlevel%3DH")).barcodeErrorCorrectionLevel);
+        // Values are URL encoded twice, so %2548 is H
+        assertEquals(ErrorCorrectionLevel.H, importURIHelper.parse(Uri.parse("https://catima.app/share#store%3Dstore%26note%3Dnote%26cardid%3D12345%26barcodetype%3DQR_CODE%26barcodeerrorcorrectionlevel%3D%2548")).barcodeErrorCorrectionLevel);
+        // Malformed escaping in this optional field must not break the import
+        assertNull(importURIHelper.parse(Uri.parse("https://catima.app/share#store%3Dstore%26note%3Dnote%26cardid%3D12345%26barcodetype%3DQR_CODE%26barcodeerrorcorrectionlevel%3D%25ZZ")).barcodeErrorCorrectionLevel);
+        assertNull(importURIHelper.parse(Uri.parse("https://catima.app/share#store%3Dstore%26note%3Dnote%26cardid%3D12345%26barcodetype%3DQR_CODE%26barcodeerrorcorrectionlevel%3D%25")).barcodeErrorCorrectionLevel);
     }
 
     @Test

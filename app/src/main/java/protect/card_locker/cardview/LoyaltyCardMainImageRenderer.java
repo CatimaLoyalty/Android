@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import java.nio.charset.Charset;
 
@@ -35,6 +36,7 @@ final class LoyaltyCardMainImageRenderer {
             Bitmap backImageBitmap,
             CatimaBarcode format,
             Charset barcodeEncoding,
+            ErrorCorrectionLevel barcodeErrorCorrectionLevel,
             String cardIdString,
             String barcodeIdString,
             ImageView barcodeRenderTarget,
@@ -69,6 +71,7 @@ final class LoyaltyCardMainImageRenderer {
                         cardIdString,
                         format,
                         barcodeEncoding,
+                        barcodeErrorCorrectionLevel,
                         !isFullscreen,
                         isFullscreen
                 );
@@ -79,6 +82,7 @@ final class LoyaltyCardMainImageRenderer {
                         cardIdString,
                         format,
                         barcodeEncoding,
+                        barcodeErrorCorrectionLevel,
                         !isFullscreen,
                         isFullscreen
                 );
@@ -125,6 +129,7 @@ final class LoyaltyCardMainImageRenderer {
             String cardIdString,
             CatimaBarcode format,
             Charset barcodeEncoding,
+            ErrorCorrectionLevel barcodeErrorCorrectionLevel,
             boolean addPadding,
             boolean isFullscreen
     ) {
@@ -144,6 +149,7 @@ final class LoyaltyCardMainImageRenderer {
                                 cardIdString,
                                 format,
                                 barcodeEncoding,
+                                barcodeErrorCorrectionLevel,
                                 addPadding,
                                 isFullscreen
                         );
@@ -157,6 +163,7 @@ final class LoyaltyCardMainImageRenderer {
             String cardIdString,
             CatimaBarcode format,
             Charset barcodeEncoding,
+            ErrorCorrectionLevel barcodeErrorCorrectionLevel,
             boolean addPadding,
             boolean isFullscreen
     ) {
@@ -172,6 +179,7 @@ final class LoyaltyCardMainImageRenderer {
                 barcodeIdString != null ? barcodeIdString : cardIdString,
                 format,
                 barcodeEncoding,
+                barcodeErrorCorrectionLevel,
                 null,
                 false,
                 barcodeCallback,

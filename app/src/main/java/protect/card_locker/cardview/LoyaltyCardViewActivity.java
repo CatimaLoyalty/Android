@@ -43,6 +43,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
@@ -78,6 +79,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     String barcodeIdString;
     CatimaBarcode format;
     Charset barcodeEncoding;
+    ErrorCorrectionLevel barcodeErrorCorrectionLevel;
 
     Bitmap frontImageBitmap;
     Bitmap backImageBitmap;
@@ -578,6 +580,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         cardIdString = loyaltyCard.cardId;
         barcodeIdString = loyaltyCard.barcodeId;
         barcodeEncoding = loyaltyCard.barcodeEncoding;
+        barcodeErrorCorrectionLevel = loyaltyCard.barcodeErrorCorrectionLevel;
         binding.mainImageDescription.setText(loyaltyCard.cardId);
     }
 
@@ -712,6 +715,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 backImageBitmap,
                 format,
                 barcodeEncoding,
+                barcodeErrorCorrectionLevel,
                 cardIdString,
                 barcodeIdString,
                 barcodeRenderTarget,

@@ -138,6 +138,7 @@ class PkpassParser(context: Context, uri: Uri?) {
             barcodeId,
             barcodeType,
             barcodeEncoding,
+            null,
             headerColor,
             starStatus,
             lastUsed,

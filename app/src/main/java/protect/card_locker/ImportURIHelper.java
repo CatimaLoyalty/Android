@@ -6,6 +6,8 @@ import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+
 import java.io.InvalidObjectException;
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
@@ -29,6 +31,7 @@ public class ImportURIHelper {
     private static final String BARCODE_ID = DBHelper.LoyaltyCardDbIds.BARCODE_ID;
     private static final String BARCODE_TYPE = DBHelper.LoyaltyCardDbIds.BARCODE_TYPE;
     private static final String BARCODE_ENCODING = DBHelper.LoyaltyCardDbIds.BARCODE_ENCODING;
+    private static final String BARCODE_ERROR_CORRECTION_LEVEL = DBHelper.LoyaltyCardDbIds.BARCODE_ERROR_CORRECTION_LEVEL;
     private static final String HEADER_COLOR = DBHelper.LoyaltyCardDbIds.HEADER_COLOR;
 
     private final Context context;
@@ -91,7 +94,14 @@ public class ImportURIHelper {
             if (fragment != null) {
                 for (String fragmentPart : fragment.split("&")) {
                     String[] fragmentData = fragmentPart.split("=", 2);
-                    kv.put(fragmentData[0], URLDecoder.decode(fragmentData[1], StandardCharsets.UTF_8.name()));
+                    try {
+                        kv.put(fragmentData[0], URLDecoder.decode(fragmentData[1], StandardCharsets.UTF_8.name()));
+                    } catch (IllegalArgumentException e) {
+                        // A malformed optional error correction level is just an unknown level
+                        if (!fragmentData[0].equals(BARCODE_ERROR_CORRECTION_LEVEL)) {
+                            throw e;
+                        }
+                    }
                 }
             }
 
@@ -112,6 +122,8 @@ public class ImportURIHelper {
             if (unparsedBarcodeEncoding != null && !unparsedBarcodeEncoding.equals("")) {
                 barcodeEncoding = Charset.forName(unparsedBarcodeEncoding);
             }
+
+            ErrorCorrectionLevel barcodeErrorCorrectionLevel = Utils.parseErrorCorrectionLevel(barcodeType, kv.get(BARCODE_ERROR_CORRECTION_LEVEL));
 
             String unparsedBalance = kv.get(BALANCE);
             if (unparsedBalance != null && !unparsedBalance.equals("")) {
@@ -147,6 +159,7 @@ public class ImportURIHelper {
                     barcodeId,
                     barcodeType,
                     barcodeEncoding,
+                    barcodeErrorCorrectionLevel,
                     headerColor,
                     0,
                     Utils.getUnixTime(),
@@ -207,6 +220,9 @@ public class ImportURIHelper {
             fragment = appendFragment(fragment, BARCODE_TYPE, loyaltyCard.barcodeType.name());
         }
         fragment = appendFragment(fragment, BARCODE_ENCODING, loyaltyCard.barcodeEncoding.name());
+        if (loyaltyCard.barcodeErrorCorrectionLevel != null) {
+            fragment = appendFragment(fragment, BARCODE_ERROR_CORRECTION_LEVEL, loyaltyCard.barcodeErrorCorrectionLevel.name());
+        }
         if (loyaltyCard.headerColor != null) {
             fragment = appendFragment(fragment, HEADER_COLOR, loyaltyCard.headerColor.toString());
         }

@@ -1,23 +1,23 @@
 Koniec z szukaniem plastikowych kart lojalnościowych przy kasie w sklepie stacjonarnym lub internetowym.
 <b>Skanuj kody kreskowe za pomocą aparatu w swoim urządzeniu i zapomnij o kartach.</b>
 
-Zostaw portfel w domu lub zabierz ze sobą tylko najpotrzebniejsze rzeczy.
+Zostaw portfel w domu lub zabierz ze sobą tylko to, co niezbędne.
 
-Dzięki temu niezbędnemu narzędziu do codziennego użytku (EDC) możesz zastąpić bezużyteczny plastik gotówką.
+Dzięki temu niezbędnemu narzędziu do codziennego noszenia (EDC) możesz zastąpić bezużyteczny plastik gotówką.
 
 - Unikaj inwigilacji dzięki minimalnej liczbie uprawnień. Brak dostępu do Internetu i brak reklam.
-- Dodawaj karty lub kody wraz z nazwami i dostosowywalnymi kolorami.
+- Dodawaj karty lub kody wraz z nazwami i dostosowywanymi kolorami.
 - Ręczne wprowadzanie kodu, jeśli nie ma kodu kreskowego do zapisania lub nie można go użyć.
 - Importuj karty i kody z plików, aplikacji Catima, FidMe, Loyalty Card Keychain i Voucher Vault.
 - Twórz kopie zapasowe wszystkich swoich kart i przenoś je na nowe urządzenie, jeśli chcesz.
 - Udostępniaj kupony, ekskluzywne oferty, kody promocyjne lub karty i kody za pomocą dowolnej aplikacji.
 - Synchronizuj z obsługiwanymi smartwatchami Gadgetbridge lub Wear OS.
 - Ciemny motyw i opcje ułatwień dostępu dla użytkowników z wadami wzroku.
-- Stworzona dla wszystkich przez społeczność wolnego oprogramowania.
+- Stworzone dla wszystkich przez społeczność wolnego oprogramowania.
 - Ręcznie przygotowane tłumaczenia na ponad 40 języków.
-- Bezpłatna, wspierana przez datki społeczności.
+- Bezpłatne, wspierane przez datki społeczności.
 - Korzystaj, studiuj, modyfikuj i udostępniaj aplikację według własnego uznania; <i>z zachowaniem wszystkich</i>.
 - To nie tylko wolne oprogramowanie / oprogramowanie open source. <i>Oprogramowanie wolne z licencją copyleft</i> (GPLv3+) do zarządzania kartami.
 
-Uprość swoje życie i zakupy – już nigdy nie zgubisz papierowego paragonu, karty podarunkowej do wykorzystania w sklepie ani biletu lotniczego.
+Uprość swoje życie i zakupy oraz nigdy więcej nie zgub papierowego paragonu, karty podarunkowej do płatności w sklepie ani biletu lotniczego.
 Zabierz ze sobą wszystkie swoje nagrody i bonusy oraz oszczędzaj na bieżąco.

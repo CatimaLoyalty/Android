@@ -18,7 +18,7 @@
     <string name="exportFailedTitle">Falha na exportação</string>
     <string name="exportFailed">Não foi possível exportar</string>
     <string name="cameraPermissionDeniedTitle">Não foi possível acessar a câmera</string>
-    <string name="importOptionFilesystemButton">A partir do Sistema de Arquivos</string>
+    <string name="importOptionFilesystemButton">Do sistema de ficheiros</string>
     <string name="about">Sobre</string>
     <string name="settings_display_barcode_max_brightness">Iluminar a tela</string>
     <string name="settings_display_barcode_max_brightness_summary">Necessário para alguns scanners funcionarem</string>
@@ -84,8 +84,8 @@
     <string name="permissionReadCardsDescription">ler seus cartões Catima e todos os seus detalhes, incluindo notas e imagens</string>
     <string name="noCameraPermissionDirectToSystemSetting">Para ler códigos de barras, Catima precisará de acesso à sua câmera. Toque aqui para alterar suas configurações de permissão.</string>
     <string name="exportOptionExplanation">Os dados serão gravados em um local de sua escolha</string>
-    <string name="importOptionFilesystemTitle">Importar dos seus arquivos</string>
-    <string name="importOptionFilesystemExplanation">Escolha um arquivo específico nos seus arquivos</string>
+    <string name="importOptionFilesystemTitle">Importar do sistema de ficheiros</string>
+    <string name="importOptionFilesystemExplanation">Escolha um ficheiro específico do sistema de ficheiros</string>
     <string name="app_copyright_fmt" tools:ignore="PluralsCandidate">Copyright © 2019–<xliff:g>%d</xliff:g> Sylvia van Os e contribuidores</string>
     <string name="app_copyright_short">Copyright © Sylvia van Os e contribuidores</string>
     <string name="app_copyright_old">Baseado no Loyalty Card Keychain \ncopyright © 2016–2020 Branden Archer</string>
@@ -124,7 +124,7 @@
     </plurals>
     <string name="group_name_already_in_use">Nome do grupo já em uso</string>
     <string name="group_name_is_empty">O nome do grupo não pode estar vazio</string>
-    <string name="failedOpeningFileManager">Falha ao abrir o gerenciador de arquivos</string>
+    <string name="failedOpeningFileManager">Falha ao abrir o gestor de ficheiros</string>
     <string name="moveUp">Mover para cima</string>
     <string name="moveDown">Mover para baixo</string>
     <string name="leaveWithoutSaveTitle">Sair</string>
@@ -157,7 +157,7 @@
     <string name="importCatima">Importar do Catima</string>
     <string name="importCatimaMessage">Selecione o arquivo exportado do Catima para importação. \nFaça isso a partir do menu \"Importar/Exportar\" em outro aplicativo Catima tocando em Exportar.</string>
     <string name="importFidme">Importar de FidMe</string>
-    <string name="importFidmeMessage">Selecione o arquivo exportado do FidMe para importação e em seguida selecione o tipo de código de barras manualmente. \nCrie-o pelo seu perfil no FidMe escolhendo \"Proteção de Dados\" (Data Protection) e então tocando em \"Extrair meus dados\".</string>
+    <string name="importFidmeMessage">Selecione o seu ficheiro exportado do FidMe a importae e depois selecione manualmente os tipos de código de barras. \nCrie-o no seu perfil do FidMe a escolher a opção \"Proteção de dados\" e depois pressionar \"Extrair os meus dados\".</string>
     <string name="importLoyaltyCardKeychain">Importar do Loyalty Card Keychain</string>
     <string name="importLoyaltyCardKeychainMessage">Selecione o arquivo exportado do Loyalty Card Keychain, para importação. \nFaça isso a partir do menu \"Importar/Exportar\" no Loyalty Card Keychain tocando em Exportar.</string>
     <string name="importVoucherVault">Importar de Cofre de Vouchers</string>
@@ -193,7 +193,7 @@
     <string name="sort">Ordenar</string>
     <string name="showMoreInfo">Mostrar informações</string>
     <string name="updateBalance">Atualizar saldo</string>
-    <string name="failedToRetrieveImageFile">Falha ao recuperar o arquivo de imagem</string>
+    <string name="failedToRetrieveImageFile">Falha ao recuperar o ficheiro de imagem</string>
     <string name="sort_by_name">Nome</string>
     <string name="sort_by_most_recently_used">Usado mais recentemente</string>
     <string name="sort_by_valid_from">Válido a partir de</string>
@@ -273,9 +273,9 @@
     <string name="spend">Gastar</string>
     <string name="receive">Receber</string>
     <string name="amountParsingFailed">Quantidade inválida</string>
-    <string name="addFromPdfFile">Selecionar arquivo PDF</string>
-    <string name="errorReadingFile">Não foi possível fazer a leitura do arquivo</string>
-    <string name="failedLaunchingFileManager">Não foi possível encontrar um gerenciador de arquivos compatível</string>
+    <string name="addFromPdfFile">Selecionar um ficheiro PDF</string>
+    <string name="errorReadingFile">Não foi possível ler o ficheiro</string>
+    <string name="failedLaunchingFileManager">Não foi possível encontrar um gestor de ficheiros apoiado</string>
     <string name="multipleBarcodesFoundPleaseChooseOne">Qual dos códigos de barras encontrados você quer usar?</string>
     <string name="pageWithNumber">Página <xliff:g>%d</xliff:g></string>
     <string name="noCameraFoundGuideText">Seu dispositivo parece não ter uma câmera. Se tiver, tente reiniciar o dispositivo. Caso contrário, tente usar o botão \"Mais opções\" abaixo para adicionar um código de barras manualmente.</string>
@@ -283,8 +283,8 @@
     <string name="exportCancelled">Exportação cancelada</string>
     <string name="useFrontImage">Usar imagem frontal</string>
     <string name="useBackImage">Usar imagem traseira</string>
-    <string name="addFromPkpass">Selecionar um arquivo do gerenciador de senhas (.pkpass / .pkpasses)</string>
-    <string name="unsupportedFile">Este arquivo não é suportado</string>
+    <string name="addFromPkpass">Selecionar um ficheiro Passbook (.pkpass / .pkpasses)</string>
+    <string name="unsupportedFile">Este ficheiro não é suportado</string>
     <string name="generic_error_please_retry">Algo deu errado</string>
     <string name="setBarcodeWidth">Definir largura do código de barras</string>
     <string name="width">Largura</string>

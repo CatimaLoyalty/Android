@@ -261,4 +261,11 @@
     <string name="view_online">Ver Online</string>
     <string name="action_more_options">Más Opciones</string>
     <string name="settings_disable_nfc_while_viewing_card">Pause NFC</string>
+    <string name="settings_disable_nfc_while_viewing_card_summary">Pausa el NFC para evitar pagos sin contacto al mostrar una tarjeta</string>
+    <string name="sort_by_most_recently_added">Agregados recientemente</string>
+    <plurals name="groupCardCountWithArchived">
+        <item quantity="one"><xliff:g>%1$d</xliff:g> tarjeta (<xliff:g id="archivedCount">%2$d</xliff:g> archivadas)</item>
+        <item quantity="many"><xliff:g>%1$d</xliff:g> tarjetas (<xliff:g id="archivedCount">%2$d</xliff:g> archivadas)</item>
+        <item quantity="other"><xliff:g>%1$d</xliff:g> tarjetas (<xliff:g id="archivedCount">%2$d</xliff:g> archivadas)</item>
+    </plurals>
 </resources>

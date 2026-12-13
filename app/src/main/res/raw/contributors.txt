@@ -16,11 +16,11 @@ Liner Seven
 Fjuro
 IllusiveMan196
 mondstern
+Sylvain Pichon
 Edgars Andersons
 Joel A
 Максим Горпиніч
 Priit Jõerüüt
-GitSpoon
 Altonss
 Michael Moroni
 Eric
@@ -47,9 +47,9 @@ Jiri Grönroos
 Giovanni Donisi
 HudobniVolk
 Warder
-AMIR-G98
-Traductor
 Balázs Meskó
+Traductor
+AMIR-G98
 Samantaz Fox
 mdvhimself
 Stephan Paternotte
@@ -57,15 +57,15 @@ Feike
 Arno-github
 justcontributor
 Sergio Paredes
-Ankit Tiwari
 Cliff Heraldo
+Ankit Tiwari
 josé m.
 Watchman89
 Jose Delvani
 Robin
+ssantos
 Milan Šalka
 தமிழ்நேரம்
-ssantos
 huuhaa
 Skrripy
 Yadav
@@ -76,7 +76,6 @@ JungHee Lee
 pacavarn
 ngocanhtve
 aradxxx
-Sylvain Pichon
 StellarSand
 Quentin PAGÈS
 Projjal Moitra

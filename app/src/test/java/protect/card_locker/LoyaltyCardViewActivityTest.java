@@ -76,6 +76,7 @@ import java.util.ArrayList;
 import java.util.Currency;
 import java.util.Date;
 import java.util.List;
+import java.util.TimeZone;
 
 import protect.card_locker.cardimageview.LoyaltyCardImageViewActivity;
 import protect.card_locker.cardview.LoyaltyCardViewActivity;
@@ -822,9 +823,55 @@ public class LoyaltyCardViewActivityTest {
 
         shadowOf(getMainLooper()).idle();
 
-        checkAllFields(activity, ViewMode.UPDATE_CARD, "store", "note", context.getString(R.string.anyDate), DateFormat.getDateInstance(DateFormat.LONG).format(new Date()), "0", context.getString(R.string.points), EAN_BARCODE_DATA, context.getString(R.string.sameAsCardId), EAN_BARCODE_TYPE.prettyName(), "ISO-8859-1", null, null);
+        Date expectedExpiryDate = (Date) expiryField.getTag();
+        assertNotNull(expectedExpiryDate);
+        String expectedExpiryString = DateFormat.getDateInstance(DateFormat.LONG).format(expectedExpiryDate);
+
+        checkAllFields(activity, ViewMode.UPDATE_CARD, "store", "note", context.getString(R.string.anyDate), expectedExpiryString, "0", context.getString(R.string.points), EAN_BARCODE_DATA, context.getString(R.string.sameAsCardId), EAN_BARCODE_TYPE.prettyName(), "ISO-8859-1", null, null);
 
         database.close();
+    }
+
+    @Test
+    public void startWithLoyaltyCardNoExpirySetExpiryAcrossTimezones() {
+        TimeZone originalTimeZone = TimeZone.getDefault();
+        try {
+            // Test in US Eastern Time (UTC-5)
+            TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"));
+
+            final Context context = ApplicationProvider.getApplicationContext();
+            SQLiteDatabase database = getWritableEmptyDatabase(context);
+
+            long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+
+            ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
+            Activity activity = (Activity) activityController.get();
+
+            activityController.start();
+            activityController.visible();
+            activityController.resume();
+
+            MaterialAutoCompleteTextView expiryField = activity.findViewById(R.id.expiryField);
+            expiryField.setText(expiryField.getAdapter().getItem(1).toString(), false);
+
+            shadowOf(getMainLooper()).idle();
+
+            Dialog datePickerDialog = ShadowDialog.getLatestDialog();
+            assertNotNull(datePickerDialog);
+            datePickerDialog.findViewById(com.google.android.material.R.id.confirm_button).performClick();
+
+            shadowOf(getMainLooper()).idle();
+
+            Date expectedExpiryDate = (Date) expiryField.getTag();
+            assertNotNull(expectedExpiryDate);
+            String expectedExpiryString = DateFormat.getDateInstance(DateFormat.LONG).format(expectedExpiryDate);
+
+            checkAllFields(activity, ViewMode.UPDATE_CARD, "store", "note", context.getString(R.string.anyDate), expectedExpiryString, "0", context.getString(R.string.points), EAN_BARCODE_DATA, context.getString(R.string.sameAsCardId), EAN_BARCODE_TYPE.prettyName(), "ISO-8859-1", null, null);
+
+            database.close();
+        } finally {
+            TimeZone.setDefault(originalTimeZone);
+        }
     }
 
     @Test

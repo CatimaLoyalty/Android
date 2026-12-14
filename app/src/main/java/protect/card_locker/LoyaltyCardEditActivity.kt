@@ -75,6 +75,7 @@ import java.util.Calendar
 import java.util.Currency
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     BarcodeImageWriterResultCallback,
@@ -1293,15 +1294,13 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 .setEnd(endDate)
                 .build()
 
-        // Use the selected date as the default date in the picker
-        val calendar = Calendar.getInstance()
-        if (selectedDate != null) {
-            calendar.setTime(selectedDate)
-        }
+        // Use the selected date as the default date in the picker, or today's local date
+        // setSelection sets the selection in UTC milliseconds.
+        val initialSelectionUtc = localDateToUtcMillis(selectedDate ?: Date())
 
         val materialDatePicker =
             MaterialDatePicker.Builder.datePicker()
-                .setSelection(calendar.getTimeInMillis())
+                .setSelection(initialSelectionUtc)
                 .setCalendarConstraints(calendarConstraints)
                 .build()
 
@@ -1328,17 +1327,20 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         @Suppress("UNCHECKED_CAST") val fragment =
             supportFragmentManager.findFragmentByTag(PICK_DATE_REQUEST_KEY) as? MaterialDatePicker<Long>
 
-        fragment?.addOnPositiveButtonClickListener(MaterialPickerOnPositiveButtonClickListener { selection: Long? ->
+        fragment?.addOnPositiveButtonClickListener(MaterialPickerOnPositiveButtonClickListener { selectionUtc ->
             val args = Bundle()
-            args.putLong(NEWLY_PICKED_DATE_ARGUMENT_KEY, selection!!)
+
+            //MaterialDatePicker returns selections in UTC milliseconds.
+            // The selection represents the UTC timestamp at midnight (00:00:00 UTC) of the selected calendar date
+            args.putLong(NEWLY_PICKED_DATE_ARGUMENT_KEY, selectionUtc)
             supportFragmentManager.setFragmentResult(PICK_DATE_REQUEST_KEY, args)
         })
 
         supportFragmentManager.setFragmentResultListener(
             PICK_DATE_REQUEST_KEY, this
         ) { _, result ->
-            val selection = result.getLong(NEWLY_PICKED_DATE_ARGUMENT_KEY)
-            val newDate = Date(selection)
+            val selectionUtc = result.getLong(NEWLY_PICKED_DATE_ARGUMENT_KEY)
+            val newDate = utcMillisToLocalDate(selectionUtc)
 
             val tempLoyaltyCardField =
                 viewModel!!.tempLoyaltyCardField
@@ -1786,6 +1788,32 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                     DateFormat.getDateInstance(DateFormat.LONG).format(date)
                 }
             )
+        }
+
+        private fun localDateToUtcMillis(date: Date): Long {
+            val localCal = Calendar.getInstance().apply { time = date }
+            return Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                clear()
+                set(
+                    localCal[Calendar.YEAR],
+                    localCal[Calendar.MONTH],
+                    localCal[Calendar.DAY_OF_MONTH]
+                )
+            }.timeInMillis
+        }
+
+        private fun utcMillisToLocalDate(utcMillis: Long): Date {
+            val utcCalendar = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                timeInMillis = utcMillis
+            }
+            return Calendar.getInstance().apply {
+                clear()
+                set(
+                    utcCalendar[Calendar.YEAR],
+                    utcCalendar[Calendar.MONTH],
+                    utcCalendar[Calendar.DAY_OF_MONTH]
+                )
+            }.time
         }
     }
 }

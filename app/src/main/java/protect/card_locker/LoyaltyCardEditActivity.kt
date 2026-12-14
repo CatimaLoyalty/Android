@@ -81,8 +81,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     BarcodeImageWriterResultCallback,
     ColorPickerDialogListener {
 
-    //TODO this should be lateinit var. Deferring until tests are migrated to Kotlin
-    @JvmField var viewModel: LoyaltyCardEditActivityViewModel? = null
+    val viewModel: LoyaltyCardEditActivityViewModel by lazy {
+        ViewModelProvider(this)[LoyaltyCardEditActivityViewModel::class.java]
+    }
     private lateinit var binding: LoyaltyCardEditActivityBinding
 
     private lateinit var database: SQLiteDatabase
@@ -92,7 +93,13 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     private var onResuming = false
     private var onRestoring = false
 
-    @JvmField var confirmExitDialog: AlertDialog? = null
+    val confirmExitDialog: AlertDialog by lazy {
+        MaterialAlertDialogBuilder(this).setTitle(R.string.leaveWithoutSaveTitle)
+            .setMessage(R.string.leaveWithoutSaveConfirmation)
+            .setPositiveButton(R.string.confirm) { _, _ -> finish() }
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+    }
 
     private val currencies = mutableMapOf<String, Currency>()
     private val currencySymbols = mutableMapOf<String, String>()
@@ -107,106 +114,106 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     }
 
     private fun setLoyaltyCardStore(store: String) {
-        viewModel!!.loyaltyCard.setStore(store)
+        viewModel.loyaltyCard.setStore(store)
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardNote(note: String) {
-        viewModel!!.loyaltyCard.setNote(note)
+        viewModel.loyaltyCard.setNote(note)
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     fun setLoyaltyCardValidFrom(validFrom: Date?) {
-        viewModel!!.loyaltyCard.setValidFrom(validFrom)
+        viewModel.loyaltyCard.setValidFrom(validFrom)
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     fun setLoyaltyCardExpiry(expiry: Date?) {
-        viewModel!!.loyaltyCard.setExpiry(expiry)
+        viewModel.loyaltyCard.setExpiry(expiry)
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardBalanceType(balanceType: Currency?) {
-        viewModel!!.loyaltyCard.setBalanceType(balanceType)
+        viewModel.loyaltyCard.setBalanceType(balanceType)
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardBalance(balance: BigDecimal) {
-        viewModel!!.loyaltyCard.setBalance(balance)
+        viewModel.loyaltyCard.setBalance(balance)
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardCardId(cardId: String) {
-        viewModel!!.loyaltyCard.setCardId(cardId)
+        viewModel.loyaltyCard.setCardId(cardId)
 
         generateBarcode()
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardBarcodeId(barcodeId: String?) {
-        viewModel!!.loyaltyCard.setBarcodeId(barcodeId)
+        viewModel.loyaltyCard.setBarcodeId(barcodeId)
 
         generateBarcode()
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardBarcodeType(barcodeType: CatimaBarcode?) {
-        viewModel!!.loyaltyCard.setBarcodeType(barcodeType)
+        viewModel.loyaltyCard.setBarcodeType(barcodeType)
 
         generateBarcode()
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardBarcodeEncoding(barcodeEncoding: Charset) {
-        viewModel!!.loyaltyCard.setBarcodeEncoding(barcodeEncoding)
+        viewModel.loyaltyCard.setBarcodeEncoding(barcodeEncoding)
 
         generateBarcode()
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     private fun setLoyaltyCardHeaderColor(headerColor: Int?) {
-        viewModel!!.loyaltyCard.setHeaderColor(headerColor)
+        viewModel.loyaltyCard.setHeaderColor(headerColor)
 
-        viewModel!!.hasChanged = true
+        viewModel.hasChanged = true
     }
 
     /* Extract intent fields and return if code should keep running */
     private fun extractIntentFields(intent: Intent): Boolean {
         val b = intent.extras
 
-        viewModel!!.addGroup = b?.getString(BUNDLE_ADDGROUP)
-        viewModel!!.openSetIconMenu = b?.getBoolean(BUNDLE_OPEN_SET_ICON_MENU, false) ?: false
+        viewModel.addGroup = b?.getString(BUNDLE_ADDGROUP)
+        viewModel.openSetIconMenu = b?.getBoolean(BUNDLE_OPEN_SET_ICON_MENU, false) ?: false
 
-        viewModel!!.loyaltyCardId = b?.getInt(BUNDLE_ID) ?: 0
-        viewModel!!.updateLoyaltyCard = b?.getBoolean(BUNDLE_UPDATE, false) ?: false
-        viewModel!!.duplicateFromLoyaltyCardId = b?.getBoolean(BUNDLE_DUPLICATE_ID, false) ?: false
-        viewModel!!.importLoyaltyCardUri = intent.data
+        viewModel.loyaltyCardId = b?.getInt(BUNDLE_ID) ?: 0
+        viewModel.updateLoyaltyCard = b?.getBoolean(BUNDLE_UPDATE, false) ?: false
+        viewModel.duplicateFromLoyaltyCardId = b?.getBoolean(BUNDLE_DUPLICATE_ID, false) ?: false
+        viewModel.importLoyaltyCardUri = intent.data
 
-        val importLoyaltyCardUri = viewModel!!.importLoyaltyCardUri
+        val importLoyaltyCardUri = viewModel.importLoyaltyCardUri
 
         // If we have to import a loyalty card, do so
-        if (viewModel!!.updateLoyaltyCard || viewModel!!.duplicateFromLoyaltyCardId) { // Retrieve from database
-            val loyaltyCard = DBHelper.getLoyaltyCard(this, database, viewModel!!.loyaltyCardId)
+        if (viewModel.updateLoyaltyCard || viewModel.duplicateFromLoyaltyCardId) { // Retrieve from database
+            val loyaltyCard = DBHelper.getLoyaltyCard(this, database, viewModel.loyaltyCardId)
             if (loyaltyCard == null) {
-                Log.w(TAG, "Could not lookup loyalty card ${viewModel!!.loyaltyCardId}")
+                Log.w(TAG, "Could not lookup loyalty card ${viewModel.loyaltyCardId}")
                 Toast.makeText(this, R.string.noCardExistsError, Toast.LENGTH_LONG).show()
                 finish()
                 return false
             }
-            viewModel!!.loyaltyCard = loyaltyCard
+            viewModel.loyaltyCard = loyaltyCard
         } else if (importLoyaltyCardUri != null) { // Load from URI
             try {
-                viewModel!!.loyaltyCard = ImportURIHelper(this).parse(importLoyaltyCardUri)
+                viewModel.loyaltyCard = ImportURIHelper(this).parse(importLoyaltyCardUri)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed parsing import URI $importLoyaltyCardUri", e)
                 Toast.makeText(this, R.string.failedParsingImportUriError, Toast.LENGTH_LONG).show()
@@ -217,12 +224,12 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         // If the intent contains any loyalty card fields, override those fields in our current temp card
         if (b != null) {
-            viewModel!!.loyaltyCard.updateFromBundle(b, false)
+            viewModel.loyaltyCard.updateFromBundle(b, false)
         }
 
         Log.d(
             TAG,
-            "Edit activity: id=${viewModel!!.loyaltyCardId}, updateLoyaltyCard=${viewModel!!.updateLoyaltyCard}"
+            "Edit activity: id=${viewModel.loyaltyCardId}, updateLoyaltyCard=${viewModel.updateLoyaltyCard}"
         )
 
         return true
@@ -273,9 +280,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 return@registerForActivityResult
             }
 
-            viewModel!!.loyaltyCard.updateFromBundle(resultIntentBundle, false)
+            viewModel.loyaltyCard.updateFromBundle(resultIntentBundle, false)
             generateBarcode()
-            viewModel!!.hasChanged = true
+            viewModel.hasChanged = true
         }
     }
 
@@ -330,9 +337,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                     }
                 }
                 Log.d(
-                    "cropper", "requestedImageType: ${viewModel!!.requestedImageType}"
+                    "cropper", "requestedImageType: ${viewModel.requestedImageType}"
                 )
-                viewModel!!.hasChanged = true
+                viewModel.hasChanged = true
             }
 
             UCrop.RESULT_ERROR -> {
@@ -355,17 +362,15 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         setContentView(binding.getRoot())
         Utils.applyWindowInsetsAndFabOffset(binding.getRoot(), binding.fabSave)
 
-        viewModel = ViewModelProvider(this)[LoyaltyCardEditActivityViewModel::class.java]
-
         setSupportActionBar(binding.toolbar)
         enableToolbarBackButton()
 
         database = DBHelper(this).writableDatabase
 
-        if (!viewModel!!.initialized) {
+        if (!viewModel.initialized) {
             if (!extractIntentFields(intent)) return
 
-            viewModel!!.initialized = true
+            viewModel.initialized = true
         }
 
         for (currency in Currency.getAvailableCurrencies()) {
@@ -414,10 +419,10 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
             setLoyaltyCardBalanceType(currency)
 
-            if (viewModel!!.loyaltyCard.balance != null && !onResuming && !onRestoring) {
+            if (viewModel.loyaltyCard.balance != null && !onResuming && !onRestoring) {
                 binding.balanceField.setText(
                     Utils.formatBalanceWithoutCurrencySymbol(
-                        viewModel!!.loyaltyCard.balance, currency
+                        viewModel.loyaltyCard.balance, currency
                     )
                 )
             }
@@ -464,7 +469,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
                 binding.balanceField.setText(
                     Utils.formatBalanceWithoutCurrencySymbol(
-                        viewModel!!.loyaltyCard.balance, viewModel!!.loyaltyCard.balanceType
+                        viewModel.loyaltyCard.balance, viewModel.loyaltyCard.balanceType
                     )
                 )
             }
@@ -473,8 +478,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         binding.balanceField.doOnTextChanged { text, _, _, _ ->
             if (onResuming || onRestoring) return@doOnTextChanged
             try {
-                val balance =
-                    Utils.parseBalance(text.toString(), viewModel!!.loyaltyCard.balanceType)
+                val balance = Utils.parseBalance(text.toString(), viewModel.loyaltyCard.balanceType)
                 setLoyaltyCardBalance(balance)
                 binding.balanceField.error = null
                 validBalance = true
@@ -490,7 +494,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 if (tempStoredOldBarcodeValue == null) { // We changed the card ID, save the current barcode ID in a temp
                     // variable and make sure to ask the user later if they also want to
                     // update the barcode ID
-                    if (viewModel!!.loyaltyCard.barcodeId != null) { // If it is not set to "same as Card ID", save as tempStoredOldBarcodeValue
+                    if (viewModel.loyaltyCard.barcodeId != null) { // If it is not set to "same as Card ID", save as tempStoredOldBarcodeValue
                         tempStoredOldBarcodeValue = binding.barcodeIdField.text.toString()
                     }
                 }
@@ -545,8 +549,8 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
                         input.setLayoutParams(params)
                         container.addView(input)
-                        if (viewModel!!.loyaltyCard.barcodeId != null) {
-                            input.setText(viewModel!!.loyaltyCard.barcodeId)
+                        if (viewModel.loyaltyCard.barcodeId != null) {
+                            input.setText(viewModel.loyaltyCard.barcodeId)
                         }
 
                         //Clicking any dialog button automatically dismisses the dialog right after running its
@@ -637,7 +641,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         binding.tabs.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
-                viewModel!!.tabIndex = tab.position
+                viewModel.tabIndex = tab.position
                 showPart(tab.text.toString())
             }
 
@@ -645,12 +649,12 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
-                viewModel!!.tabIndex = tab.position
+                viewModel.tabIndex = tab.position
                 showPart(tab.text.toString())
             }
         })
 
-        selectTab(viewModel!!.tabIndex)
+        selectTab(viewModel.tabIndex)
 
         onBackPressedDispatcher.addCallback {
             askBeforeQuitIfChanged()
@@ -666,7 +670,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
     private fun selectTab(index: Int) {
         binding.tabs.selectTab(binding.tabs.getTabAt(index))
-        viewModel!!.tabIndex = index
+        viewModel.tabIndex = index
     }
 
     // ucrop 2.2.6 initial aspect ratio is glitched when 0x0 is used as the initial ratio option
@@ -728,19 +732,19 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     }
 
     private fun requestedFrontImage(): Boolean {
-        val requestedImageType = viewModel!!.requestedImageType
+        val requestedImageType = viewModel.requestedImageType
 
         return requestedImageType == Utils.CARD_IMAGE_FROM_CAMERA_FRONT || requestedImageType == Utils.CARD_IMAGE_FROM_FILE_FRONT
     }
 
     private fun requestedBackImage(): Boolean {
-        val requestedImageType = viewModel!!.requestedImageType
+        val requestedImageType = viewModel.requestedImageType
 
         return requestedImageType == Utils.CARD_IMAGE_FROM_CAMERA_BACK || requestedImageType == Utils.CARD_IMAGE_FROM_FILE_BACK
     }
 
     private fun requestedIcon(): Boolean {
-        val requestedImageType = viewModel!!.requestedImageType
+        val requestedImageType = viewModel.requestedImageType
 
         return requestedImageType == Utils.CARD_IMAGE_FROM_CAMERA_ICON || requestedImageType == Utils.CARD_IMAGE_FROM_FILE_ICON
     }
@@ -749,50 +753,50 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     override fun onResume() {
         super.onResume()
 
-        Log.i(TAG, "To view card: ${viewModel!!.loyaltyCardId}")
+        Log.i(TAG, "To view card: ${viewModel.loyaltyCardId}")
 
         onResuming = true
 
         setTitle(
-            if (viewModel!!.updateLoyaltyCard) R.string.editCardTitle else R.string.addCardTitle
+            if (viewModel.updateLoyaltyCard) R.string.editCardTitle else R.string.addCardTitle
         )
 
-        val hadChanges = viewModel!!.hasChanged
+        val hadChanges = viewModel.hasChanged
 
-        binding.storeNameEdit.setText(viewModel!!.loyaltyCard.store)
-        binding.noteEdit.setText(viewModel!!.loyaltyCard.note)
+        binding.storeNameEdit.setText(viewModel.loyaltyCard.store)
+        binding.noteEdit.setText(viewModel.loyaltyCard.note)
         formatDateField(
             context = this,
             textField = binding.validFromField,
-            date = viewModel!!.loyaltyCard.validFrom
+            date = viewModel.loyaltyCard.validFrom
         )
         formatDateField(
-            context = this, textField = binding.expiryField, date = viewModel!!.loyaltyCard.expiry
+            context = this, textField = binding.expiryField, date = viewModel.loyaltyCard.expiry
         )
-        binding.cardIdView.setText(viewModel!!.loyaltyCard.cardId)
-        val barcodeId = viewModel!!.loyaltyCard.barcodeId
+        binding.cardIdView.setText(viewModel.loyaltyCard.cardId)
+        val barcodeId = viewModel.loyaltyCard.barcodeId
         binding.barcodeIdField.setText(
             if (!barcodeId.isNullOrEmpty()) barcodeId else getString(
                 R.string.sameAsCardId
             )
         )
-        val barcodeType = viewModel!!.loyaltyCard.barcodeType
+        val barcodeType = viewModel.loyaltyCard.barcodeType
         binding.barcodeTypeField.setText(
             if (barcodeType != null) barcodeType.prettyName() else getString(
                 R.string.noBarcode
             )
         )
-        val barcodeEncoding = viewModel!!.loyaltyCard.barcodeEncoding
+        val barcodeEncoding = viewModel.loyaltyCard.barcodeEncoding
         binding.barcodeEncodingField.setText(barcodeEncoding.name())
 
         // We set the balance here (with onResuming/onRestoring == true) to prevent formatBalanceCurrencyField() from setting it (via onTextChanged),
         // which can cause issues when switching locale because it parses the balance and e.g. the decimal separator may have changed.
-        formatBalanceCurrencyField(viewModel!!.loyaltyCard.balanceType)
-        val balance = viewModel!!.loyaltyCard.balance ?: BigDecimal("0")
+        formatBalanceCurrencyField(viewModel.loyaltyCard.balanceType)
+        val balance = viewModel.loyaltyCard.balance ?: BigDecimal("0")
         setLoyaltyCardBalance(balance)
         binding.balanceField.setText(
             Utils.formatBalanceWithoutCurrencySymbol(
-                viewModel!!.loyaltyCard.balance, viewModel!!.loyaltyCard.balanceType
+                viewModel.loyaltyCard.balance, viewModel.loyaltyCard.balanceType
             )
         )
         validBalance = true
@@ -801,8 +805,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         if (binding.groupChips.isEmpty()) {
             val existingGroups = DBHelper.getGroups(database)
 
-            val loyaltyCardGroups =
-                DBHelper.getLoyaltyCardGroups(database, viewModel!!.loyaltyCardId)
+            val loyaltyCardGroups = DBHelper.getLoyaltyCardGroups(database, viewModel.loyaltyCardId)
 
             binding.groupChips.isVisible = existingGroups.isNotEmpty()
 
@@ -815,42 +818,42 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 chip.tag = group
 
                 chip.isChecked =
-                    (group._id == viewModel!!.addGroup) || loyaltyCardGroups.any { it._id == group._id }
+                    (group._id == viewModel.addGroup) || loyaltyCardGroups.any { it._id == group._id }
 
                 chip.setOnCheckedChangeListener { _, _ ->
-                    viewModel!!.hasChanged = true
+                    viewModel.hasChanged = true
                 }
 
                 binding.groupChips.addView(chip)
             }
         }
 
-        if (viewModel!!.loyaltyCard.headerColor == null) { // If name is set, pick color relevant for name. Otherwise pick randomly
+        if (viewModel.loyaltyCard.headerColor == null) { // If name is set, pick color relevant for name. Otherwise pick randomly
             setLoyaltyCardHeaderColor(
-                if (viewModel!!.loyaltyCard.store.isEmpty()) Utils.getRandomHeaderColor(
+                if (viewModel.loyaltyCard.store.isEmpty()) Utils.getRandomHeaderColor(
                     this
-                ) else Utils.getHeaderColor(this, viewModel!!.loyaltyCard)
+                ) else Utils.getHeaderColor(this, viewModel.loyaltyCard)
             )
         }
 
-        setThumbnailImage(viewModel!!.loyaltyCard.getImageThumbnail(this))
+        setThumbnailImage(viewModel.loyaltyCard.getImageThumbnail(this))
         setCardImage(
             ImageLocationType.front,
             binding.frontImage,
-            viewModel!!.loyaltyCard.getImageFront(this),
+            viewModel.loyaltyCard.getImageFront(this),
             true
         )
         setCardImage(
             ImageLocationType.back,
             binding.backImage,
-            viewModel!!.loyaltyCard.getImageBack(this),
+            viewModel.loyaltyCard.getImageBack(this),
             true
         )
 
         // Initialization has finished
         if (!initDone) {
             initDone = true
-            viewModel!!.hasChanged = hadChanges
+            viewModel.hasChanged = hadChanges
         }
 
         generateBarcode()
@@ -871,7 +874,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         generateIcon(binding.storeNameEdit.text.toString().trim())
 
-        val headerColor = viewModel!!.loyaltyCard.headerColor
+        val headerColor = viewModel.loyaltyCard.headerColor
         if (headerColor != null) {
             binding.thumbnail.setOnClickListener(::chooseCardImage)
             binding.thumbnailEditIcon.setBackgroundColor(if (needsDarkForeground(headerColor)) Color.BLACK else Color.WHITE)
@@ -883,8 +886,8 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         // Fake click on the edit icon to cause the set icon option to pop up if the icon was
         // long-pressed in the view activity
-        if (viewModel!!.openSetIconMenu) {
-            viewModel!!.openSetIconMenu = false
+        if (viewModel.openSetIconMenu) {
+            viewModel.openSetIconMenu = false
             binding.thumbnail.callOnClick()
         }
     }
@@ -894,7 +897,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         if (bitmap != null) {
             val headerColor = Utils.getHeaderColorFromImage(
-                bitmap, Utils.getHeaderColor(this, viewModel!!.loyaltyCard)
+                bitmap, Utils.getHeaderColor(this, viewModel.loyaltyCard)
             )
 
             setLoyaltyCardHeaderColor(headerColor)
@@ -906,7 +909,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         } else {
             generateIcon(binding.storeNameEdit.text.toString().trim { it <= ' ' })
 
-            val headerColor = viewModel!!.loyaltyCard.headerColor
+            val headerColor = viewModel.loyaltyCard.headerColor
 
             if (headerColor != null) {
                 binding.thumbnailEditIcon.setBackgroundColor(if (needsDarkForeground(headerColor)) Color.BLACK else Color.WHITE)
@@ -921,7 +924,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         bitmap: Bitmap?,
         applyFallback: Boolean
     ) {
-        with(viewModel!!.loyaltyCard) {
+        with(viewModel.loyaltyCard) {
             when (imageLocationType) {
                 ImageLocationType.icon -> setImageThumbnail(bitmap, null)
                 ImageLocationType.front -> setImageFront(bitmap, null)
@@ -1070,26 +1073,11 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     }
 
     private fun performQuit() {
-        if (viewModel!!.hasChanged) {
-            showConfirmExitDialog()
+        if (viewModel.hasChanged) {
+            confirmExitDialog.show()
         } else {
             finish()
         }
-    }
-
-    private fun showConfirmExitDialog() {
-
-        //Clicking any dialog button automatically dismisses the dialog right after running its
-        // click listener (which then triggers OnDismissListener automatically)
-        if (confirmExitDialog == null) {
-            confirmExitDialog =
-                MaterialAlertDialogBuilder(this).setTitle(R.string.leaveWithoutSaveTitle)
-                    .setMessage(R.string.leaveWithoutSaveConfirmation)
-                    .setPositiveButton(R.string.confirm) { _, _ -> finish() }
-                    .setNegativeButton(R.string.cancel, null)
-                    .create()
-        }
-        confirmExitDialog!!.show()
     }
 
     private fun takePhotoForCard(type: Int) {
@@ -1098,7 +1086,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             BuildConfig.APPLICATION_ID,
             Utils.createTempFile(this, tempCameraImageName)
         )
-        viewModel!!.requestedImageType = type
+        viewModel.requestedImageType = type
 
         try {
             photoTakerLauncher.launch(photoURI)
@@ -1111,7 +1099,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     }
 
     private fun selectImageFromGallery(type: Int) {
-        viewModel!!.requestedImageType = type
+        viewModel.requestedImageType = type
 
         val photoPickerIntent = Intent(Intent.ACTION_PICK)
         photoPickerIntent.setType("image/*")
@@ -1156,20 +1144,19 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         when (v.id) {
             R.id.frontImageHolder -> {
-                currentImage = viewModel!!.loyaltyCard.getImageFront(this@LoyaltyCardEditActivity)
+                currentImage = viewModel.loyaltyCard.getImageFront(this@LoyaltyCardEditActivity)
                 imageLocationType = ImageLocationType.front
                 targetView = binding.frontImage
             }
 
             R.id.backImageHolder -> {
-                currentImage = viewModel!!.loyaltyCard.getImageBack(this@LoyaltyCardEditActivity)
+                currentImage = viewModel.loyaltyCard.getImageBack(this@LoyaltyCardEditActivity)
                 imageLocationType = ImageLocationType.back
                 targetView = binding.backImage
             }
 
             R.id.thumbnail -> {
-                currentImage =
-                    viewModel!!.loyaltyCard.getImageThumbnail(this@LoyaltyCardEditActivity)
+                currentImage = viewModel.loyaltyCard.getImageThumbnail(this@LoyaltyCardEditActivity)
                 imageLocationType = ImageLocationType.icon
                 targetView = binding.thumbnail
             }
@@ -1189,8 +1176,8 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         if (v.id == R.id.thumbnail) {
             cardOptions.add(getString(R.string.selectColor) to {
                 val dialogBuilder = ColorPickerDialog.newBuilder()
-                if (viewModel!!.loyaltyCard.headerColor != null) {
-                    dialogBuilder.setColor(viewModel!!.loyaltyCard.headerColor!!)
+                if (viewModel.loyaltyCard.headerColor != null) {
+                    dialogBuilder.setColor(viewModel.loyaltyCard.headerColor!!)
                 }
 
                 val dialog = dialogBuilder.create()
@@ -1225,7 +1212,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         })
 
         if (v.id == R.id.thumbnail) {
-            val imageFront = viewModel!!.loyaltyCard.getImageFront(this@LoyaltyCardEditActivity)
+            val imageFront = viewModel.loyaltyCard.getImageFront(this@LoyaltyCardEditActivity)
             if (imageFront != null) {
                 cardOptions.add(getString(R.string.useFrontImage) to {
                     setThumbnailImage(
@@ -1236,7 +1223,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 })
             }
 
-            val imageBack = viewModel!!.loyaltyCard.getImageBack(this@LoyaltyCardEditActivity)
+            val imageBack = viewModel.loyaltyCard.getImageBack(this@LoyaltyCardEditActivity)
             if (imageBack != null) {
                 cardOptions.add(getString(R.string.useBackImage) to {
                     setThumbnailImage(
@@ -1306,7 +1293,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         // Required to handle configuration changes
         // See https://github.com/material-components/material-components-android/issues/1688
-        viewModel!!.tempLoyaltyCardField = loyaltyCardField
+        viewModel.tempLoyaltyCardField = loyaltyCardField
         supportFragmentManager.addFragmentOnAttachListener { _, fragment ->
             if (fragment.tag == PICK_DATE_REQUEST_KEY) {
                 @Suppress("UNCHECKED_CAST") (fragment as? MaterialDatePicker<Long?>)?.addOnPositiveButtonClickListener(
@@ -1343,7 +1330,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             val newDate = utcMillisToLocalDate(selectionUtc)
 
             val tempLoyaltyCardField =
-                viewModel!!.tempLoyaltyCardField
+                viewModel.tempLoyaltyCardField
                     ?: throw AssertionError("tempLoyaltyCardField is null unexpectedly!")
             when (tempLoyaltyCardField) {
                 LoyaltyCardField.validFrom -> {
@@ -1398,7 +1385,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     private fun performSave() {
         var hasError = false
 
-        with(viewModel!!.loyaltyCard) {
+        with(viewModel.loyaltyCard) {
             if (store.isEmpty()) {
                 binding.storeNameEdit.error = getString(R.string.field_must_not_be_empty)
 
@@ -1437,16 +1424,16 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             binding.groupChips.findViewById<Chip>(chipId)?.tag as? Group
         }
 
-        with(viewModel!!.loyaltyCard) {
+        with(viewModel.loyaltyCard) {
 
             // Both update and new card save with lastUsed set to null
             // This makes the DBHelper set it to the current date
             // So that new and edited card are always on top when sorting by recently used
-            if (viewModel!!.updateLoyaltyCard) {
+            if (viewModel.updateLoyaltyCard) {
                 DBHelper.updateLoyaltyCard(
                     database,
                     this@LoyaltyCardEditActivity,
-                    viewModel!!.loyaltyCardId,
+                    viewModel.loyaltyCardId,
                     store,
                     note,
                     validFrom,
@@ -1463,7 +1450,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                     archiveStatus
                 )
             } else {
-                viewModel!!.loyaltyCardId = DBHelper.insertLoyaltyCard(
+                viewModel.loyaltyCardId = DBHelper.insertLoyaltyCard(
                     database,
                     this@LoyaltyCardEditActivity,
                     store,
@@ -1486,20 +1473,20 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         try {
             Utils.saveCardImage(
                 this,
-                viewModel!!.loyaltyCard.getImageFront(this),
-                viewModel!!.loyaltyCardId,
+                viewModel.loyaltyCard.getImageFront(this),
+                viewModel.loyaltyCardId,
                 ImageLocationType.front
             )
             Utils.saveCardImage(
                 this,
-                viewModel!!.loyaltyCard.getImageBack(this),
-                viewModel!!.loyaltyCardId,
+                viewModel.loyaltyCard.getImageBack(this),
+                viewModel.loyaltyCardId,
                 ImageLocationType.back
             )
             Utils.saveCardImage(
                 this,
-                viewModel!!.loyaltyCard.getImageThumbnail(this),
-                viewModel!!.loyaltyCardId,
+                viewModel.loyaltyCard.getImageThumbnail(this),
+                viewModel.loyaltyCardId,
                 ImageLocationType.icon
             )
         } catch (e: IOException) {
@@ -1507,12 +1494,12 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         }
 
         DBHelper.setLoyaltyCardGroups(
-            database, this, viewModel!!.loyaltyCardId, selectedGroups
+            database, this, viewModel.loyaltyCardId, selectedGroups
         )
 
         ShortcutHelper.updateShortcuts(this)
 
-        if (viewModel!!.duplicateFromLoyaltyCardId) {
+        if (viewModel.duplicateFromLoyaltyCardId) {
             val intent = Intent(applicationContext, MainActivity::class.java)
             startActivity(intent)
         }
@@ -1632,12 +1619,12 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     }
 
     private fun generateBarcode() {
-        viewModel!!.taskHandler.flushTaskList(TaskHandler.TYPE.BARCODE, true, false, false)
+        viewModel.taskHandler.flushTaskList(TaskHandler.TYPE.BARCODE, true, false, false)
 
         val cardIdString =
-            if (viewModel!!.loyaltyCard.barcodeId != null) viewModel!!.loyaltyCard.barcodeId else viewModel!!.loyaltyCard.cardId
-        val barcodeFormat = viewModel!!.loyaltyCard.barcodeType
-        val barcodeEncoding = viewModel!!.loyaltyCard.barcodeEncoding
+            if (viewModel.loyaltyCard.barcodeId != null) viewModel.loyaltyCard.barcodeId else viewModel.loyaltyCard.cardId
+        val barcodeFormat = viewModel.loyaltyCard.barcodeType
+        val barcodeEncoding = viewModel.loyaltyCard.barcodeEncoding
 
         if (cardIdString.isNullOrEmpty() || barcodeFormat == null) {
             binding.barcodeLayout.visibility = View.GONE
@@ -1669,7 +1656,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                             true,
                             false
                         )
-                        viewModel!!.taskHandler.executeTask(TaskHandler.TYPE.BARCODE, barcodeWriter)
+                        viewModel.taskHandler.executeTask(TaskHandler.TYPE.BARCODE, barcodeWriter)
                     }
                 })
         } else {
@@ -1686,14 +1673,14 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 true,
                 false
             )
-            viewModel!!.taskHandler.executeTask(TaskHandler.TYPE.BARCODE, barcodeWriter)
+            viewModel.taskHandler.executeTask(TaskHandler.TYPE.BARCODE, barcodeWriter)
         }
     }
 
     private fun generateIcon(store: String?) {
-        val headerColor = viewModel!!.loyaltyCard.headerColor ?: return
+        val headerColor = viewModel.loyaltyCard.headerColor ?: return
 
-        if (viewModel!!.loyaltyCard.getImageThumbnail(this) == null) {
+        if (viewModel.loyaltyCard.getImageThumbnail(this) == null) {
             binding.thumbnail.setBackgroundColor(headerColor)
 
             val letterBitmap = Utils.generateIcon(this, store, headerColor)
@@ -1772,7 +1759,6 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             LoyaltyCardEditActivity::class.java.getSimpleName() + "_crop_image.png"
         private val tempCropImageFormat = CompressFormat.PNG
 
-        @JvmStatic
         fun formatDateField(context: Context, textField: EditText, date: Date?) {
             textField.setTag(date)
 

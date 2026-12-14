@@ -53,7 +53,6 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowLog
-import protect.card_locker.LoyaltyCardEditActivity.Companion.formatDateField
 import protect.card_locker.cardimageview.LoyaltyCardImageViewActivity
 import protect.card_locker.cardview.LoyaltyCardViewActivity
 import java.io.IOException
@@ -603,9 +602,17 @@ class LoyaltyCardViewActivityTest {
 
                 storeField.setText("correct store")
                 noteField.setText("correct note")
-                formatDateField(context = context, textField = validFromField, date = validFromDate)
+                LoyaltyCardEditActivity.formatDateField(
+                    context = context,
+                    textField = validFromField,
+                    date = validFromDate
+                )
                 activity.setLoyaltyCardValidFrom(validFromDate)
-                formatDateField(context = context, textField = expiryField, date = expiryDate)
+                LoyaltyCardEditActivity.formatDateField(
+                    context = context,
+                    textField = expiryField,
+                    date = expiryDate
+                )
                 activity.setLoyaltyCardExpiry(expiryDate)
                 balanceField.setText("100")
                 balanceTypeField.setText(currency.symbol)
@@ -966,14 +973,14 @@ class LoyaltyCardViewActivityTest {
 
         // A change was made
         Shadows.shadowOf(activity).clickMenuItem(android.R.id.home)
-        assertTrue(activity.confirmExitDialog!!.isShowing)
-        assertTrue(activity.viewModel!!.hasChanged)
+        assertTrue(activity.confirmExitDialog.isShowing)
+        assertTrue(activity.viewModel.hasChanged)
         assertFalse(activity.isFinishing)
 
         // Exit after setting hasChanged to false
-        activity.viewModel!!.hasChanged = false
+        activity.viewModel.hasChanged = false
         Shadows.shadowOf(activity).clickMenuItem(android.R.id.home)
-        assertFalse(activity.viewModel!!.hasChanged)
+        assertFalse(activity.viewModel.hasChanged)
         assertTrue(activity.isFinishing)
     }
 
@@ -1248,14 +1255,14 @@ class LoyaltyCardViewActivityTest {
         // Cancel the loyalty card creation
         assertFalse(activity.isFinishing) // A change was made
         Shadows.shadowOf(activity).clickMenuItem(android.R.id.home)
-        assertTrue(activity.confirmExitDialog!!.isShowing)
-        assertTrue(activity.viewModel!!.hasChanged)
+        assertTrue(activity.confirmExitDialog.isShowing)
+        assertTrue(activity.viewModel.hasChanged)
         assertFalse(activity.isFinishing)
 
         // Exit after setting hasChanged to false
-        activity.viewModel!!.hasChanged = false
+        activity.viewModel.hasChanged = false
         Shadows.shadowOf(activity).clickMenuItem(android.R.id.home)
-        assertFalse(activity.viewModel!!.hasChanged)
+        assertFalse(activity.viewModel.hasChanged)
         assertTrue(activity.isFinishing)
 
         database.close()

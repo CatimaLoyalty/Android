@@ -16,6 +16,7 @@
     <string name="confirm">Confirmar</string>
     <plurals name="deleteCardsTitle">
         <item quantity="one">Eliminar <xliff:g>%d</xliff:g> tarxeta</item>
+        <item quantity="many">Eliminar <xliff:g>%d</xliff:g> tarxetas</item>
         <item quantity="other">Eliminar <xliff:g>%d</xliff:g> tarxetas</item>
     </plurals>
     <string name="deleteConfirmation">Eliminar definitivamente esta tarxeta?</string>
@@ -78,6 +79,7 @@
     <string name="noGroupCards">O grupo está baleiro</string>
     <plurals name="groupCardCount">
         <item quantity="one"><xliff:g>%d</xliff:g> tarxeta</item>
+        <item quantity="many"><xliff:g>%d</xliff:g> tarxetas</item>
         <item quantity="other"><xliff:g>%d</xliff:g> tarxetas</item>
     </plurals>
     <string name="group_name_already_in_use">O nome xa se está a usar</string>
@@ -95,6 +97,7 @@
     <string name="balanceSentence">Saldo: <xliff:g>%s</xliff:g></string>
     <plurals name="balancePoints">
         <item quantity="one"><xliff:g>%s</xliff:g> punto</item>
+        <item quantity="many"><xliff:g>%s</xliff:g> puntos</item>
         <item quantity="other"><xliff:g>%s</xliff:g> puntos</item>
     </plurals>
     <string name="card">Tarxeta</string>
@@ -177,6 +180,7 @@
     <string name="unarchived">Sacouse do arquivo</string>
     <plurals name="groupCardCountWithArchived">
         <item quantity="one"><xliff:g>%1$d</xliff:g> tarxeta (<xliff:g id="archivedCount">%2$d</xliff:g> arquivada)</item>
+        <item quantity="many"><xliff:g>%1$d</xliff:g> tarxetas (<xliff:g id="archivedCount">%2$d</xliff:g> arquivadas)</item>
         <item quantity="other"><xliff:g>%1$d</xliff:g> tarxetas (<xliff:g id="archivedCount">%2$d</xliff:g> arquivadas)</item>
     </plurals>
     <string name="previousCard">Anterior</string>
@@ -232,6 +236,7 @@
     <string name="useBackImage">Usar imaxe posterior</string>
     <plurals name="selectedCardCount">
         <item quantity="one"><xliff:g>%d</xliff:g> seleccionado</item>
+        <item quantity="many"><xliff:g>%d</xliff:g> seleccionados</item>
         <item quantity="other"><xliff:g>%d</xliff:g> seleccionados</item>
     </plurals>
     <string name="action_search">Buscar</string>
@@ -240,8 +245,9 @@
     <string name="unstar">Retirar das favoritas</string>
     <string name="deleteTitle">Eliminar tarxeta</string>
     <plurals name="deleteCardsConfirmation">
-        <item quantity="one">Eliminar definitivamente <xliff:g>%d</xliff:g> tarxeta?</item>
-        <item quantity="other">Eliminar definitivamente as <xliff:g>%d</xliff:g> tarxetas?</item>
+        <item quantity="one">Eliminar definitivamente esta <xliff:g>%d</xliff:g> tarxeta?</item>
+        <item quantity="many">Eliminar definitivamente estas <xliff:g>%d</xliff:g> tarxetas?</item>
+        <item quantity="other">Eliminar definitivamente estas <xliff:g>%d</xliff:g> tarxetas?</item>
     </plurals>
     <string name="noCardExistsError">Non atopamos esa tarxeta</string>
     <string name="settings_light_theme">Claro</string>
@@ -315,6 +321,7 @@
     <string name="settings_wear_sync_no_devices">Sen dispositivos permitidos</string>
     <plurals name="settings_wear_sync_devices_summary_count">
         <item quantity="one"><xliff:g>%d</xliff:g> dispositivo permitido</item>
+        <item quantity="many"><xliff:g>%d</xliff:g> dispositivos permitidos</item>
         <item quantity="other"><xliff:g>%d</xliff:g> dispositivos permitidos</item>
     </plurals>
     <string name="settings_wear_sync_blocked_devices">Dispositivos Wear OS bloqueados</string>
@@ -322,6 +329,7 @@
     <string name="settings_wear_sync_no_blocked_devices">Sen dispositivos bloqueados</string>
     <plurals name="settings_wear_sync_blocked_devices_summary_count">
         <item quantity="one"><xliff:g>%d</xliff:g> dispositivo bloqueado</item>
+        <item quantity="many"><xliff:g>%d</xliff:g> dispositivos bloqueados</item>
         <item quantity="other"><xliff:g>%d</xliff:g> dispositivos bloqueados</item>
     </plurals>
     <string name="settings_wear_sync_unpair_title">Retirar dispositivo?</string>

@@ -355,4 +355,5 @@
     <string name="settings_wear_sync_no_devices">Nav atļautu ierīču</string>
     <string name="settings_wear_sync_devices_summary">Ierīču, kurām ir atļauts vienādot ar Bluetooth starpniecību, pārvaldīšana</string>
     <string name="android_blocked_startup">Android liedza Wear OS pakalpojuma palaišanu</string>
+    <string name="view_more">Apskatīt vairāk</string>
 </resources>

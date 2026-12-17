@@ -355,4 +355,5 @@
         <item quantity="many"><xliff:g>%d</xliff:g> dispositivi bloccati</item>
         <item quantity="other"><xliff:g>%d</xliff:g> dispositivi bloccati</item>
     </plurals>
+    <string name="view_more">Vedi di più</string>
 </resources>

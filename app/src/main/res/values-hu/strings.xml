@@ -343,4 +343,9 @@
     <string name="wear_bt_critical_error_channel_name">Wear OS szinkronizálás közbeni kritikus hiba</string>
     <string name="android_blocked_startup">Android blokkolta a Wear OS szolgáltatás indítását</string>
     <string name="view_more">Több megtekintése</string>
+    <string name="zoomFrontImage">Előlapi kép nagyítása</string>
+    <string name="zoomBackImage">Hátlapi kép nagyítása</string>
+    <string name="settings_wear_sync_device_name"><xliff:g>%1$s</xliff:g> (<xliff:g>%2$s</xliff:g>)</string>
+    <string name="settings_wear_sync_tap_to_remove">Koppints egy eszközre hogy eltávolítsd.</string>
+    <string name="wear_bt_channel_name">Wear OS companion</string>
 </resources>

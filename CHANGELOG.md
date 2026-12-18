@@ -1,6 +1,10 @@
 # Changelog
 
-## v2.46.0 (Android) - 1010 (2026-11-25)
+## Unreleased (Android) - 1012
+
+- Fix card not being removed from recently used when removing while viewing
+
+## v2.46.1 (Android) - 1010 (2026-11-25)
 
 - Fix crash in list widget for some Android 17 users
 

@@ -13,6 +13,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Color;
 
 import com.google.zxing.BarcodeFormat;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -24,6 +25,7 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Currency;
+import java.util.Date;
 import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
@@ -42,7 +44,7 @@ public class DatabaseTest {
     @Test
     public void addRemoveOneGiftCard() {
         assertEquals(0, DBHelper.getLoyaltyCardCount(mDatabase));
-        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
@@ -71,12 +73,12 @@ public class DatabaseTest {
 
     @Test
     public void updateGiftCard() {
-        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
 
-        result = DBHelper.updateLoyaltyCard(mDatabase, mActivity, 1, "store1", "note1", null, null, new BigDecimal("10.00"), Currency.getInstance("EUR"), "cardId1", null, CatimaBarcode.fromBarcode(BarcodeFormat.AZTEC), StandardCharsets.UTF_8, DEFAULT_HEADER_COLOR, 0, null, 0);
+        result = DBHelper.updateLoyaltyCard(mDatabase, mActivity, 1, "store1", "note1", null, null, new BigDecimal("10.00"), Currency.getInstance("EUR"), "cardId1", null, CatimaBarcode.fromBarcode(BarcodeFormat.AZTEC), StandardCharsets.UTF_8, null, DEFAULT_HEADER_COLOR, 0, null, 0);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
 
@@ -99,7 +101,7 @@ public class DatabaseTest {
 
     @Test
     public void updateGiftCardOnlyStar() {
-        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
@@ -130,14 +132,14 @@ public class DatabaseTest {
         assertEquals(0, DBHelper.getLoyaltyCardCount(mDatabase));
 
         boolean result = DBHelper.updateLoyaltyCard(mDatabase, mActivity, 1, "store1", "note1", null, null, new BigDecimal("0"), null, "cardId1",
-                null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0);
+                null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null, 0);
         assertEquals(false, result);
         assertEquals(0, DBHelper.getLoyaltyCardCount(mDatabase));
     }
 
     @Test
     public void emptyGiftCardValues() {
-        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "", "", null, null, new BigDecimal("0"), null, "", null, null, StandardCharsets.ISO_8859_1, null, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "", "", null, null, new BigDecimal("0"), null, "", null, null, StandardCharsets.ISO_8859_1, null, null, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
@@ -167,7 +169,7 @@ public class DatabaseTest {
         // that they are sorted
         for (int index = CARDS_TO_ADD - 1; index >= 0; index--) {
             long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store" + index, "note" + index, null, null, new BigDecimal("0"), null, "cardId" + index,
-                    null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.UTF_8, index, 0, null,0);
+                    null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.UTF_8, null, index, 0, null,0);
             boolean result = (id != -1);
             assertTrue(result);
         }
@@ -214,10 +216,10 @@ public class DatabaseTest {
         for (int index = CARDS_TO_ADD - 1; index >= 0; index--) {
             if (index == CARDS_TO_ADD - 1) {
                 id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store" + index, "note" + index, null, null, new BigDecimal("0"), null, "cardId" + index,
-                        null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, index, 1, null,0);
+                        null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, index, 1, null,0);
             } else {
                 id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store" + index, "note" + index, null, null, new BigDecimal("0"), null, "cardId" + index,
-                        null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, index, 0, null,0);
+                        null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, index, 0, null,0);
             }
             boolean result = (id != -1);
             assertTrue(result);
@@ -317,7 +319,7 @@ public class DatabaseTest {
     public void updateGroup() {
         // Create card
         assertEquals(0, DBHelper.getLoyaltyCardCount(mDatabase));
-        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
@@ -429,7 +431,7 @@ public class DatabaseTest {
     public void cardAddAndRemoveGroups() {
         // Create card
         assertEquals(0, DBHelper.getLoyaltyCardCount(mDatabase));
-        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
@@ -498,6 +500,7 @@ public class DatabaseTest {
         assertEquals(null, card.barcodeId);
         assertEquals(BarcodeFormat.UPC_A, card.barcodeType.format());
         assertEquals(StandardCharsets.ISO_8859_1, card.barcodeEncoding); // Old cards are assumed to be ISO-8859-1
+        assertNull(card.barcodeErrorCorrectionLevel);
         assertEquals(null, card.headerColor);
         assertEquals(0, card.starStatus);
         assertEquals(0, card.lastUsed);
@@ -524,8 +527,71 @@ public class DatabaseTest {
     }
 
     @Test
+    public void barcodeErrorCorrectionLevelIsStored() {
+        int firstId = -1;
+        for (ErrorCorrectionLevel errorCorrectionLevel : ErrorCorrectionLevel.values()) {
+            int id = (int) DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.ISO_8859_1, errorCorrectionLevel, DEFAULT_HEADER_COLOR, 0, null, 0);
+            assertEquals(errorCorrectionLevel, DBHelper.getLoyaltyCard(mActivity.getApplicationContext(), mDatabase, id).barcodeErrorCorrectionLevel);
+            if (firstId == -1) {
+                firstId = id;
+            }
+        }
+
+        assertTrue(DBHelper.updateLoyaltyCard(mDatabase, mActivity, firstId, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.ISO_8859_1, ErrorCorrectionLevel.H, DEFAULT_HEADER_COLOR, 0, null, 0));
+        assertEquals(ErrorCorrectionLevel.H, DBHelper.getLoyaltyCard(mActivity.getApplicationContext(), mDatabase, firstId).barcodeErrorCorrectionLevel);
+
+        assertTrue(DBHelper.updateLoyaltyCard(mDatabase, mActivity, firstId, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null, 0));
+        assertNull(DBHelper.getLoyaltyCard(mActivity.getApplicationContext(), mDatabase, firstId).barcodeErrorCorrectionLevel);
+    }
+
+    @Test
+    public void databaseUpgradeFromVersion20() {
+        DBHelper dbHelper = TestHelpers.getEmptyDb(mActivity);
+        SQLiteDatabase database = dbHelper.getWritableDatabase();
+
+        // Setup the cards table as it appeared in version 20
+        database.execSQL("drop table " + DBHelper.LoyaltyCardDbIds.TABLE);
+        database.execSQL("CREATE TABLE cards(_id INTEGER primary key autoincrement, store TEXT not null, note TEXT not null, " +
+                "validfrom INTEGER, expiry INTEGER, balance TEXT not null DEFAULT '0', balancetype TEXT, headercolor INTEGER, " +
+                "cardid TEXT not null, barcodeid TEXT, barcodetype TEXT, barcodeencoding TEXT not null, starstatus INTEGER DEFAULT '0', " +
+                "lastused INTEGER DEFAULT '0', zoomlevel INTEGER DEFAULT '100', zoomlevelwidth INTEGER DEFAULT '100', archive INTEGER DEFAULT '0' )");
+        database.execSQL("INSERT INTO cards (_id, store, note, validfrom, expiry, balance, balancetype, headercolor, cardid, barcodeid, " +
+                "barcodetype, barcodeencoding, starstatus, lastused, zoomlevel, zoomlevelwidth, archive) " +
+                "VALUES (1, 'store', 'note', 1601510400, 1618053234, '12.50', 'EUR', -16777216, 'cardId', 'barcodeId', " +
+                "'QR_CODE', 'UTF-8', 1, 1730493938, 50, 75, 1)");
+        database.setVersion(20);
+        dbHelper.close();
+
+        // Opening the database again runs the regular SQLiteOpenHelper upgrade
+        database = new DBHelper(mActivity).getWritableDatabase();
+        assertEquals(DBHelper.DATABASE_VERSION, database.getVersion());
+
+        LoyaltyCard card = DBHelper.getLoyaltyCard(mActivity.getApplicationContext(), database, 1);
+        assertEquals("store", card.store);
+        assertEquals("note", card.note);
+        assertEquals(new Date(1601510400), card.validFrom);
+        assertEquals(new Date(1618053234), card.expiry);
+        assertEquals(new BigDecimal("12.50"), card.balance);
+        assertEquals(Currency.getInstance("EUR"), card.balanceType);
+        assertEquals(Integer.valueOf(Color.BLACK), card.headerColor);
+        assertEquals("cardId", card.cardId);
+        assertEquals("barcodeId", card.barcodeId);
+        assertEquals(BarcodeFormat.QR_CODE, card.barcodeType.format());
+        assertEquals(StandardCharsets.UTF_8, card.barcodeEncoding);
+        assertNull(card.barcodeErrorCorrectionLevel); // Existing cards keep the default level
+        assertEquals(1, card.starStatus);
+        assertEquals(1730493938, card.lastUsed);
+        assertEquals(50, card.zoomLevel);
+        assertEquals(75, card.zoomLevelWidth);
+        assertEquals(1, card.archiveStatus);
+
+        assertTrue(DBHelper.updateLoyaltyCard(database, mActivity, 1, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType, card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, ErrorCorrectionLevel.Q, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus));
+        assertEquals(ErrorCorrectionLevel.Q, DBHelper.getLoyaltyCard(mActivity.getApplicationContext(), database, 1).barcodeErrorCorrectionLevel);
+    }
+
+    @Test
     public void updateGiftCardOnlyBalance() {
-        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("100"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("100"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, null, DEFAULT_HEADER_COLOR, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
         assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));

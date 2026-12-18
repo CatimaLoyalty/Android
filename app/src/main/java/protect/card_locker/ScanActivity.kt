@@ -215,9 +215,12 @@ class ScanActivity : CatimaAppCompatActivity() {
                 val loyaltyCard = LoyaltyCard().apply {
                     setCardId(result.text)
                     setBarcodeType(CatimaBarcode.fromBarcode(result.barcodeFormat))
+                    setBarcodeErrorCorrectionLevel(Utils.getQrErrorCorrectionLevel(result.result))
                 }
 
-                returnResult(ParseResult(ParseResultType.BARCODE_ONLY, loyaltyCard))
+                returnResult(ParseResult(ParseResultType.BARCODE_ONLY, loyaltyCard).apply {
+                    barcodeDecoded = true
+                })
             }
 
             override fun possibleResultPoints(resultPoints: List<ResultPoint?>?) {}

@@ -835,6 +835,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
                 DBHelper.deleteLoyaltyCard(database, LoyaltyCardViewActivity.this, loyaltyCardId);
 
+                ShortcutHelper.updateShortcuts(LoyaltyCardViewActivity.this);
                 listWidget.updateAll(LoyaltyCardViewActivity.this);
 
                 finish();

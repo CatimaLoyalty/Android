@@ -74,6 +74,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -581,10 +582,12 @@ public class Utils {
             ((DecimalFormat) numberFormat).setParseBigDecimal(true);
         }
 
+        final int fractionDigits;
         if (currency == null) {
+            fractionDigits = 0;
             numberFormat.setMaximumFractionDigits(0);
         } else {
-            int fractionDigits = currency.getDefaultFractionDigits();
+            fractionDigits = currency.getDefaultFractionDigits();
 
             numberFormat.setMinimumFractionDigits(fractionDigits);
             numberFormat.setMaximumFractionDigits(fractionDigits);
@@ -620,7 +623,11 @@ public class Utils {
             }
         }
 
-        return fromParsed(numberFormat.parse(value));
+        BigDecimal parsedBalance = fromParsed(numberFormat.parse(value));
+        if (fractionDigits >= 0) {
+            parsedBalance = parsedBalance.setScale(fractionDigits, RoundingMode.HALF_UP);
+        }
+        return parsedBalance;
     }
 
     static public byte[] bitmapToByteArray(Bitmap bitmap) {

@@ -1274,12 +1274,19 @@ public class ImportExportTest {
     }
 
     @Test
-    public void importMalformedOrEmptyUuidGeneratesUuid() {
-        assertEquals(ImportExportResultType.Success, importCsv(csvWithUuids(true, new String[]{"1", "a", "1", "abc"}, new String[]{"2", "b", "2", ""})).resultType());
+    public void importEmptyUuidGeneratesUuid() {
+        assertEquals(ImportExportResultType.Success, importCsv(csvWithUuids(true, new String[]{"1", "a", "1", ""})).resultType());
 
-        assertEquals(2, DBHelper.getLoyaltyCardCount(mDatabase));
         assertTrue(getCard(1).uuid.matches(TestHelpers.UUID_V4_REGEX));
-        assertTrue(getCard(2).uuid.matches(TestHelpers.UUID_V4_REGEX));
+
+        TestHelpers.getEmptyDb(activity);
+    }
+
+    @Test
+    public void importKeepsAnyUniqueUuid() {
+        assertEquals(ImportExportResultType.Success, importCsv(csvWithUuids(true, new String[]{"1", "a", "1", "not-a-v4-uuid"})).resultType());
+
+        assertEquals("not-a-v4-uuid", getCard(1).uuid);
 
         TestHelpers.getEmptyDb(activity);
     }
@@ -1296,33 +1303,8 @@ public class ImportExportTest {
     }
 
     @Test
-    public void importUppercaseUuidIsLowercased() {
-        assertEquals(ImportExportResultType.Success, importCsv(csvWithUuids(true, new String[]{"1", "a", "1", UUID_A.toUpperCase()})).resultType());
-
-        assertEquals(UUID_A, getCard(1).uuid);
-
-        TestHelpers.getEmptyDb(activity);
-    }
-
-    @Test
-    public void importUppercaseUuidMatchesExistingLowercase() {
-        DBHelper.insertLoyaltyCard(mDatabase, activity.getApplicationContext(), 1, "x", "", null, null, new BigDecimal("0"), null, "1", null, null, StandardCharsets.ISO_8859_1, 0, 0, 0L, 0);
-        DBHelper.updateLoyaltyCardUuid(mDatabase, activity.getApplicationContext(), 1, UUID_A);
-
-        assertEquals(ImportExportResultType.Success, importCsv(csvWithUuids(true, new String[]{"5", "a", "1", UUID_A.toUpperCase()})).resultType());
-
-        assertEquals(2, DBHelper.getLoyaltyCardCount(mDatabase));
-        assertEquals(UUID_A, getCard(1).uuid);
-        assertTrue(getCard(5).uuid.matches(TestHelpers.UUID_V4_REGEX));
-        assertNotEquals(UUID_A, getCard(5).uuid);
-
-        TestHelpers.getEmptyDb(activity);
-    }
-
-    @Test
     public void reimportModifiedCardKeepsExistingUuid() {
-        DBHelper.insertLoyaltyCard(mDatabase, activity.getApplicationContext(), 1, "old", "", null, null, new BigDecimal("0"), null, "1234", null, null, StandardCharsets.ISO_8859_1, 0, 0, 0L, 0);
-        DBHelper.updateLoyaltyCardUuid(mDatabase, activity.getApplicationContext(), 1, UUID_A);
+        DBHelper.insertLoyaltyCard(mDatabase, activity.getApplicationContext(), 1, "old", "", null, null, new BigDecimal("0"), null, "1234", null, null, StandardCharsets.ISO_8859_1, 0, 0, 0L, 0, UUID_A);
 
         assertEquals(ImportExportResultType.Success, importCsv(csvWithUuids(true, new String[]{"1", "new", "1234", UUID_A})).resultType());
 

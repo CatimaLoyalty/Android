@@ -29,10 +29,8 @@ import java.util.Currency;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Pattern;
 
 import protect.card_locker.CatimaBarcode;
 import protect.card_locker.DBHelper;
@@ -51,8 +49,6 @@ import protect.card_locker.ZipUtils;
  * A header is expected for the each table showing the names of the columns.
  */
 public class CatimaImporter implements Importer {
-    private static final Pattern UUID_PATTERN = Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$");
-
     public static class ImportedData {
         public final List<LoyaltyCard> cards;
         public final List<String> groups;
@@ -134,13 +130,13 @@ public class CatimaImporter implements Importer {
             LoyaltyCard existing = DBHelper.getLoyaltyCard(context, database, card.id);
             if (existing == null) {
                 DBHelper.insertLoyaltyCard(database, context, card.id, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
-                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
-                applyImportedUuid(context, database, card.id, card.uuid);
+                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus,
+                        usableUuid(database, card.uuid));
             } else if (!isDuplicate(context, existing, card, existingImages, imageChecksums)) {
                 long newId = DBHelper.insertLoyaltyCard(database, context, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
-                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
+                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus,
+                        usableUuid(database, card.uuid));
                 idMap.put(card.id, (int) newId);
-                applyImportedUuid(context, database, (int) newId, card.uuid);
             }
         }
 
@@ -161,19 +157,16 @@ public class CatimaImporter implements Importer {
     }
 
     /**
-     * Gives the just inserted card the UUID from the imported file, if it is
-     * well-formed and no other card in the database has it yet. Otherwise the
-     * card keeps the UUID generated on insertion.
+     * Returns the imported UUID if it can be used, or null if the card should get a
+     * newly generated one (no UUID in the file, or another card already has it).
      */
-    private void applyImportedUuid(Context context, SQLiteDatabase database, int id, @Nullable String uuid) {
-        if (uuid == null) {
-            return;
+    @Nullable
+    private static String usableUuid(SQLiteDatabase database, @Nullable String uuid) {
+        if (uuid == null || uuid.isEmpty() || DBHelper.loyaltyCardUuidExists(database, uuid)) {
+            return null;
         }
 
-        String normalizedUuid = uuid.trim().toLowerCase(Locale.ROOT);
-        if (UUID_PATTERN.matcher(normalizedUuid).matches() && !DBHelper.loyaltyCardUuidExists(database, normalizedUuid)) {
-            DBHelper.updateLoyaltyCardUuid(database, context, id, normalizedUuid);
-        }
+        return uuid;
     }
 
     public boolean isDuplicate(Context context, final LoyaltyCard existing, final LoyaltyCard card, final Set<String> existingImages, final Map<String, String> imageChecksums) throws IOException {

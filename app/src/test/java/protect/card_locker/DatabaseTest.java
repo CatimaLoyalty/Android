@@ -527,6 +527,7 @@ public class DatabaseTest {
         assertTrue(card.uuid.matches(TestHelpers.UUID_V4_REGEX));
         assertTrue(card2.uuid.matches(TestHelpers.UUID_V4_REGEX));
         assertNotEquals(card.uuid, card2.uuid);
+        assertUuidConstraints(database, newCardId, newCardId2);
     }
 
     @Test
@@ -555,17 +556,29 @@ public class DatabaseTest {
     }
 
     @Test
-    public void uuidHelpers() {
-        long id1 = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0);
-        long id2 = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0);
+    public void insertWithGivenUuidKeepsIt() {
         String fixed = "123e4567-e89b-42d3-a456-426614174000";
         assertFalse(DBHelper.loyaltyCardUuidExists(mDatabase, fixed));
-        assertTrue(DBHelper.updateLoyaltyCardUuid(mDatabase, mActivity, (int) id1, fixed));
+
+        long id1 = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0, fixed);
+        DBHelper.insertLoyaltyCard(mDatabase, mActivity, 42, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0, "any-unique-string");
+
         assertTrue(DBHelper.loyaltyCardUuidExists(mDatabase, fixed));
         assertEquals(fixed, DBHelper.getLoyaltyCard(mActivity, mDatabase, (int) id1).uuid);
-        assertFalse(DBHelper.updateLoyaltyCardUuid(mDatabase, mActivity, 9999, "123e4567-e89b-42d3-a456-426614174001"));
-        // The unique index refuses a second card with the same UUID
-        assertThrows(SQLiteConstraintException.class, () -> DBHelper.updateLoyaltyCardUuid(mDatabase, mActivity, (int) id2, fixed));
+        assertEquals("any-unique-string", DBHelper.getLoyaltyCard(mActivity, mDatabase, 42).uuid);
+    }
+
+    @Test
+    public void uuidIsUniqueAndNotNull() {
+        long id1 = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0);
+        long id2 = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0);
+        assertUuidConstraints(mDatabase, (int) id1, (int) id2);
+    }
+
+    private void assertUuidConstraints(SQLiteDatabase database, int id1, int id2) {
+        String uuid1 = DBHelper.getLoyaltyCard(mActivity, database, id1).uuid;
+        assertThrows(SQLiteConstraintException.class, () -> database.execSQL("UPDATE cards SET uuid = ? WHERE _id = ?", new Object[]{uuid1, id2}));
+        assertThrows(SQLiteConstraintException.class, () -> database.execSQL("UPDATE cards SET uuid = NULL WHERE _id = ?", new Object[]{id1}));
     }
 
     @Test

@@ -85,6 +85,13 @@
     <string name="starImage">Favorite star</string>
     <string name="settings">Settings</string>
     <string name="settings_theme">Theme</string>
+    <string name="settings_key_fullscreen_barcode_position" translatable="false">pref_fullscreen_barcode_position</string>
+    <string name="settings_fullscreen_barcode_position">Fullscreen barcode position</string>
+    <string name="fullscreen_barcode_automatic">Automatic</string>
+    <string name="fullscreen_barcode_top">Top edge in natural orientation</string>
+    <string name="fullscreen_barcode_right">Right edge in natural orientation</string>
+    <string name="fullscreen_barcode_bottom">Bottom edge in natural orientation</string>
+    <string name="fullscreen_barcode_left">Left edge in natural orientation</string>
     <string name="settings_key_theme" translatable="false">pref_theme</string>
     <string name="settings_system_theme">System</string>
     <string name="settings_key_system_theme" translatable="false">system</string>

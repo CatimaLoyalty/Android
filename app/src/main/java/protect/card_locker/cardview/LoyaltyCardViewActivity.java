@@ -9,6 +9,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.hardware.display.DisplayManager;
 import android.nfc.NfcAdapter;
 import android.os.Build;
 import android.os.Bundle;
@@ -16,6 +17,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.util.Linkify;
 import android.util.Log;
+import android.view.Display;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -435,6 +437,33 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         super.onSaveInstanceState(savedInstanceState);
     }
 
+    // Opposite display rotations can leave both the configuration and window size unchanged.
+    private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener() {
+        @Override public void onDisplayAdded(int displayId) {}
+        @Override public void onDisplayRemoved(int displayId) {}
+
+        @Override
+        public void onDisplayChanged(int displayId) {
+            Display display = binding.fullscreenLayout.getDisplay();
+            if (isFullscreen && display != null && display.getDisplayId() == displayId
+                    && updateFullscreenPosition()) {
+                renderCurrentMainImage(true);
+            }
+        }
+    };
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        getSystemService(DisplayManager.class).registerDisplayListener(displayListener, null);
+    }
+
+    @Override
+    protected void onStop() {
+        getSystemService(DisplayManager.class).unregisterDisplayListener(displayListener);
+        super.onStop();
+    }
+
     @Override
     protected void onResume() {
         activityOverridesNavBarColor = true;
@@ -705,6 +734,18 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         return navigator;
     }
 
+    @SuppressWarnings("deprecation")
+    private boolean updateFullscreenPosition() {
+        // The view may still be detached when restoring fullscreen on resume.
+        Display display = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? getDisplay() : getWindowManager().getDefaultDisplay();
+        return binding.fullscreenLayout.setPosition(
+                cardNavigator.getCurrent() == LoyaltyCardImageType.BARCODE
+                        ? settings.getFullscreenBarcodePosition() : Settings.BarcodePosition.AUTOMATIC,
+                display.getRotation()
+        );
+    }
+
     private void renderCurrentMainImage(boolean waitForResize) {
         mainImageRenderer.renderCurrent(
                 cardNavigator.getCurrent(),
@@ -873,7 +914,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             return;
         }
 
-        renderCurrentMainImage(false);
+        renderCurrentMainImage(isFullscreen && updateFullscreenPosition());
 
         updateMainImageUiState();
     }
@@ -962,7 +1003,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     }
 
     /**
-     * Fullscreen hides system chrome and moves the barcode higher on screen so scanners can read
+     * Fullscreen hides system chrome and places the barcode at an edge so scanners can read
      * it even when the whole device does not fit cleanly in front of the reader.
      */
     private void setFullscreen(boolean enabled) {
@@ -979,8 +1020,9 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                             ? View.GONE
                             : View.VISIBLE
             );
-            renderCurrentMainImage(true);
+            updateFullscreenPosition();
             syncFullscreenScalers();
+            renderCurrentMainImage(true);
 
             if (actionBar != null) {
                 actionBar.hide();

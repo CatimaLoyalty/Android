@@ -70,6 +70,19 @@ public class Settings {
         return AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
     }
 
+    public enum BarcodePosition { AUTOMATIC, TOP, RIGHT, BOTTOM, LEFT }
+
+    public BarcodePosition getFullscreenBarcodePosition() {
+        String value = getString(R.string.settings_key_fullscreen_barcode_position, "automatic");
+        switch (value) {
+            case "top": return BarcodePosition.TOP;
+            case "right": return BarcodePosition.RIGHT;
+            case "bottom": return BarcodePosition.BOTTOM;
+            case "left": return BarcodePosition.LEFT;
+            default: return BarcodePosition.AUTOMATIC;
+        }
+    }
+
     public boolean useMaxBrightnessDisplayingBarcode() {
         return getBoolean(R.string.settings_key_display_barcode_max_brightness, true);
     }

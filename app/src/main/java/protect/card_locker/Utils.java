@@ -120,6 +120,9 @@ public class Utils {
     static final int BITMAP_SIZE_SMALL = 512;
     static final int BITMAP_SIZE_BIG = 1600;
 
+    static final float PDF_RENDER_SCALE = 4f;
+    static final int PDF_RENDER_MAX_SIZE = 4000;
+
     // Displays the toast immediately on the main UI loop, or asks Android to display it there otherwise.
     static public void showToast(Context context, int message, int duration) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
@@ -275,21 +278,22 @@ public class Utils {
                 renderer = new PdfRenderer(parcelFileDescriptor);
 
                 // Loop over all pages to find barcodes
-                Bitmap renderedPage;
                 for (int i = 0; i < renderer.getPageCount(); i++) {
                     PdfRenderer.Page page = renderer.openPage(i);
-                    renderedPage = Bitmap.createBitmap(page.getWidth(), page.getHeight(), Bitmap.Config.ARGB_8888);
 
-                    // Ensure the page has a background
-                    // Fixes some transparent PDF files not being read well
-                    Canvas canvas = new Canvas(renderedPage);
-                    canvas.drawColor(Color.WHITE);
-                    canvas.drawBitmap(renderedPage, 0, 0, null);
+                    // Page size is in points (72 per inch), which is too low a resolution
+                    // for dense barcodes (like long Code 128) to be readable, so render
+                    // at a higher scale, but limit it for very large pages
+                    float scale = Math.max(1f, Math.min(PDF_RENDER_SCALE, (float) PDF_RENDER_MAX_SIZE / Math.max(page.getWidth(), page.getHeight())));
+                    List<ParseResult> barcodesFromPage = getBarcodesFromBitmap(renderPdfPage(page, scale));
 
-                    page.render(renderedPage, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                    // Fall back to the original resolution so nothing that used to be found gets lost
+                    if (barcodesFromPage.isEmpty() && scale > 1f) {
+                        barcodesFromPage = getBarcodesFromBitmap(renderPdfPage(page, 1f));
+                    }
+
                     page.close();
 
-                    List<ParseResult> barcodesFromPage = getBarcodesFromBitmap(renderedPage);
                     for (ParseResult parseResult : barcodesFromPage) {
                         parseResult.setNote(String.format(context.getString(R.string.pageWithNumber), i+1));
                         barcodesFromPdfPages.add(parseResult);
@@ -314,6 +318,23 @@ public class Utils {
 
         // Returns barcodes or an empty list if nothing found
         return barcodesFromPdfPages;
+    }
+
+    static private Bitmap renderPdfPage(PdfRenderer.Page page, float scale) {
+        Matrix transform = new Matrix();
+        transform.setScale(scale, scale);
+
+        Bitmap renderedPage = Bitmap.createBitmap(Math.round(page.getWidth() * scale), Math.round(page.getHeight() * scale), Bitmap.Config.ARGB_8888);
+
+        // Ensure the page has a background
+        // Fixes some transparent PDF files not being read well
+        Canvas canvas = new Canvas(renderedPage);
+        canvas.drawColor(Color.WHITE);
+        canvas.drawBitmap(renderedPage, 0, 0, null);
+
+        page.render(renderedPage, null, transform, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+
+        return renderedPage;
     }
 
     /**

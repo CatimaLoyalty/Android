@@ -29,8 +29,8 @@ GM
 Petr Novák
 laralem
 Vasilis
-Taco
 NooB9496
+Taco
 delvani
 109247019824
 Milo Ivir
@@ -52,6 +52,7 @@ Traductor
 AMIR-G98
 Samantaz Fox
 mdvhimself
+josé m.
 Stephan Paternotte
 Feike
 Arno-github
@@ -59,7 +60,6 @@ justcontributor
 Sergio Paredes
 Cliff Heraldo
 Ankit Tiwari
-josé m.
 Watchman89
 Jose Delvani
 Robin

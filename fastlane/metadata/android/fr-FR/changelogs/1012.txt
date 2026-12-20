@@ -1,0 +1,1 @@
+- Correction d'une carte non supprimée des cartes récemment utilisées lors de sa suppression pendant sa consultation

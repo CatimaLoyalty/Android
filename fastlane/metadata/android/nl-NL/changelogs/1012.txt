@@ -1,0 +1,1 @@
+- Niet verwijderen van kaart uit 'recent gebruikt' als verwijderd wordt tijdens het tonen opgelost

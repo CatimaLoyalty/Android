@@ -4,6 +4,8 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+
 import net.lingala.zip4j.io.inputstream.ZipInputStream;
 import net.lingala.zip4j.model.LocalFileHeader;
 
@@ -128,10 +130,10 @@ public class CatimaImporter implements Importer {
             LoyaltyCard existing = DBHelper.getLoyaltyCard(context, database, card.id);
             if (existing == null) {
                 DBHelper.insertLoyaltyCard(database, context, card.id, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
-                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
+                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.barcodeErrorCorrectionLevel, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
             } else if (!isDuplicate(context, existing, card, existingImages, imageChecksums)) {
                 long newId = DBHelper.insertLoyaltyCard(database, context, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
-                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
+                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.barcodeErrorCorrectionLevel, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
                 idMap.put(card.id, (int) newId);
             }
         }
@@ -468,6 +470,10 @@ public class CatimaImporter implements Importer {
             barcodeEncoding = Charset.forName(unparsedBarcodeEncoding);
         }
 
+        // Older exports lack this field, missing, invalid or non-QR values fall back to the default level
+        String unparsedBarcodeErrorCorrectionLevel = record.isSet(DBHelper.LoyaltyCardDbIds.BARCODE_ERROR_CORRECTION_LEVEL) ? record.get(DBHelper.LoyaltyCardDbIds.BARCODE_ERROR_CORRECTION_LEVEL) : null;
+        ErrorCorrectionLevel barcodeErrorCorrectionLevel = Utils.parseErrorCorrectionLevel(barcodeType, unparsedBarcodeErrorCorrectionLevel);
+
         Integer headerColor = null;
         try {
             headerColor = CSVHelpers.extractInt(DBHelper.LoyaltyCardDbIds.HEADER_COLOR, record);
@@ -512,6 +518,7 @@ public class CatimaImporter implements Importer {
                 barcodeId,
                 barcodeType,
                 barcodeEncoding,
+                barcodeErrorCorrectionLevel,
                 headerColor,
                 starStatus,
                 lastUsed,

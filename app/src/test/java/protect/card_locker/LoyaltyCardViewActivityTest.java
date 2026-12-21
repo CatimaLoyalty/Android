@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -50,6 +51,7 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.client.android.Intents;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import org.junit.After;
 import org.junit.Before;
@@ -444,7 +446,7 @@ public class LoyaltyCardViewActivityTest {
                 System.out.println();
 
                 if (!newCard) {
-                    cardId = (int) DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.UTF_8, Color.BLACK, 0, null, 0);
+                    cardId = (int) DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.UTF_8, null, Color.BLACK, 0, null, 0);
                 } else {
                     cardId = null;
                 }
@@ -697,7 +699,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -716,7 +718,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.UTF_8, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.UTF_8, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(false, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -735,7 +737,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.UTF_8, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.UTF_8, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -760,7 +762,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         LoyaltyCardEditActivity activity = (LoyaltyCardEditActivity) activityController.get();
@@ -799,7 +801,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -832,7 +834,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, new Date(), new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, new Date(), new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -857,7 +859,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -908,7 +910,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("10.00"), Currency.getInstance("USD"), EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("10.00"), Currency.getInstance("USD"), EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -949,7 +951,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -981,7 +983,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, null, EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1015,7 +1017,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, "123456", EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, "123456", EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1052,7 +1054,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, "123456", EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, EAN_BARCODE_DATA, "123456", EAN_BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1084,12 +1086,261 @@ public class LoyaltyCardViewActivityTest {
         database.close();
     }
 
+    private final String QR_BARCODE_DATA = "https://example.com/card?id=0123456789";
+    private final CatimaBarcode QR_BARCODE_TYPE = CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE);
+
+    private ActivityController startEditingQrCard(Context context, SQLiteDatabase database, @Nullable String barcodeId, @Nullable ErrorCorrectionLevel errorCorrectionLevel) {
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, QR_BARCODE_DATA, barcodeId, QR_BARCODE_TYPE, StandardCharsets.ISO_8859_1, errorCorrectionLevel, Color.BLACK, 0, null, 0);
+
+        ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
+        activityController.start();
+        activityController.visible();
+        activityController.resume();
+        shadowOf(getMainLooper()).idle();
+
+        return activityController;
+    }
+
+    private LoyaltyCard getEditedLoyaltyCard(ActivityController activityController) {
+        return ((LoyaltyCardEditActivity) activityController.get()).viewModel.getLoyaltyCard();
+    }
+
+    private void receiveBarcode(ActivityController activityController, String cardId, @Nullable ErrorCorrectionLevel errorCorrectionLevel, boolean decoded) {
+        Activity activity = (Activity) activityController.get();
+        activity.findViewById(R.id.enterButton).performClick();
+        Intent intent = shadowOf(activity).getNextStartedActivityForResult().intent;
+
+        LoyaltyCard loyaltyCard = new LoyaltyCard();
+        loyaltyCard.setCardId(cardId);
+        loyaltyCard.setBarcodeType(QR_BARCODE_TYPE);
+        loyaltyCard.setBarcodeErrorCorrectionLevel(errorCorrectionLevel);
+        ParseResult parseResult = new ParseResult(ParseResultType.BARCODE_ONLY, loyaltyCard);
+        parseResult.setBarcodeDecoded(decoded);
+
+        Intent resultIntent = new Intent(intent);
+        resultIntent.putExtras(parseResult.toLoyaltyCardBundle(activity));
+
+        // Like when returning from ScanActivity, the result arrives before the activity resumes again
+        activityController.pause();
+        shadowOf(activity).receiveResult(intent, Activity.RESULT_OK, resultIntent);
+        activityController.resume();
+        shadowOf(getMainLooper()).idle();
+    }
+
+    @Test
+    public void qrErrorCorrectionLevelKeptWhenEditingOtherFields() {
+        final Context context = ApplicationProvider.getApplicationContext();
+        SQLiteDatabase database = getWritableEmptyDatabase(context);
+
+        ActivityController activityController = startEditingQrCard(context, database, null, ErrorCorrectionLevel.M);
+        assertEquals(ErrorCorrectionLevel.M, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        ((EditText) ((Activity) activityController.get()).findViewById(R.id.storeNameEdit)).setText("other store");
+        assertEquals(ErrorCorrectionLevel.M, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        activityController.recreate();
+        shadowOf(getMainLooper()).idle();
+        assertEquals(ErrorCorrectionLevel.M, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        LoyaltyCardEditActivity activity = (LoyaltyCardEditActivity) activityController.get();
+        activity.findViewById(R.id.fabSave).performClick();
+        LoyaltyCard card = DBHelper.getLoyaltyCard(context, database, activity.viewModel.getLoyaltyCardId());
+        assertEquals("other store", card.store);
+        assertEquals(ErrorCorrectionLevel.M, card.barcodeErrorCorrectionLevel);
+    }
+
+    @Test
+    public void qrErrorCorrectionLevelResetWhenBarcodeChangesManually() {
+        final Context context = ApplicationProvider.getApplicationContext();
+        SQLiteDatabase database = getWritableEmptyDatabase(context);
+
+        // Changing the card ID changes the encoded payload
+        ActivityController cardIdChanged = startEditingQrCard(context, database, null, ErrorCorrectionLevel.M);
+        ((EditText) ((Activity) cardIdChanged.get()).findViewById(R.id.cardIdView)).setText("changed");
+        assertNull(getEditedLoyaltyCard(cardIdChanged).barcodeErrorCorrectionLevel);
+        // Nothing is stored until the card is saved
+        assertEquals(ErrorCorrectionLevel.M, DBHelper.getLoyaltyCard(context, database, getEditedLoyaltyCard(cardIdChanged).id).barcodeErrorCorrectionLevel);
+
+        // With a separate barcode ID the encoded payload doesn't change
+        ActivityController barcodeIdKept = startEditingQrCard(context, database, "custom", ErrorCorrectionLevel.M);
+        ((EditText) ((Activity) barcodeIdKept.get()).findViewById(R.id.cardIdView)).setText("changed");
+        assertEquals(ErrorCorrectionLevel.M, getEditedLoyaltyCard(barcodeIdKept).barcodeErrorCorrectionLevel);
+
+        ActivityController formatChanged = startEditingQrCard(context, database, null, ErrorCorrectionLevel.M);
+        ((TextView) ((Activity) formatChanged.get()).findViewById(R.id.barcodeTypeField)).setText(CatimaBarcode.fromBarcode(BarcodeFormat.CODE_128).prettyName());
+        assertNull(getEditedLoyaltyCard(formatChanged).barcodeErrorCorrectionLevel);
+
+        ActivityController manualEntry = startEditingQrCard(context, database, null, ErrorCorrectionLevel.M);
+        receiveBarcode(manualEntry, "changed", null, false);
+        assertEquals("changed", getEditedLoyaltyCard(manualEntry).cardId);
+        assertNull(getEditedLoyaltyCard(manualEntry).barcodeErrorCorrectionLevel);
+    }
+
+    @Test
+    public void qrErrorCorrectionLevelFollowsRescannedBarcode() {
+        final Context context = ApplicationProvider.getApplicationContext();
+        SQLiteDatabase database = getWritableEmptyDatabase(context);
+
+        ActivityController activityController = startEditingQrCard(context, database, null, ErrorCorrectionLevel.M);
+
+        // Manually entering the unchanged payload has no level of its own, so the original one stays
+        receiveBarcode(activityController, QR_BARCODE_DATA, null, false);
+        assertEquals(ErrorCorrectionLevel.M, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        receiveBarcode(activityController, QR_BARCODE_DATA, ErrorCorrectionLevel.Q, true);
+        assertEquals(ErrorCorrectionLevel.Q, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        // A scanned barcode without a known level must not keep the previous one
+        receiveBarcode(activityController, QR_BARCODE_DATA, null, true);
+        assertNull(getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        receiveBarcode(activityController, QR_BARCODE_DATA, ErrorCorrectionLevel.H, true);
+        assertEquals(ErrorCorrectionLevel.H, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        // Cancelling a scan changes nothing
+        LoyaltyCardEditActivity activity = (LoyaltyCardEditActivity) activityController.get();
+        activity.findViewById(R.id.enterButton).performClick();
+        shadowOf(activity).receiveResult(shadowOf(activity).getNextStartedActivityForResult().intent, Activity.RESULT_CANCELED, new Intent());
+        assertEquals(ErrorCorrectionLevel.H, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        activity.findViewById(R.id.fabSave).performClick();
+        assertEquals(ErrorCorrectionLevel.H, DBHelper.getLoyaltyCard(context, database, activity.viewModel.getLoyaltyCardId()).barcodeErrorCorrectionLevel);
+    }
+
+    private void assertLevelSurvivesProcessDeath(@Nullable String storedBarcodeId, @Nullable String scannedPayload, @Nullable ErrorCorrectionLevel scannedLevel) {
+        final Context context = ApplicationProvider.getApplicationContext();
+        SQLiteDatabase database = getWritableEmptyDatabase(context);
+
+        ActivityController activityController = startEditingQrCard(context, database, storedBarcodeId, ErrorCorrectionLevel.M);
+        if (scannedPayload != null) {
+            receiveBarcode(activityController, scannedPayload, scannedLevel, true);
+        }
+        String expectedCardId = scannedPayload != null ? scannedPayload : QR_BARCODE_DATA;
+        String expectedBarcodeId = scannedPayload != null ? null : storedBarcodeId;
+        ErrorCorrectionLevel expectedLevel = scannedPayload != null ? scannedLevel : ErrorCorrectionLevel.M;
+
+        Bundle savedState = new Bundle();
+        activityController.pause().saveInstanceState(savedState).stop();
+
+        // A new activity instance gets a new ViewModel, like after the process was killed
+        LoyaltyCardEditActivity oldActivity = (LoyaltyCardEditActivity) activityController.get();
+        ActivityController<LoyaltyCardEditActivity> restoredController = trackActivityController(Robolectric.buildActivity(LoyaltyCardEditActivity.class, oldActivity.getIntent()));
+        restoredController.create(savedState).start().restoreInstanceState(savedState).postCreate(savedState).resume().visible();
+        shadowOf(getMainLooper()).idle();
+
+        LoyaltyCardEditActivity activity = restoredController.get();
+        assertNotSame(oldActivity.viewModel, activity.viewModel);
+        assertEquals(expectedCardId, activity.viewModel.getLoyaltyCard().cardId);
+        assertEquals(expectedBarcodeId, activity.viewModel.getLoyaltyCard().barcodeId);
+        assertEquals(expectedLevel, activity.viewModel.getLoyaltyCard().barcodeErrorCorrectionLevel);
+
+        activity.findViewById(R.id.fabSave).performClick();
+        LoyaltyCard card = DBHelper.getLoyaltyCard(context, database, activity.viewModel.getLoyaltyCardId());
+        assertEquals(expectedCardId, card.cardId);
+        assertEquals(expectedBarcodeId, card.barcodeId);
+        assertEquals(expectedBarcodeId != null ? expectedBarcodeId : expectedCardId, card.barcodeId != null ? card.barcodeId : card.cardId);
+        assertEquals(expectedLevel, card.barcodeErrorCorrectionLevel);
+    }
+
+    @Test
+    public void qrErrorCorrectionLevelSurvivesProcessDeath() {
+        String sameAsCardIdLabel = ApplicationProvider.getApplicationContext().getString(R.string.sameAsCardId);
+
+        assertLevelSurvivesProcessDeath(null, QR_BARCODE_DATA, ErrorCorrectionLevel.H);
+        assertLevelSurvivesProcessDeath(null, QR_BARCODE_DATA, null);
+        assertLevelSurvivesProcessDeath(null, "https://example.com/card?id=9876543210", ErrorCorrectionLevel.Q);
+        // A separate barcode ID equal to the menu label must not be confused with the label shown for no barcode ID
+        assertLevelSurvivesProcessDeath(sameAsCardIdLabel, "https://example.com/card?id=9876543210", ErrorCorrectionLevel.H);
+        assertLevelSurvivesProcessDeath(sameAsCardIdLabel, null, null);
+    }
+
+    @Test
+    public void qrErrorCorrectionLevelWithPartialIntentBundle() {
+        final Context context = ApplicationProvider.getApplicationContext();
+        SQLiteDatabase database = getWritableEmptyDatabase(context);
+        int cardId = (int) DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, QR_BARCODE_DATA, null, QR_BARCODE_TYPE, StandardCharsets.ISO_8859_1, ErrorCorrectionLevel.M, Color.BLACK, 0, null, 0);
+
+        for (String cardIdExtra : new String[]{QR_BARCODE_DATA, "changed"}) {
+            Bundle bundle = new Bundle();
+            bundle.putInt(LoyaltyCardEditActivity.BUNDLE_ID, cardId);
+            bundle.putBoolean(LoyaltyCardEditActivity.BUNDLE_UPDATE, true);
+            bundle.putString(LoyaltyCard.BUNDLE_LOYALTY_CARD_CARD_ID, cardIdExtra);
+            Intent intent = new Intent();
+            intent.putExtras(bundle);
+
+            ActivityController<LoyaltyCardEditActivity> activityController = trackActivityController(Robolectric.buildActivity(LoyaltyCardEditActivity.class, intent).create());
+            activityController.start().visible().resume();
+            shadowOf(getMainLooper()).idle();
+
+            LoyaltyCard card = activityController.get().viewModel.getLoyaltyCard();
+            assertEquals(cardIdExtra, card.cardId);
+            assertEquals(cardIdExtra.equals(QR_BARCODE_DATA) ? ErrorCorrectionLevel.M : null, card.barcodeErrorCorrectionLevel);
+        }
+    }
+
+    @Test
+    public void qrErrorCorrectionLevelKeptForBarcodeIdEqualToMenuLabel() {
+        final Context context = ApplicationProvider.getApplicationContext();
+        SQLiteDatabase database = getWritableEmptyDatabase(context);
+        String sameAsCardIdLabel = context.getString(R.string.sameAsCardId);
+
+        ActivityController activityController = startEditingQrCard(context, database, sameAsCardIdLabel, ErrorCorrectionLevel.M);
+        assertEquals(sameAsCardIdLabel, getEditedLoyaltyCard(activityController).barcodeId);
+        assertEquals(ErrorCorrectionLevel.M, getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+
+        // Really choosing the menu entry still switches the barcode to the card ID
+        ((TextView) ((Activity) activityController.get()).findViewById(R.id.barcodeIdField)).setText(sameAsCardIdLabel);
+        assertNull(getEditedLoyaltyCard(activityController).barcodeId);
+        assertNull(getEditedLoyaltyCard(activityController).barcodeErrorCorrectionLevel);
+    }
+
+    @Test
+    public void newQrCardErrorCorrectionLevel() {
+        final Context context = ApplicationProvider.getApplicationContext();
+        SQLiteDatabase database = getWritableEmptyDatabase(context);
+
+        // A scanned QR code opens the edit activity with the scan result, like MainActivity does
+        LoyaltyCard scannedCard = new LoyaltyCard();
+        scannedCard.setCardId(QR_BARCODE_DATA);
+        scannedCard.setBarcodeType(QR_BARCODE_TYPE);
+        scannedCard.setBarcodeErrorCorrectionLevel(ErrorCorrectionLevel.H);
+        ParseResult parseResult = new ParseResult(ParseResultType.BARCODE_ONLY, scannedCard);
+        parseResult.setBarcodeDecoded(true);
+
+        Intent intent = new Intent();
+        intent.putExtras(parseResult.toLoyaltyCardBundle(context));
+
+        for (boolean scanned : new boolean[]{true, false}) {
+            ActivityController activityController = trackActivityController(scanned
+                    ? Robolectric.buildActivity(LoyaltyCardEditActivity.class, intent).create()
+                    : Robolectric.buildActivity(LoyaltyCardEditActivity.class).create());
+            activityController.start();
+            activityController.visible();
+            activityController.resume();
+            shadowOf(getMainLooper()).idle();
+
+            LoyaltyCardEditActivity activity = (LoyaltyCardEditActivity) activityController.get();
+            ((EditText) activity.findViewById(R.id.storeNameEdit)).setText("store");
+            if (!scanned) {
+                // Manually created QR codes keep the default level
+                ((EditText) activity.findViewById(R.id.cardIdView)).setText(QR_BARCODE_DATA);
+                ((TextView) activity.findViewById(R.id.barcodeTypeField)).setText(QR_BARCODE_TYPE.prettyName());
+            }
+            activity.findViewById(R.id.fabSave).performClick();
+
+            LoyaltyCard card = DBHelper.getLoyaltyCard(context, database, activity.viewModel.getLoyaltyCardId());
+            assertEquals(QR_BARCODE_DATA, card.cardId);
+            assertEquals(BarcodeFormat.QR_CODE, card.barcodeType.format());
+            assertEquals(scanned ? ErrorCorrectionLevel.H : null, card.barcodeErrorCorrectionLevel);
+        }
+    }
+
     @Test
     public void checkMenu() {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(false, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1134,7 +1385,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(false, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1155,7 +1406,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, null, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(false, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1176,7 +1427,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null,         BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, null, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1196,7 +1447,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1216,7 +1467,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(true, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1247,7 +1498,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(false, (int) cardId);
         Activity activity = (Activity) activityController.get();
@@ -1284,7 +1535,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(false, (int) cardId);
         AppCompatActivity activity = (AppCompatActivity) activityController.get();
@@ -1380,7 +1631,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        int cardId = (int) DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        int cardId = (int) DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
         Bitmap frontBitmap = BitmapFactory.decodeResource(context.getResources(), R.drawable.circle);
         Bitmap backBitmap = BitmapFactory.decodeResource(context.getResources(), R.drawable.ic_done);
         Utils.saveCardImage(context, frontBitmap, cardId, ImageLocationType.front);
@@ -1422,7 +1673,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        int cardId = (int) DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        int cardId = (int) DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
         Bitmap thumbnailBitmap = BitmapFactory.decodeResource(context.getResources(), R.drawable.circle);
         Utils.saveCardImage(context, thumbnailBitmap, cardId, ImageLocationType.icon);
 
@@ -1466,7 +1717,7 @@ public class LoyaltyCardViewActivityTest {
         final Context context = ApplicationProvider.getApplicationContext();
         SQLiteDatabase database = getWritableEmptyDatabase(context);
 
-        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, Color.BLACK, 0, null, 0);
+        long cardId = DBHelper.insertLoyaltyCard(database, context, "store", "note", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, null, StandardCharsets.ISO_8859_1, null, Color.BLACK, 0, null, 0);
 
         ActivityController activityController = createActivityWithLoyaltyCard(false, (int) cardId);
         AppCompatActivity activity = (AppCompatActivity) activityController.get();

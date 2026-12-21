@@ -16,6 +16,7 @@ import android.os.Environment;
 import android.os.Looper;
 
 import com.google.zxing.BarcodeFormat;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -74,7 +75,7 @@ public class ImportExportTest {
         for (int index = cardsToAdd; index > 4; index--) {
             String storeName = String.format("store, \"%4d", index);
             String note = String.format("note, \"%4d", index);
-            long id = DBHelper.insertLoyaltyCard(mDatabase, activity, storeName, note, null, null, new BigDecimal(String.valueOf(index)), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1,  index, 1, null,0);
+            long id = DBHelper.insertLoyaltyCard(mDatabase, activity, storeName, note, null, null, new BigDecimal(String.valueOf(index)), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null,  index, 1, null,0);
             boolean result = (id != -1);
             assertTrue(result);
         }
@@ -82,7 +83,7 @@ public class ImportExportTest {
             String storeName = String.format("store, \"%4d", index);
             String note = String.format("note, \"%4d", index);
             //if index is even
-            long id = DBHelper.insertLoyaltyCard(mDatabase, activity, storeName, note, null, null, new BigDecimal(String.valueOf(index)), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, index, 0, null,0);
+            long id = DBHelper.insertLoyaltyCard(mDatabase, activity, storeName, note, null, null, new BigDecimal(String.valueOf(index)), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, index, 0, null,0);
             boolean result = (id != -1);
             assertTrue(result);
         }
@@ -91,7 +92,7 @@ public class ImportExportTest {
 
     @Test
     public void addLoyaltyCardsWithExpiryNeverPastTodayFuture() {
-        long id = DBHelper.insertLoyaltyCard(mDatabase, activity, "No Expiry", "", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, 0, 0, null,0);
+        long id = DBHelper.insertLoyaltyCard(mDatabase, activity, "No Expiry", "", null, null, new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, 0, 0, null,0);
         boolean result = (id != -1);
         assertTrue(result);
 
@@ -109,7 +110,7 @@ public class ImportExportTest {
         assertEquals(Integer.valueOf(0), card.headerColor);
         assertEquals(0, card.starStatus);
 
-        id = DBHelper.insertLoyaltyCard(mDatabase, activity, "Past", "", null, new Date((long) 1), new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, 0, 0, null,0);
+        id = DBHelper.insertLoyaltyCard(mDatabase, activity, "Past", "", null, new Date((long) 1), new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, 0, 0, null,0);
         result = (id != -1);
         assertTrue(result);
 
@@ -127,7 +128,7 @@ public class ImportExportTest {
         assertEquals(Integer.valueOf(0), card.headerColor);
         assertEquals(0, card.starStatus);
 
-        id = DBHelper.insertLoyaltyCard(mDatabase, activity, "Today", "", null, new Date(), new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, 0, 0, null,0);
+        id = DBHelper.insertLoyaltyCard(mDatabase, activity, "Today", "", null, new Date(), new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, 0, 0, null,0);
         result = (id != -1);
         assertTrue(result);
 
@@ -148,7 +149,7 @@ public class ImportExportTest {
 
         // This will break after 19 January 2038
         // If someone is still maintaining this code base by then: I love you
-        id = DBHelper.insertLoyaltyCard(mDatabase, activity, "Future", "", null, new Date(2147483648000L), new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, 0, 0, null,0);
+        id = DBHelper.insertLoyaltyCard(mDatabase, activity, "Future", "", null, new Date(2147483648000L), new BigDecimal("0"), null, BARCODE_DATA, null, BARCODE_TYPE, StandardCharsets.ISO_8859_1, null, 0, 0, null,0);
         result = (id != -1);
         assertTrue(result);
 
@@ -845,7 +846,7 @@ public class ImportExportTest {
         HashMap<Integer, Bitmap> loyaltyCardIconImages = new HashMap<>();
 
         // Create card 1
-        int loyaltyCardId = (int) DBHelper.insertLoyaltyCard(mDatabase, activity, "Card 1", "Note 1", new Date(1601510400), new Date(1618053234), new BigDecimal("100"), Currency.getInstance("USD"), "1234", "5432", CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, 1, 0, null,0);
+        int loyaltyCardId = (int) DBHelper.insertLoyaltyCard(mDatabase, activity, "Card 1", "Note 1", new Date(1601510400), new Date(1618053234), new BigDecimal("100"), Currency.getInstance("USD"), "1234", "5432", CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, ErrorCorrectionLevel.H, 1, 0, null,0);
         loyaltyCardHashMap.put(loyaltyCardId, DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, loyaltyCardId));
         DBHelper.insertGroup(mDatabase, activity, "One");
         List<Group> groups = Arrays.asList(DBHelper.getGroup(mDatabase, "One"));
@@ -859,7 +860,7 @@ public class ImportExportTest {
         loyaltyCardIconImages.put(loyaltyCardId, bitmap1);
 
         // Create card 2
-        loyaltyCardId = (int) DBHelper.insertLoyaltyCard(mDatabase, activity, "Card 2", "", null, null, new BigDecimal(0), null, "123456", null, null, StandardCharsets.ISO_8859_1, 2, 1, null,0);
+        loyaltyCardId = (int) DBHelper.insertLoyaltyCard(mDatabase, activity, "Card 2", "", null, null, new BigDecimal(0), null, "123456", null, null, StandardCharsets.ISO_8859_1, null, 2, 1, null,0);
         loyaltyCardHashMap.put(loyaltyCardId, DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, loyaltyCardId));
 
         // Export everything
@@ -891,6 +892,7 @@ public class ImportExportTest {
             assertEquals(loyaltyCard.starStatus, dbLoyaltyCard.starStatus);
             assertEquals(loyaltyCard.barcodeType != null ? loyaltyCard.barcodeType.format() : null, dbLoyaltyCard.barcodeType != null ? dbLoyaltyCard.barcodeType.format() : null);
             assertEquals(loyaltyCard.barcodeEncoding != null ? loyaltyCard.barcodeEncoding : null, dbLoyaltyCard.barcodeEncoding != null ? dbLoyaltyCard.barcodeEncoding : null);
+            assertEquals(loyaltyCard.barcodeErrorCorrectionLevel, dbLoyaltyCard.barcodeErrorCorrectionLevel);
             assertEquals(loyaltyCard.balanceType, dbLoyaltyCard.balanceType);
             assertEquals(loyaltyCard.headerColor, dbLoyaltyCard.headerColor);
 
@@ -939,6 +941,57 @@ public class ImportExportTest {
         }
     }
 
+    private ImportExportResult importCatimaCards(String cardLines) {
+        String csv = "2\n\n_id\n\n" +
+                "_id,store,note,validfrom,expiry,balance,balancetype,cardid,barcodeid,barcodetype,barcodeencoding,barcodeerrorcorrectionlevel,headercolor,starstatus,lastused,archive\n" +
+                cardLines +
+                "\ncardId,groupId\n";
+
+        return MultiFormatImporter.importData(activity.getApplicationContext(), mDatabase, new ByteArrayInputStream(csv.getBytes(StandardCharsets.UTF_8)), DataFormat.Catima, null);
+    }
+
+    @Test
+    public void importV2CSVBarcodeErrorCorrectionLevel() {
+        ImportExportResult result = importCatimaCards(
+                "1,Valid,,,,0,,qr1,,QR_CODE,ISO-8859-1,Q,-1,0,0,0\n" +
+                "2,Invalid,,,,0,,qr2,,QR_CODE,ISO-8859-1,X,-1,0,0,0\n" +
+                "3,Empty,,,,0,,qr3,,QR_CODE,ISO-8859-1,,-1,0,0,0\n" +
+                "4,Not QR,,,,0,,code128,,CODE_128,ISO-8859-1,H,-1,0,0,0\n");
+        assertEquals(ImportExportResultType.Success, result.resultType());
+        assertEquals(4, DBHelper.getLoyaltyCardCount(mDatabase));
+
+        assertEquals(ErrorCorrectionLevel.Q, DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 1).barcodeErrorCorrectionLevel);
+        assertNull(DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 2).barcodeErrorCorrectionLevel);
+        assertNull(DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 3).barcodeErrorCorrectionLevel);
+        assertNull(DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 4).barcodeErrorCorrectionLevel);
+
+        // A record may omit the trailing optional value even if the header contains it
+        String csv = "2\n\n_id\n\n_id,store,note,cardid,barcodetype,barcodeerrorcorrectionlevel\n5,Missing,,qr5,QR_CODE\n\ncardId,groupId\n";
+        result = MultiFormatImporter.importData(activity.getApplicationContext(), mDatabase, new ByteArrayInputStream(csv.getBytes(StandardCharsets.UTF_8)), DataFormat.Catima, null);
+        assertEquals(ImportExportResultType.Success, result.resultType());
+        assertNull(DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 5).barcodeErrorCorrectionLevel);
+    }
+
+    @Test
+    public void barcodeErrorCorrectionLevelDuplicateDetection() {
+        DBHelper.insertLoyaltyCard(mDatabase, activity, "Store", "", null, null, new BigDecimal("0"), null, "qr", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.ISO_8859_1, null, -1, 0, null, 0);
+
+        // Unknown and L both render as L, so importing the same card with L must not create a duplicate
+        assertEquals(ImportExportResultType.Success, importCatimaCards("1,Store,,,,0,,qr,,QR_CODE,ISO-8859-1,L,-1,0,0,0\n").resultType());
+        assertEquals(1, DBHelper.getLoyaltyCardCount(mDatabase));
+
+        assertEquals(ImportExportResultType.Success, importCatimaCards("1,Store,,,,0,,qr,,QR_CODE,ISO-8859-1,M,-1,0,0,0\n").resultType());
+        assertEquals(2, DBHelper.getLoyaltyCardCount(mDatabase));
+
+        // Other barcode formats don't use the error correction level
+        LoyaltyCard card = DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 1);
+        LoyaltyCard otherCard = DBHelper.getLoyaltyCard(activity.getApplicationContext(), mDatabase, 1);
+        card.setBarcodeType(CatimaBarcode.fromBarcode(BarcodeFormat.CODE_128));
+        otherCard.setBarcodeType(CatimaBarcode.fromBarcode(BarcodeFormat.CODE_128));
+        otherCard.setBarcodeErrorCorrectionLevel(ErrorCorrectionLevel.M);
+        assertTrue(LoyaltyCard.isDuplicate(activity.getApplicationContext(), card, otherCard));
+    }
+
     @Test
     public void importV2CSV() {
         InputStream inputStream = getClass().getResourceAsStream("catima_v2.csv");
@@ -978,6 +1031,7 @@ public class ImportExportTest {
         assertEquals("5432", card1.barcodeId);
         assertEquals(BarcodeFormat.QR_CODE, card1.barcodeType.format());
         assertEquals(StandardCharsets.ISO_8859_1, card1.barcodeEncoding);
+        assertNull(card1.barcodeErrorCorrectionLevel); // Old exports have no error correction level
         assertEquals(1, (long) card1.headerColor);
         assertEquals(0, card1.starStatus);
         assertEquals(null, Utils.retrieveCardImage(activity.getApplicationContext(), card1.id, ImageLocationType.front));

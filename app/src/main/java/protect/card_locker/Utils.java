@@ -53,6 +53,7 @@ import androidx.palette.graphics.Palette;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.zxing.BarcodeFormat;
 import com.google.zxing.BinaryBitmap;
 import com.google.zxing.LuminanceSource;
 import com.google.zxing.MultiFormatReader;
@@ -60,9 +61,11 @@ import com.google.zxing.DecodeHintType;
 import com.google.zxing.NotFoundException;
 import com.google.zxing.RGBLuminanceSource;
 import com.google.zxing.Result;
+import com.google.zxing.ResultMetadataType;
 import com.google.zxing.common.GlobalHistogramBinarizer;
 import com.google.zxing.multi.GenericMultipleBarcodeReader;
 import com.google.zxing.multi.MultipleBarcodeReader;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
@@ -449,12 +452,42 @@ public class Utils {
                 LoyaltyCard loyaltyCard = new LoyaltyCard();
                 loyaltyCard.setCardId(barcodeResult.getText());
                 loyaltyCard.setBarcodeType(CatimaBarcode.fromBarcode(barcodeResult.getBarcodeFormat()));
-                parseResultList.add(new ParseResult(ParseResultType.BARCODE_ONLY, loyaltyCard));
+                loyaltyCard.setBarcodeErrorCorrectionLevel(getQrErrorCorrectionLevel(barcodeResult));
+                ParseResult parseResult = new ParseResult(ParseResultType.BARCODE_ONLY, loyaltyCard);
+                parseResult.setBarcodeDecoded(true);
+                parseResultList.add(parseResult);
             }
 
             return parseResultList;
         } catch (NotFoundException e) {
             return parseResultList;
+        }
+    }
+
+    /**
+     * Returns the error correction level of a decoded QR code, or null if unknown or not a QR code.
+     */
+    @Nullable
+    static public ErrorCorrectionLevel getQrErrorCorrectionLevel(Result result) {
+        Map<ResultMetadataType, Object> metadata = result.getResultMetadata();
+        Object level = metadata != null ? metadata.get(ResultMetadataType.ERROR_CORRECTION_LEVEL) : null;
+        return parseErrorCorrectionLevel(CatimaBarcode.fromBarcode(result.getBarcodeFormat()), level != null ? level.toString() : null);
+    }
+
+    /**
+     * Parses a stored error correction level. Only QR codes keep this value, missing or unknown
+     * values return null so the default error correction level is used.
+     */
+    @Nullable
+    static public ErrorCorrectionLevel parseErrorCorrectionLevel(@Nullable CatimaBarcode barcodeType, @Nullable String value) {
+        if (barcodeType == null || barcodeType.format() != BarcodeFormat.QR_CODE || value == null) {
+            return null;
+        }
+
+        try {
+            return ErrorCorrectionLevel.valueOf(value);
+        } catch (IllegalArgumentException e) {
+            return null;
         }
     }
 

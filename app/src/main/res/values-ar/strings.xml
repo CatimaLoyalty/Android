@@ -370,4 +370,6 @@
     <string name="settings_category_title_smartwatch">الساعة الذكية مدعومة</string>
     <string name="wear_bt_failed_foreground_notification_title">فشل في بدء خدمة مزامنة Wear OS</string>
     <string name="wear_bt_critical_error_channel_name">خطأ كبير في مزامنة Wear OS</string>
+    <string name="android_blocked_startup">Android حضر تشغيل خدمة Wear OS</string>
+    <string name="view_more">شاهد المزيد</string>
 </resources>

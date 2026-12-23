@@ -1,0 +1,1 @@
+- Fehler behoben, so dass Karten beim Löschen während der Ansicht ebenfalls von der Liste "Zuletzt verwendet" entfernt werden

@@ -8,7 +8,6 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.net.Uri;
-import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -877,6 +876,31 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     /**
+     * Turns the text typed in the search bar into an FTS MATCH expression.
+     *
+     * Each word is wrapped in double quotes so SQLite reads it as plain text instead of
+     * query syntax (for example a leading '-' would otherwise be the NOT operator), and
+     * gets a trailing '*' so it still matches words that start with it.
+     *
+     * @param filter the text typed by the user
+     * @return the MATCH expression, or null if the filter contains no words
+     */
+    static String buildFtsMatchQuery(String filter) {
+        StringBuilder query = new StringBuilder();
+        // Double quotes would end the quoted phrase early, so drop them
+        for (String word : filter.replace("\"", " ").trim().split("\\s+")) {
+            if (word.isEmpty()) {
+                continue;
+            }
+            if (query.length() > 0) {
+                query.append(' ');
+            }
+            query.append('"').append(word).append("*\"");
+        }
+        return query.length() == 0 ? null : query.toString();
+    }
+
+    /**
      * Returns a cursor to all loyalty cards with the filter text in either the store or note in a certain group sorted as requested.
      *
      * @param filter
@@ -913,11 +937,12 @@ public class DBHelper extends SQLiteOpenHelper {
         }
 
         String orderField = getFieldForOrder(order);
+        String ftsQuery = buildFtsMatchQuery(filter);
 
         return database.rawQuery("SELECT " + LoyaltyCardDbIds.TABLE + ".* FROM " + LoyaltyCardDbIds.TABLE +
                 " JOIN " + LoyaltyCardDbFTS.TABLE +
                 " ON " + LoyaltyCardDbFTS.TABLE + "." + LoyaltyCardDbFTS.ID + " = " + LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.ID +
-                (filter.trim().isEmpty() ? " " : " AND " + LoyaltyCardDbFTS.TABLE + " MATCH ? ") +
+                (ftsQuery == null ? " " : " AND " + LoyaltyCardDbFTS.TABLE + " MATCH ? ") +
                 groupFilter.toString() +
                 archiveFilterString +
                 " ORDER BY " + LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.ARCHIVE_STATUS + " ASC, " +
@@ -925,7 +950,7 @@ public class DBHelper extends SQLiteOpenHelper {
                 " (CASE WHEN " + LoyaltyCardDbIds.TABLE + "." + orderField + " IS NULL THEN 1 ELSE 0 END), " +
                 LoyaltyCardDbIds.TABLE + "." + orderField + " COLLATE NOCASE " + getDbDirection(order, direction) + ", " +
                 LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.STORE + " COLLATE NOCASE ASC " +
-                limitString, filter.trim().isEmpty() ? null : new String[]{TextUtils.join("* ", filter.split(" ")) + '*'}, null);
+                limitString, ftsQuery == null ? null : new String[]{ftsQuery}, null);
     }
 
     /**

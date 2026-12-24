@@ -83,6 +83,16 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
+        <ListPreference
+            android:defaultValue="automatic"
+            android:entries="@array/fullscreen_barcode_position_labels"
+            android:entryValues="@array/fullscreen_barcode_positions"
+            android:key="@string/settings_key_fullscreen_barcode_position"
+            android:title="@string/settings_fullscreen_barcode_position"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+
         <SwitchPreferenceCompat
             android:widgetLayout="@layout/preference_material_switch"
             android:defaultValue="true"

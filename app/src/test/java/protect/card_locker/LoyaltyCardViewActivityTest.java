@@ -40,7 +40,6 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.test.core.app.ApplicationProvider;
 
 import com.google.android.material.bottomappbar.BottomAppBar;
@@ -1298,7 +1297,7 @@ public class LoyaltyCardViewActivityTest {
         BottomAppBar bottomAppBar = activity.findViewById(R.id.bottom_app_bar);
         ImageView mainImage = activity.findViewById(R.id.main_image);
         LinearLayout container = activity.findViewById(R.id.container);
-        ConstraintLayout fullScreenLayout = activity.findViewById(R.id.fullscreen_layout);
+        View fullScreenLayout = activity.findViewById(R.id.fullscreen_layout);
         ImageButton minimizeButton = activity.findViewById(R.id.fullscreen_button_minimize);
         FloatingActionButton editButton = activity.findViewById(R.id.fabEdit);
 
@@ -1479,7 +1478,7 @@ public class LoyaltyCardViewActivityTest {
 
         BottomAppBar bottomAppBar = activity.findViewById(R.id.bottom_app_bar);
         ImageView mainImage = activity.findViewById(R.id.main_image);
-        ConstraintLayout fullScreenLayout = activity.findViewById(R.id.fullscreen_layout);
+        View fullScreenLayout = activity.findViewById(R.id.fullscreen_layout);
         FloatingActionButton editButton = activity.findViewById(R.id.fabEdit);
 
         // Android should not be in fullscreen mode

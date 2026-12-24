@@ -1,0 +1,1 @@
+- Løst crash i list-widget for nogle Android 17-brugere

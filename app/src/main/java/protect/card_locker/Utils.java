@@ -54,9 +54,9 @@ import com.google.android.material.color.DynamicColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.zxing.BinaryBitmap;
+import com.google.zxing.DecodeHintType;
 import com.google.zxing.LuminanceSource;
 import com.google.zxing.MultiFormatReader;
-import com.google.zxing.DecodeHintType;
 import com.google.zxing.NotFoundException;
 import com.google.zxing.RGBLuminanceSource;
 import com.google.zxing.Result;
@@ -77,9 +77,10 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
-import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -91,7 +92,7 @@ import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
+import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -497,29 +498,43 @@ public class Utils {
         builder.show();
     }
 
+    static public String formatDate(Date date, int style) {
+        DateFormat dateFormat = DateFormat.getDateInstance(style);
+        dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return dateFormat.format(date);
+    }
+
     static public Boolean isNotYetValid(Date validFromDate) {
-        // The note in `hasExpired` does not apply here, since the bug was fixed before this feature was added.
-        return validFromDate.after(getStartOfToday().getTime());
+        return toUtcMidnight(validFromDate).after(getStartOfTodayUtc());
     }
 
     static public Boolean hasExpired(Date expiryDate) {
-        // Note: In #1083 it was discovered that `DatePickerFragment` may sometimes store the expiryDate
-        // at 12:00 PM instead of 12:00 AM in the DB. While this has been fixed and the 12-hour difference
-        // is not a problem for the way the comparison currently works, it's good to keep in mind such
-        // dates may exist in the DB in case the comparison changes in the future and the new one relies
-        // on both dates being set at 12:00 AM.
-        return expiryDate.before(getStartOfToday().getTime());
+        return toUtcMidnight(expiryDate).before(getStartOfTodayUtc());
     }
 
-    static private Calendar getStartOfToday() {
-        // today
-        Calendar date = new GregorianCalendar();
-        // reset hour, minutes, seconds and millis
-        date.set(Calendar.HOUR_OF_DAY, 0);
-        date.set(Calendar.MINUTE, 0);
-        date.set(Calendar.SECOND, 0);
-        date.set(Calendar.MILLISECOND, 0);
-        return date;
+    static private Date getStartOfTodayUtc() {
+        Calendar localToday = new GregorianCalendar();
+        Calendar utcToday = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        utcToday.clear();
+        utcToday.set(
+                localToday.get(Calendar.YEAR),
+                localToday.get(Calendar.MONTH),
+                localToday.get(Calendar.DAY_OF_MONTH)
+        );
+        return utcToday.getTime();
+    }
+
+    static private Date toUtcMidnight(Date date) {
+        Calendar utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        utcCal.setTime(date);
+        Calendar normalized = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        normalized.clear();
+        normalized.set(
+                utcCal.get(Calendar.YEAR),
+                utcCal.get(Calendar.MONTH),
+                utcCal.get(Calendar.DAY_OF_MONTH)
+        );
+        return normalized.getTime();
     }
 
     static public String formatBalance(Context context, BigDecimal value, Currency currency) {

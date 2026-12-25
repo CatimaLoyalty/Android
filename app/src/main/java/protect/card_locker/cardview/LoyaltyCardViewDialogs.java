@@ -30,7 +30,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.function.Predicate;
 
-import protect.card_locker.*;
+import protect.card_locker.Group;
+import protect.card_locker.LoyaltyCard;
+import protect.card_locker.R;
+import protect.card_locker.SimpleTextWatcher;
+import protect.card_locker.Utils;
 
 final class LoyaltyCardViewDialogs {
     interface BalanceUpdateListener {
@@ -232,7 +236,7 @@ final class LoyaltyCardViewDialogs {
             return;
         }
 
-        String formattedDate = DateFormat.getDateInstance(DateFormat.LONG).format(date);
+        String formattedDate = Utils.formatDate(date, DateFormat.LONG);
 
         padSpannableString(infoText);
         if (dateCheck.test(date)) {

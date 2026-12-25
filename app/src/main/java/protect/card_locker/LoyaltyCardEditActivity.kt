@@ -1298,9 +1298,8 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 .setEnd(endDate)
                 .build()
 
-        // Use the selected date as the default date in the picker, or today's local date
-        // setSelection sets the selection in UTC milliseconds.
-        val initialSelectionUtc = localDateToUtcMillis(selectedDate ?: Date())
+        // Use the selected date (already stored as UTC millis) or today's local date converted to UTC
+        val initialSelectionUtc = selectedDate?.time ?: localDateToUtcMillis(Date())
 
         val materialDatePicker =
             MaterialDatePicker.Builder.datePicker()
@@ -1344,7 +1343,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             PICK_DATE_REQUEST_KEY, this
         ) { _, result ->
             val selectionUtc = result.getLong(NEWLY_PICKED_DATE_ARGUMENT_KEY)
-            val newDate = utcMillisToLocalDate(selectionUtc)
+            val newDate = Date(selectionUtc)
 
             val tempLoyaltyCardField =
                 viewModel.tempLoyaltyCardField
@@ -1373,16 +1372,18 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
     private val defaultMinDateOfDatePicker: Long
         get() {
-            val minDateCalendar = Calendar.getInstance()
+            val minDateCalendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+            minDateCalendar.clear()
             minDateCalendar.set(1970, 0, 1)
-            return minDateCalendar.getTimeInMillis()
+            return minDateCalendar.timeInMillis
         }
 
     private val defaultMaxDateOfDatePicker: Long
         get() {
-            val maxDateCalendar = Calendar.getInstance()
+            val maxDateCalendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+            maxDateCalendar.clear()
             maxDateCalendar.set(2100, 11, 31)
-            return maxDateCalendar.getTimeInMillis()
+            return maxDateCalendar.timeInMillis
         }
 
     private fun doSave() {
@@ -1757,7 +1758,7 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 }
                 getString(textRes)
             } else {
-                DateFormat.getDateInstance(DateFormat.LONG).format(date)
+                Utils.formatDate(date, DateFormat.LONG)
             }
         )
     }
@@ -1796,20 +1797,6 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                     localCal[Calendar.DAY_OF_MONTH]
                 )
             }.timeInMillis
-        }
-
-        private fun utcMillisToLocalDate(utcMillis: Long): Date {
-            val utcCalendar = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-                timeInMillis = utcMillis
-            }
-            return Calendar.getInstance().apply {
-                clear()
-                set(
-                    utcCalendar[Calendar.YEAR],
-                    utcCalendar[Calendar.MONTH],
-                    utcCalendar[Calendar.DAY_OF_MONTH]
-                )
-            }.time
         }
     }
 }

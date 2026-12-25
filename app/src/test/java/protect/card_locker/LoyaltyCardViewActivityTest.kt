@@ -1348,7 +1348,7 @@ class LoyaltyCardViewActivityTest {
 
         val tag = expiryField.tag
         check(tag is Date) { "Expected expiryField.tag to be a Date, but was: $tag" }
-        val expectedExpiryString = DateFormat.getDateInstance(DateFormat.LONG).format(tag)
+        val expectedExpiryString = Utils.formatDate(tag, DateFormat.LONG)
 
         checkAllFields(
             activity = activity,
@@ -1374,9 +1374,8 @@ class LoyaltyCardViewActivityTest {
     fun startWithLoyaltyCardNoExpirySetExpiryAcrossTimezones() {
         val originalTimeZone = TimeZone.getDefault()
         try {
-
-            // Test in US Eastern Time (UTC-5)
-            TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+            // Start in a summer/eastern offset (e.g. CEST, UTC+2)
+            TimeZone.setDefault(TimeZone.getTimeZone("GMT+02:00"))
 
             val context = ApplicationProvider.getApplicationContext<Context>()
             val database = getWritableEmptyDatabase(context)
@@ -1421,7 +1420,7 @@ class LoyaltyCardViewActivityTest {
 
             val tag = expiryField.tag
             check(tag is Date) { "Expected expiryField.tag to be a Date, but was: $tag" }
-            val expectedExpiryString = DateFormat.getDateInstance(DateFormat.LONG).format(tag)
+            val expectedExpiryString = Utils.formatDate(tag, DateFormat.LONG)
 
             checkAllFields(
                 activity = activity,
@@ -1439,6 +1438,58 @@ class LoyaltyCardViewActivityTest {
                 frontImage = null,
                 backImage = null
             )
+
+            // Save the card to DB as doSave() does
+            DBHelper.updateLoyaltyCard(
+                database,
+                context,
+                cardId.toInt(),
+                "store",
+                "note",
+                null,
+                tag,
+                BigDecimal("0"),
+                null,
+                EAN_BARCODE_DATA,
+                null,
+                eanBarcodeType,
+                StandardCharsets.ISO_8859_1,
+                Color.BLACK,
+                0,
+                null,
+                0
+            )
+            activityController.pause().stop().destroy()
+
+            // Switch across DST fall-back and global timezone offsets and verify the date never shifts
+            for (tzId in listOf("GMT+01:00", "GMT+00:00", "GMT-05:00", "GMT+14:00")) {
+                TimeZone.setDefault(TimeZone.getTimeZone(tzId))
+
+                val reloadedController = createActivityWithLoyaltyCard(
+                    editMode = true, loyaltyCardId = cardId.toInt()
+                )
+                val reloadedActivity = reloadedController.get()
+                reloadedController.start().visible().resume()
+
+                checkAllFields(
+                    activity = reloadedActivity,
+                    mode = ViewMode.UPDATE_CARD,
+                    store = "store",
+                    note = "note",
+                    validFromString = context.getString(R.string.anyDate),
+                    expiryString = expectedExpiryString,
+                    balanceString = "0",
+                    balanceTypeString = context.getString(R.string.points),
+                    cardId = EAN_BARCODE_DATA,
+                    barcodeId = context.getString(R.string.sameAsCardId),
+                    barcodeType = eanBarcodeType.prettyName(),
+                    barcodeEncoding = "ISO-8859-1",
+                    frontImage = null,
+                    backImage = null
+                )
+
+                reloadedController.pause().stop().destroy()
+            }
 
             database.close()
         } finally {

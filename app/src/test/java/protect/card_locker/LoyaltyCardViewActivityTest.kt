@@ -87,7 +87,9 @@ class LoyaltyCardViewActivityTest {
     }
 
     @Before
-    fun setUp() { // Output logs emitted during tests so they may be accessed
+    fun setUp() {
+
+        // Output logs emitted during tests so they may be accessed
         ShadowLog.stream = System.out
     }
 
@@ -118,7 +120,9 @@ class LoyaltyCardViewActivityTest {
     /**
      * Register a handler in the package manager for a image capture intent
      */
-    private fun registerMediaStoreIntentHandler() { // Add something that will 'handle' the media capture intent
+    private fun registerMediaStoreIntentHandler() {
+
+        // Add something that will 'handle' the media capture intent
         val context = ApplicationProvider.getApplicationContext<Context>()
         val packageManager = context.packageManager
 
@@ -151,11 +155,12 @@ class LoyaltyCardViewActivityTest {
         barcodeId: String,
         barcodeType: String,
         creatingNewCard: Boolean,
-        store: String = "store",
-        note: String = "note",
-        cardId: String = BARCODE_DATA,
-        barcodeEncoding: String = "ISO-8859-1",
     ) {
+        val store = "store"
+        val note = "note"
+        val cardId = BARCODE_DATA
+        val barcodeEncoding = "ISO-8859-1"
+
         DBHelper(activity).use { dbHelper ->
             val database = dbHelper.writableDatabase
             if (creatingNewCard) {
@@ -258,7 +263,9 @@ class LoyaltyCardViewActivityTest {
      */
     private fun captureBarcodeWithResult(
         activity: Activity, success: Boolean
-    ) { // Start image capture
+    ) {
+
+        // Start image capture
         val startButton = activity.findViewById<Button>(R.id.enterButton)
         startButton.performClick()
 
@@ -296,7 +303,9 @@ class LoyaltyCardViewActivityTest {
         barcodeData: String = BARCODE_DATA,
         barcodeType: String? = null,
         success: Boolean = true
-    ) { // Start barcode selector
+    ) {
+
+        // Start barcode selector
         val startButton = activity.findViewById<Button>(R.id.enterButton)
         startButton.performClick()
 
@@ -354,7 +363,9 @@ class LoyaltyCardViewActivityTest {
                 var image: Bitmap? = null
                 try {
                     image = (view.drawable as BitmapDrawable).bitmap
-                } catch (_: ClassCastException) { // This is probably a VectorDrawable, the placeholder image. Aka: No image.
+                } catch (_: ClassCastException) {
+
+                    // This is probably a VectorDrawable, the placeholder image. Aka: No image.
                 }
 
                 if (contents == null && image == null) {
@@ -463,7 +474,14 @@ class LoyaltyCardViewActivityTest {
                 visibility = View.VISIBLE,
                 contents = barcodeEncoding,
                 fieldType = FieldTypeView.TextView
-            ) //checkFieldProperties(activity, R.id.barcode, View.VISIBLE, null, FieldTypeView.ImageView);
+            )
+            /*checkFieldProperties(
+                activity = activity,
+                id = R.id.barcode,
+                visibility = View.VISIBLE,
+                contents = null,
+                fieldType = FieldTypeView.ImageView
+            )*/
             checkFieldProperties(
                 activity = activity,
                 id = R.id.frontImage,
@@ -602,14 +620,12 @@ class LoyaltyCardViewActivityTest {
 
                 storeField.setText("correct store")
                 noteField.setText("correct note")
-                LoyaltyCardEditActivity.formatDateField(
-                    context = context,
+                activity.formatDateField(
                     textField = validFromField,
                     date = validFromDate
                 )
                 activity.setLoyaltyCardValidFrom(validFromDate)
-                LoyaltyCardEditActivity.formatDateField(
-                    context = context,
+                activity.formatDateField(
                     textField = expiryField,
                     date = expiryDate
                 )
@@ -1357,7 +1373,9 @@ class LoyaltyCardViewActivityTest {
     @Test
     fun startWithLoyaltyCardNoExpirySetExpiryAcrossTimezones() {
         val originalTimeZone = TimeZone.getDefault()
-        try { // Test in US Eastern Time (UTC-5)
+        try {
+
+            // Test in US Eastern Time (UTC-5)
             TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
 
             val context = ApplicationProvider.getApplicationContext<Context>()
@@ -2052,7 +2070,7 @@ class LoyaltyCardViewActivityTest {
         assertTrue(menu != null)
 
         // The share, star and overflow options should be present
-        assertEquals(3, menu.size().toLong())
+        assertEquals(3, menu.size())
 
         assertEquals("Share", menu.findItem(R.id.action_share).title.toString())
         assertEquals(

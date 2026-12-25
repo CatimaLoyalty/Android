@@ -202,7 +202,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         val importLoyaltyCardUri = viewModel.importLoyaltyCardUri
 
         // If we have to import a loyalty card, do so
-        if (viewModel.updateLoyaltyCard || viewModel.duplicateFromLoyaltyCardId) { // Retrieve from database
+        if (viewModel.updateLoyaltyCard || viewModel.duplicateFromLoyaltyCardId) {
+
+            // Retrieve from database
             val loyaltyCard = DBHelper.getLoyaltyCard(this, database, viewModel.loyaltyCardId)
             if (loyaltyCard == null) {
                 Log.w(TAG, "Could not lookup loyalty card ${viewModel.loyaltyCardId}")
@@ -211,7 +213,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                 return false
             }
             viewModel.loyaltyCard = loyaltyCard
-        } else if (importLoyaltyCardUri != null) { // Load from URI
+        } else if (importLoyaltyCardUri != null) {
+
+            // Load from URI
             try {
                 viewModel.loyaltyCard = ImportURIHelper(this).parse(importLoyaltyCardUri)
             } catch (e: Exception) {
@@ -240,13 +244,13 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         super.onRestoreInstanceState(savedInstanceState)
     }
 
-    // android 11: wanted to swap it to ActivityResultContracts.GetContent but then it shows a file browsers that shows image mime types, offering gallery in the file browser
     private val photoTakerLauncher = registerForActivityResult(TakePicture()) { success ->
         if (success) {
             startCropper("$cacheDir/$tempCameraImageName")
         }
     }
 
+    // android 11: wanted to swap it to ActivityResultContracts.GetContent but then it shows a file browsers that shows image mime types, offering gallery in the file browser
     private val photoPickerLauncher = registerForActivityResult(
         contract = StartActivityForResult()
     ) { result ->
@@ -491,10 +495,14 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         binding.cardIdView.doBeforeTextChanged { _, _, _, _ ->
             if (initDone && !onResuming) {
-                if (tempStoredOldBarcodeValue == null) { // We changed the card ID, save the current barcode ID in a temp
+                if (tempStoredOldBarcodeValue == null) {
+
+                    // We changed the card ID, save the current barcode ID in a temp
                     // variable and make sure to ask the user later if they also want to
                     // update the barcode ID
-                    if (viewModel.loyaltyCard.barcodeId != null) { // If it is not set to "same as Card ID", save as tempStoredOldBarcodeValue
+                    if (viewModel.loyaltyCard.barcodeId != null) {
+
+                        // If it is not set to "same as Card ID", save as tempStoredOldBarcodeValue
                         tempStoredOldBarcodeValue = binding.barcodeIdField.text.toString()
                     }
                 }
@@ -519,7 +527,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                 when (s.toString()) {
-                    getString(R.string.sameAsCardId) -> { // If the user manually changes the barcode again make sure we disable the
+                    getString(R.string.sameAsCardId) -> {
+
+                        // If the user manually changes the barcode again make sure we disable the
                         // request to update it to match the card id (if changed)
                         tempStoredOldBarcodeValue = null
 
@@ -683,16 +693,19 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         setToolbarTitle(toolbarTitle)
         setCompressionFormat(tempCropImageFormat)
         setFreeStyleCropEnabled(true)
-        setHideBottomControls(false) // default aspect ratio workaround
-        val selectedByDefault = if (cardShapeDefault) 2 else 1
+        setHideBottomControls(false)
+        val selectedByDefault = if (cardShapeDefault) 2 else 1 // default aspect ratio workaround
         setAspectRatioOptions(
-            selectedByDefault, AspectRatio(null, 1f, 1f), AspectRatio(
+            selectedByDefault,
+            AspectRatio(null, 1f, 1f),
+            AspectRatio(
                 resources.getString(com.yalantis.ucrop.R.string.ucrop_label_original).uppercase(
                     Locale.getDefault()
                 ), sourceWidth, sourceHeight
-            ), AspectRatio(
+            ),
+            AspectRatio(
                 resources.getString(R.string.card).uppercase(Locale.getDefault()), 85.6f, 53.98f
-            )
+            ),
         )
 
         // Fix theming
@@ -723,7 +736,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         )
         setToolbarColor(colorSurface)
         setToolbarWidgetColor(colorOnSurface)
-        setRootViewBackgroundColor(colorBackground) // set tool tip to be the darker of primary color
+        setRootViewBackgroundColor(colorBackground)
+
+        // set tool tip to be the darker of primary color
         if (Utils.isDarkModeEnabled(this@LoyaltyCardEditActivity)) {
             setActiveControlsWidgetColor(colorOnPrimary)
         } else {
@@ -766,12 +781,12 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         binding.storeNameEdit.setText(viewModel.loyaltyCard.store)
         binding.noteEdit.setText(viewModel.loyaltyCard.note)
         formatDateField(
-            context = this,
             textField = binding.validFromField,
             date = viewModel.loyaltyCard.validFrom
         )
         formatDateField(
-            context = this, textField = binding.expiryField, date = viewModel.loyaltyCard.expiry
+            textField = binding.expiryField,
+            date = viewModel.loyaltyCard.expiry,
         )
         binding.cardIdView.setText(viewModel.loyaltyCard.cardId)
         val barcodeId = viewModel.loyaltyCard.barcodeId
@@ -828,7 +843,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             }
         }
 
-        if (viewModel.loyaltyCard.headerColor == null) { // If name is set, pick color relevant for name. Otherwise pick randomly
+        if (viewModel.loyaltyCard.headerColor == null) {
+
+            // If name is set, pick color relevant for name. Otherwise pick randomly
             setLoyaltyCardHeaderColor(
                 if (viewModel.loyaltyCard.store.isEmpty()) Utils.getRandomHeaderColor(
                     this
@@ -970,10 +987,10 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
                             dateField.setText(lastValue)
                         }
                         showDatePicker(
-                            loyaltyCardField,
-                            dateField.tag as Date?,  // if the expiry date is being set, set date picker's minDate to the 'valid from' date
-                            if (loyaltyCardField == LoyaltyCardField.expiry) binding.validFromField.tag as Date? else null,  // if the 'valid from' date is being set, set date picker's maxDate to the expiry date
-                            if (loyaltyCardField == LoyaltyCardField.validFrom) binding.expiryField.tag as Date? else null
+                            loyaltyCardField = loyaltyCardField,
+                            selectedDate = dateField.tag as Date?,
+                            minDate = if (loyaltyCardField == LoyaltyCardField.expiry) binding.validFromField.tag as Date? else null, // if the expiry date is being set, set date picker's minDate to the 'valid from' date
+                            maxDate = if (loyaltyCardField == LoyaltyCardField.validFrom) binding.expiryField.tag as Date? else null // if the 'valid from' date is being set, set date picker's maxDate to the expiry date
                         )
                     }
                 }
@@ -1007,11 +1024,11 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         requestCode: Int, permissions: Array<out String?>, grantResults: IntArray, deviceId: Int
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults, deviceId)
-        onMockedRequestPermissionsResult(requestCode, grantResults)
+        onMockedRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     fun onMockedRequestPermissionsResult(
-        requestCode: Int, grantResults: IntArray
+        requestCode: Int, permissions: Array<out String?>, grantResults: IntArray
     ) {
         val granted =
             grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
@@ -1065,19 +1082,15 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
     }
 
     private fun askBeforeQuitIfChanged() {
-        if (tempStoredOldBarcodeValue != null) { // Step 1: Handle barcode dialog first, then proceed to quit
-            askBarcodeChange { performQuit() }
-        } else { // Step 1: No barcode changes pending, proceed straight to quit
-            performQuit()
-        }
-    }
+        if (!viewModel.hasChanged) {
+            if (tempStoredOldBarcodeValue != null) {
+                return askBarcodeChange(::askBeforeQuitIfChanged)
+            }
 
-    private fun performQuit() {
-        if (viewModel.hasChanged) {
-            confirmExitDialog.show()
-        } else {
-            finish()
+            return finish()
         }
+
+        confirmExitDialog.show()
     }
 
     private fun takePhotoForCard(type: Int) {
@@ -1249,9 +1262,11 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             .show()
     }
 
-    // ColorPickerDialogListener callback used by the ColorPickerDialog created in ChooseCardImage to set the binding!!.thumbnail color
+    // ColorPickerDialogListener callback used by the ColorPickerDialog created in ChooseCardImage to set the thumbnail color
     // We don't need to set or check the dialogId since it's only used for that single dialog
-    override fun onColorSelected(dialogId: Int, color: Int) { // Save new colour
+    override fun onColorSelected(dialogId: Int, color: Int) {
+
+        // Save new colour
         setLoyaltyCardHeaderColor(color)
 
         // Unset image if set
@@ -1264,7 +1279,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
     private fun showDatePicker(
         loyaltyCardField: LoyaltyCardField, selectedDate: Date?, minDate: Date?, maxDate: Date?
-    ) { // Create a new instance of MaterialDatePicker and return it
+    ) {
+
+        // Create a new instance of MaterialDatePicker and return it
         val startDate = minDate?.time ?: this.defaultMinDateOfDatePicker
         val endDate = maxDate?.time ?: this.defaultMaxDateOfDatePicker
 
@@ -1335,7 +1352,6 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             when (tempLoyaltyCardField) {
                 LoyaltyCardField.validFrom -> {
                     formatDateField(
-                        context = this@LoyaltyCardEditActivity,
                         textField = binding.validFromField,
                         date = newDate
                     )
@@ -1344,7 +1360,6 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
                 LoyaltyCardField.expiry -> {
                     formatDateField(
-                        context = this@LoyaltyCardEditActivity,
                         textField = binding.expiryField,
                         date = newDate
                     )
@@ -1376,13 +1391,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         if (isFinishing) return
 
         if (tempStoredOldBarcodeValue != null) {
-            askBarcodeChange { performSave() }
-        } else {
-            performSave()
+            return askBarcodeChange(::doSave)
         }
-    }
 
-    private fun performSave() {
         var hasError = false
 
         with(viewModel.loyaltyCard) {
@@ -1533,7 +1544,6 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         val destUri = "file://${cropOutput.absolutePath}".toUri()
         Log.d("cropper", "asking cropper to output to $destUri")
 
-        // sniff the input image for width and height to work around a ucrop bug
         val title = when {
             requestedFrontImage() -> resources.getString(R.string.setFrontImage)
             requestedBackImage() -> resources.getString(R.string.setBackImage)
@@ -1551,7 +1561,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
             cardShapeDefault = true
             sourceWidth = 0f
             sourceHeight = 0f
-        } else { // sniff the input image for width and height to work around a ucrop bug
+        } else {
+
+            // sniff the input image for width and height to work around a ucrop bug
             val image: Bitmap? = try {
                 contentResolver.openInputStream(sourceUri)?.use { stream ->
                     BitmapFactory.decodeStream(stream)
@@ -1605,7 +1617,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
         ucropIntent.setClass(this, UCropWrapper::class.java)
 
-        for (i in 0..<binding.toolbar.childCount) { // send toolbar font details to ucrop wrapper
+        for (i in 0..<binding.toolbar.childCount) {
+
+            // send toolbar font details to ucrop wrapper
             val child = binding.toolbar.getChildAt(i)
             if (child is AppCompatTextView) {
                 ucropIntent.putExtra(
@@ -1697,13 +1711,9 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
 
     private fun showPart(part: String) {
         if (tempStoredOldBarcodeValue != null) {
-            askBarcodeChange { performShowPart(part) }
-        } else {
-            performShowPart(part)
+            return askBarcodeChange { showPart(part) }
         }
-    }
 
-    private fun performShowPart(part: String) {
         val isCard = part == getString(R.string.card)
         val isOptions = part == getString(R.string.options)
         val isPhotos = part == getString(R.string.photos)
@@ -1735,6 +1745,23 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         return currencySymbols[currency.currencyCode]
     }
 
+    fun formatDateField(textField: EditText, date: Date?) {
+        textField.setTag(date)
+
+        textField.setText(
+            if (date == null) {
+                @StringRes val textRes: Int = when (textField.id) {
+                    R.id.validFromField -> R.string.anyDate
+                    R.id.expiryField -> R.string.never
+                    else -> throw IllegalArgumentException("Unknown textField Id ${textField.id}")
+                }
+                getString(textRes)
+            } else {
+                DateFormat.getDateInstance(DateFormat.LONG).format(date)
+            }
+        )
+    }
+
     companion object {
         private const val TAG = "Catima"
         private const val PICK_DATE_REQUEST_KEY = "pick_date_request"
@@ -1758,23 +1785,6 @@ class LoyaltyCardEditActivity : CatimaAppCompatActivity(),
         private val tempCropImageName =
             LoyaltyCardEditActivity::class.java.getSimpleName() + "_crop_image.png"
         private val tempCropImageFormat = CompressFormat.PNG
-
-        fun formatDateField(context: Context, textField: EditText, date: Date?) {
-            textField.setTag(date)
-
-            textField.setText(
-                if (date == null) {
-                    @StringRes val textRes: Int = when (textField.id) {
-                        R.id.validFromField -> R.string.anyDate
-                        R.id.expiryField -> R.string.never
-                        else -> throw IllegalArgumentException("Unknown textField Id ${textField.id}")
-                    }
-                    context.getString(textRes)
-                } else {
-                    DateFormat.getDateInstance(DateFormat.LONG).format(date)
-                }
-            )
-        }
 
         private fun localDateToUtcMillis(date: Date): Long {
             val localCal = Calendar.getInstance().apply { time = date }

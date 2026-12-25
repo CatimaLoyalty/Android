@@ -10,7 +10,6 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.Icon
 import android.os.Build
-import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -24,7 +23,6 @@ import androidx.core.graphics.scale
 private const val TAG = "catima.listwidget"
 
 private const val FALLBACK_MAX_BYTES = 15_000_000L
-private const val ITEM_CLICK = "listwidget.ACTION_WIDGET_ITEM_CLICK"
 
 class ListWidget : AppWidgetProvider() {
     fun updateAll(context: Context) {
@@ -47,30 +45,6 @@ class ListWidget : AppWidgetProvider() {
         }
         val dm = context.resources.displayMetrics
         return 6L * dm.widthPixels.toLong() * dm.heightPixels.toLong()
-    }
-
-    override fun onReceive(context: Context?, intent: Intent?) {
-        super.onReceive(context, intent)
-
-        if (intent?.action == "${context?.packageName}.${ITEM_CLICK}") {
-            val bundleId = intent.getIntExtra(LoyaltyCardViewActivity.BUNDLE_ID, -1)
-            if (bundleId != -1) {
-                context!!.startActivity(
-                    Intent(context, LoyaltyCardViewActivity::class.java).apply {
-                        putExtras(Bundle().apply {
-                            putInt(LoyaltyCardViewActivity.BUNDLE_ID, bundleId)
-                        })
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    }
-                )
-            } else {
-                context!!.startActivity(
-                    Intent(context, MainActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    }
-                )
-            }
-        }
     }
 
     override fun onUpdate(
@@ -147,10 +121,13 @@ class ListWidget : AppWidgetProvider() {
             if (loyaltyCards.isNotEmpty()) {
                 // If we have cards, create the list
                 views = RemoteViews(context.packageName, R.layout.list_widget)
-                val templateIntent = Intent(context, ListWidget::class.java).apply {
-                    action = "${context.packageName}.${ITEM_CLICK}"
+                // Open the card screen straight from the widget. A broadcast that then starts the
+                // activity from the background is blocked by some launchers once Catima's process
+                // has been stopped (#3467).
+                val templateIntent = Intent(context, LoyaltyCardViewActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 }
-                val pendingIntent = PendingIntent.getBroadcast(
+                val pendingIntent = PendingIntent.getActivity(
                     context,
                     0,
                     templateIntent,
@@ -229,9 +206,10 @@ class ListWidget : AppWidgetProvider() {
             // Add the card ID to the intent template
             val fillInIntent = Intent()
             if (isRealCard) {
-                fillInIntent.apply {
-                    putExtra(LoyaltyCardViewActivity.BUNDLE_ID, loyaltyCard.id)
-                }
+                fillInIntent.putExtra(LoyaltyCardViewActivity.BUNDLE_ID, loyaltyCard.id)
+            } else {
+                // "View more" has no card, so the card screen hands over to the card list
+                fillInIntent.putExtra(LoyaltyCardViewActivity.BUNDLE_SHOW_CARD_LIST, true)
             }
 
             setOnClickFillInIntent(R.id.item_container, fillInIntent)

@@ -4,6 +4,8 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 
+import androidx.annotation.Nullable;
+
 import net.lingala.zip4j.io.inputstream.ZipInputStream;
 import net.lingala.zip4j.model.LocalFileHeader;
 
@@ -128,10 +130,12 @@ public class CatimaImporter implements Importer {
             LoyaltyCard existing = DBHelper.getLoyaltyCard(context, database, card.id);
             if (existing == null) {
                 DBHelper.insertLoyaltyCard(database, context, card.id, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
-                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
+                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus,
+                        usableUuid(database, card.uuid));
             } else if (!isDuplicate(context, existing, card, existingImages, imageChecksums)) {
                 long newId = DBHelper.insertLoyaltyCard(database, context, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
-                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
+                        card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus,
+                        usableUuid(database, card.uuid));
                 idMap.put(card.id, (int) newId);
             }
         }
@@ -150,6 +154,19 @@ public class CatimaImporter implements Importer {
         }
 
         return idMap;
+    }
+
+    /**
+     * Returns the imported UUID if it can be used, or null if the card should get a
+     * newly generated one (no UUID in the file, or another card already has it).
+     */
+    @Nullable
+    private static String usableUuid(SQLiteDatabase database, @Nullable String uuid) {
+        if (uuid == null || uuid.isEmpty() || DBHelper.loyaltyCardUuidExists(database, uuid)) {
+            return null;
+        }
+
+        return uuid;
     }
 
     public boolean isDuplicate(Context context, final LoyaltyCard existing, final LoyaltyCard card, final Set<String> existingImages, final Map<String, String> imageChecksums) throws IOException {
@@ -500,7 +517,7 @@ public class CatimaImporter implements Importer {
             // We catch this exception so we can still import old backups
         }
 
-        return new LoyaltyCard(
+        LoyaltyCard loyaltyCard = new LoyaltyCard(
                 id,
                 store,
                 note,
@@ -525,6 +542,10 @@ public class CatimaImporter implements Importer {
                 null,
                 null
         );
+        // This field did not exist in earlier backups
+        loyaltyCard.setUuid(CSVHelpers.extractString(DBHelper.LoyaltyCardDbIds.UUID, record, null));
+
+        return loyaltyCard;
     }
 
     /**

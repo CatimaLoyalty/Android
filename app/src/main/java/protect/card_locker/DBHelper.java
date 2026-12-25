@@ -24,17 +24,20 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 import protect.card_locker.contentprovider.CardsContentProvider;
 
 public class DBHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "Catima.db";
     public static final int ORIGINAL_DATABASE_VERSION = 1;
-    public static final int DATABASE_VERSION = 20;
+    public static final int DATABASE_VERSION = 21;
 
     // NB: changing these values requires a migration
     public static final int DEFAULT_ZOOM_LEVEL = 100;
     public static final int DEFAULT_ZOOM_LEVEL_WIDTH = 100;
+
+    public static final String UUID_INDEX = "cards_uuid_index";
 
     public static class LoyaltyCardDbGroups {
         public static final String TABLE = "groups";
@@ -62,6 +65,7 @@ public class DBHelper extends SQLiteOpenHelper {
         public static final String ZOOM_LEVEL = "zoomlevel";
         public static final String ZOOM_LEVEL_WIDTH = "zoomlevelwidth";
         public static final String ARCHIVE_STATUS = "archive";
+        public static final String UUID = "uuid";
     }
 
     public static class LoyaltyCardDbIdsGroups {
@@ -100,16 +104,9 @@ public class DBHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
-    @Override
-    public void onCreate(SQLiteDatabase db) {
-        // create table for card groups
-        db.execSQL("CREATE TABLE " + LoyaltyCardDbGroups.TABLE + "(" +
-                LoyaltyCardDbGroups.ID + " TEXT primary key not null," +
-                LoyaltyCardDbGroups.ORDER + " INTEGER DEFAULT '0')");
-
-        // create table for cards
+    private static void createCardsTable(SQLiteDatabase db, String tableName) {
         // Balance is TEXT and not REAL to be able to store a BigDecimal without precision loss
-        db.execSQL("CREATE TABLE " + LoyaltyCardDbIds.TABLE + "(" +
+        db.execSQL("CREATE TABLE " + tableName + "(" +
                 LoyaltyCardDbIds.ID + " INTEGER primary key autoincrement," +
                 LoyaltyCardDbIds.STORE + " TEXT not null," +
                 LoyaltyCardDbIds.NOTE + " TEXT not null," +
@@ -126,7 +123,24 @@ public class DBHelper extends SQLiteOpenHelper {
                 LoyaltyCardDbIds.LAST_USED + " INTEGER DEFAULT '0', " +
                 LoyaltyCardDbIds.ZOOM_LEVEL + " INTEGER DEFAULT '" + DEFAULT_ZOOM_LEVEL + "', " +
                 LoyaltyCardDbIds.ZOOM_LEVEL_WIDTH + " INTEGER DEFAULT '" + DEFAULT_ZOOM_LEVEL_WIDTH + "', " +
-                LoyaltyCardDbIds.ARCHIVE_STATUS + " INTEGER DEFAULT '0' )");
+                LoyaltyCardDbIds.ARCHIVE_STATUS + " INTEGER DEFAULT '0', " +
+                LoyaltyCardDbIds.UUID + " TEXT not null)");
+    }
+
+    private static void createUuidIndex(SQLiteDatabase db) {
+        db.execSQL("CREATE UNIQUE INDEX " + UUID_INDEX + " ON " + LoyaltyCardDbIds.TABLE + "(" + LoyaltyCardDbIds.UUID + ")");
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // create table for card groups
+        db.execSQL("CREATE TABLE " + LoyaltyCardDbGroups.TABLE + "(" +
+                LoyaltyCardDbGroups.ID + " TEXT primary key not null," +
+                LoyaltyCardDbGroups.ORDER + " INTEGER DEFAULT '0')");
+
+        // create table for cards
+        createCardsTable(db, LoyaltyCardDbIds.TABLE);
+        createUuidIndex(db);
 
         // create associative table for cards in groups
         db.execSQL("CREATE TABLE " + LoyaltyCardDbIdsGroups.TABLE + "(" +
@@ -499,6 +513,34 @@ public class DBHelper extends SQLiteOpenHelper {
             db.endTransaction();
         }
 
+        if (oldVersion < 21 && newVersion >= 21) {
+            // SQLite cannot add a NOT NULL column without a default, so fill the UUIDs
+            // in a nullable column first and then rebuild the table with the constraint.
+            db.beginTransaction();
+
+            db.execSQL("ALTER TABLE " + LoyaltyCardDbIds.TABLE
+                    + " ADD COLUMN " + LoyaltyCardDbIds.UUID + " TEXT");
+            Cursor cursor = db.rawQuery("SELECT " + LoyaltyCardDbIds.ID + " FROM " + LoyaltyCardDbIds.TABLE + ";", null, null);
+
+            while (cursor.moveToNext()) {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow(LoyaltyCardDbIds.ID));
+                ContentValues uuidValues = new ContentValues();
+                uuidValues.put(LoyaltyCardDbIds.UUID, generateUuid());
+                db.update(LoyaltyCardDbIds.TABLE, uuidValues, whereAttrs(LoyaltyCardDbIds.ID), withArgs(id));
+            }
+
+            cursor.close();
+
+            final String newTable = "cards_new";
+            createCardsTable(db, newTable);
+            db.execSQL("INSERT INTO " + newTable + " SELECT * FROM " + LoyaltyCardDbIds.TABLE);
+            db.execSQL("DROP TABLE " + LoyaltyCardDbIds.TABLE);
+            db.execSQL("ALTER TABLE " + newTable + " RENAME TO " + LoyaltyCardDbIds.TABLE);
+            createUuidIndex(db);
+
+            db.setTransactionSuccessful();
+            db.endTransaction();
+        }
     }
 
     public static Set<String> imageFiles(Context context, final SQLiteDatabase database) {
@@ -563,6 +605,19 @@ public class DBHelper extends SQLiteOpenHelper {
             final String barcodeId, final CatimaBarcode barcodeType, final @NonNull Charset barcodeEncoding,
             final Integer headerColor,
             final int starStatus, final Long lastUsed, final int archiveStatus) {
+        return insertLoyaltyCard(database, context, store, note, validFrom, expiry, balance, balanceType, cardId,
+                barcodeId, barcodeType, barcodeEncoding, headerColor, starStatus, lastUsed, archiveStatus, null);
+    }
+
+    /**
+     * @param uuid the UUID of the new card, or null to generate a random one
+     */
+    public static long insertLoyaltyCard(
+            final SQLiteDatabase database, final Context context, final String store, final String note, final Date validFrom,
+            final Date expiry, final BigDecimal balance, final Currency balanceType, final String cardId,
+            final String barcodeId, final CatimaBarcode barcodeType, final @NonNull Charset barcodeEncoding,
+            final Integer headerColor,
+            final int starStatus, final Long lastUsed, final int archiveStatus, final @Nullable String uuid) {
         database.beginTransaction();
 
         // Card
@@ -581,6 +636,7 @@ public class DBHelper extends SQLiteOpenHelper {
         contentValues.put(LoyaltyCardDbIds.STAR_STATUS, starStatus);
         contentValues.put(LoyaltyCardDbIds.LAST_USED, lastUsed != null ? lastUsed : Utils.getUnixTime());
         contentValues.put(LoyaltyCardDbIds.ARCHIVE_STATUS, archiveStatus);
+        contentValues.put(LoyaltyCardDbIds.UUID, uuid != null ? uuid : generateUuid());
         long id = database.insert(LoyaltyCardDbIds.TABLE, null, contentValues);
 
         // FTS
@@ -601,6 +657,20 @@ public class DBHelper extends SQLiteOpenHelper {
             final CatimaBarcode barcodeType, final @NonNull Charset barcodeEncoding,
             final Integer headerColor, final int starStatus,
             final Long lastUsed, final int archiveStatus) {
+        return insertLoyaltyCard(database, context, id, store, note, validFrom, expiry, balance, balanceType, cardId,
+                barcodeId, barcodeType, barcodeEncoding, headerColor, starStatus, lastUsed, archiveStatus, null);
+    }
+
+    /**
+     * @param uuid the UUID of the new card, or null to generate a random one
+     */
+    public static long insertLoyaltyCard(
+            final SQLiteDatabase database, final Context context, final int id, final String store, final String note,
+            final Date validFrom, final Date expiry, final BigDecimal balance,
+            final Currency balanceType, final String cardId, final String barcodeId,
+            final CatimaBarcode barcodeType, final @NonNull Charset barcodeEncoding,
+            final Integer headerColor, final int starStatus,
+            final Long lastUsed, final int archiveStatus, final @Nullable String uuid) {
         database.beginTransaction();
 
         // Card
@@ -620,6 +690,7 @@ public class DBHelper extends SQLiteOpenHelper {
         contentValues.put(LoyaltyCardDbIds.STAR_STATUS, starStatus);
         contentValues.put(LoyaltyCardDbIds.LAST_USED, lastUsed != null ? lastUsed : Utils.getUnixTime());
         contentValues.put(LoyaltyCardDbIds.ARCHIVE_STATUS, archiveStatus);
+        contentValues.put(LoyaltyCardDbIds.UUID, uuid != null ? uuid : generateUuid());
         database.insert(LoyaltyCardDbIds.TABLE, null, contentValues);
 
         // FTS
@@ -697,6 +768,15 @@ public class DBHelper extends SQLiteOpenHelper {
             notifyChange(database, context, CardsContentProvider.CARDS_URI);
         }
         return (rowsUpdated == 1);
+    }
+
+    private static String generateUuid() {
+        return UUID.randomUUID().toString();
+    }
+
+    public static boolean loyaltyCardUuidExists(SQLiteDatabase database, String uuid) {
+        return DatabaseUtils.queryNumEntries(database, LoyaltyCardDbIds.TABLE,
+                whereAttrs(LoyaltyCardDbIds.UUID), withArgs(uuid)) > 0;
     }
 
     public static boolean updateLoyaltyCardLastUsed(SQLiteDatabase database, final int id) {

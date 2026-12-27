@@ -33,11 +33,11 @@ NooB9496
 Taco
 delvani
 109247019824
+Hosted Weblate user 54392
 Milo Ivir
 nadiafekihahmed
 pfaffenrodt
 Aayush Gupta
-Hosted Weblate user 54392
 Scrambled777
 josé m
 Kachelkaiser
@@ -47,20 +47,20 @@ Jiri Grönroos
 Giovanni Donisi
 HudobniVolk
 Warder
-Balázs Meskó
-Traductor
 AMIR-G98
+Traductor
+Balázs Meskó
 Samantaz Fox
 mdvhimself
+justcontributor
 josé m.
+Watchman89
 Stephan Paternotte
 Feike
 Arno-github
-justcontributor
 Sergio Paredes
 Cliff Heraldo
 Ankit Tiwari
-Watchman89
 Jose Delvani
 Robin
 ssantos

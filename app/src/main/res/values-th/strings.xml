@@ -54,9 +54,9 @@
     <string name="exportFailed">ไม่สามารถส่งออกได้</string>
     <string name="importing">กำลังนำเข้า…</string>
     <string name="exporting">กำลังส่งออก…</string>
-    <string name="storageReadPermissionRequired">จำเป็นต้องมีการอนุญาตการอ่านข้อมูลพื้นที่จัดเก็บเพื่อดำเนินการต่อ…</string>
-    <string name="cameraPermissionRequired">จำเป็นต้องมีการอนุญาตการเข้าถึงกล้องเพื่อดำเนินการต่อ…</string>
-    <string name="permissionReadCardsLabel">การอนุญาตอ่านบัตร Catima</string>
+    <string name="storageReadPermissionRequired">จำเป็นต้องมีการขอสิทธิ์การอ่านพื้นที่จัดเก็บเพื่อดำเนินการต่อ…</string>
+    <string name="cameraPermissionRequired">จำเป็นต้องมีการขอสิทธิ์การเข้าถึงกล้องเพื่อดำเนินการต่อ…</string>
+    <string name="permissionReadCardsLabel">อ่านบัตร Catima</string>
     <string name="permissionReadCardsDescription">อ่านบัตร Catima และรายละเอียดทั้งหมด รวมไปถึงบันทึกและรูปภาพของคุณ</string>
     <string name="cameraPermissionDeniedTitle">ไม่สามารถเข้าถึงกล้องได้</string>
     <string name="noCameraPermissionDirectToSystemSetting">Catima จำเป็นต้องเข้าถึงกล้องของคุณเพื่อสแกนบาร์โค้ด แตะที่นี่เพื่อเปลี่ยนการตั้งค่าการอนุญาตของคุณ</string>
@@ -259,7 +259,7 @@
     <string name="settings_category_title_privacy">ความเป็นส่วนตัว</string>
     <string name="settings_wear_sync">ซิงค์กับ Wear OS</string>
     <string name="settings_wear_sync_summary">อนุญาตให้แอปเสริมของ Wear OS อ่านบัตรของคุณผ่าน Bluetooth</string>
-    <string name="wear_sync_permission_required">Catima ต้องการการอนุญาตที่คุณปฏิเสธเพื่อซิงค์กับสมาร์ทวอทช์ Wear OS ของคุณ</string>
+    <string name="wear_sync_permission_required">Catima ต้องการขอสิทธิ์ที่คุณปฏิเสธเพื่อซิงค์กับสมาร์ทวอทช์ Wear OS ของคุณ</string>
     <string name="settings_wear_sync_devices">อุปกรณ์ Wear OS ที่อนุญาต</string>
     <string name="settings_wear_sync_devices_summary">จัดการอุปกรณ์ที่อนุญาตให้ซิงค์ผ่าน Bluetooth</string>
     <string name="settings_wear_sync_no_devices">ไม่มีอุปกรณ์ที่อนุญาต</string>
@@ -276,7 +276,7 @@
     </plurals>
     <string name="settings_wear_sync_unpair_title">นำอุปกรณ์ออก?</string>
     <string name="settings_wear_sync_unpair_message">นำ <xliff:g>%1$s</xliff:g> ออกจาก Catima? อุปกรณ์นี้จะไม่สามารถซิงค์บัตรของคุณได้อีกต่อไป</string>
-    <string name="settings_wear_sync_unblock_message">นำ <xliff:g>%1$s</xliff:g> ออกจากรายการบล็อก? อุปกรณ์นี้จะสามารถขออนุญาตการเข้าถึงได้อีกครั้ง</string>
+    <string name="settings_wear_sync_unblock_message">นำ <xliff:g>%1$s</xliff:g> ออกจากรายการบล็อก? อุปกรณ์นี้จะสามารถขอสิทธิ์การเข้าถึงได้อีกครั้ง</string>
     <string name="settings_wear_sync_unpair">นำออก</string>
     <string name="settings_wear_sync_device_name"><xliff:g>%1$s</xliff:g> (<xliff:g>%2$s</xliff:g>)</string>
     <string name="settings_wear_sync_tap_to_remove">แตะที่อุปกรณ์เพื่อนำออก</string>

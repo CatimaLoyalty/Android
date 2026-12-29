@@ -1,22 +1,23 @@
-Ne kotorásszon többé hűségkártyáiért a pénztárnál vagy egy webshopnál történő fizetésnél.
-<b>Szkennelje be a vonalkódokat a telefonja kamerájával, és felejtse el a kártyákat.</b>
+Ne keresgélj többé műanyag pontgyűjtő kártyákat a bolti vagy webáruházi pénztárnál.
+<b>Olvasd be a vonalkódokat a telefonod kamerájával, és felejtsd el a kártyákat.</b>
 
-Felejtse el teljesen a pénztárcáját, vagy innentől csak a legfontosabb értékeket tartsa benne.
+Felejtsd el a pénztárcádat, vagy tartsd ultralight állapotban az értékeidnek.
 
-Ezzel a mindennapi kellékkel felszabadul a pénztárcájában a plasztikkártyák helye.
+Ezzel a nélkülözhetetlen mindennapi eszközzel a haszontalan műanyagot készpénzre cserélheted.
 
-- A minimális engedélyeknek köszönhetően csökkentheti a kémkedés esélyét. Nem igényel internetet, és nincsenek reklámok.
-- Adjon hozzá kártyákat, vagy sima kódokat, majd szabja személyre színezéssel.
-- Kézileg is hozzáadhat kódot, ha nincs a kártyán vonalkód, vagy valamiért nem olvasható be.
-- Importáljon kártyákat más appokból: Catima, FidMe, Loyalty Card Keychain és Voucher Vault.
-- Készítsen biztonsági mentést kártyáiról, vagy hordozza át másik eszközre.
-- Osszon meg kuponokat, exkluzív ajánlatokat, promóciós kódokat, vagy kártyákat és kódokat bármely appal.
-- Sötét téma és akadálymentesítés a gyengén látó felhasználóinknak.
-- Mindenki számára elérhető a szabad szoftveres közösség jóvoltából.
-- Több mint 40 nyelven honosított.
-- Ingyenes, a közösség tagjai járulnak hozzá a fejlesztéshez.
-- Használja, tanulmányozza, változtassa és ossza meg; <i>mindenkivel</i>.
-- Nem csak szabad és nyílt forráskódú. <i>Copyleft</i> licencű, szabad (GPLv3+) kártyakezelő szoftver.
+- Kerüld el a kémkedést: nagyon kevés engedélyt kér. Nincs internet-hozzáférés és nincsenek reklámok.
+- Adj hozzá kártyákat és kódokat névvel és testreszabható színekkel.
+- Kézi kódbevitel, ha nincs vonalkód, vagy nem használható.
+- Kártyák és kódok importálása fájlokból, Catimából, FidMe-ből, Loyalty Card Keychainből és Voucher Vaultból.
+- Készíts biztonsági mentést minden kártyádról, és vidd át őket egy új eszközre, ha szeretnéd.
+- Oszd meg a kuponokat, exkluzív ajánlatokat, promóciós kódokat, kártyákat és kódokat bármelyik appal.
+- Szinkronizálás támogatott Gadgetbridge vagy Wear OS okosórákkal.
+- Sötét téma és kisegítő lehetőségek látássérült felhasználóknak.
+- Mindenkinek készült, a szabad szoftver közösség által.
+- Kézzel készített fordítások több mint 40 nyelvre.
+- Ingyenes, közösségi hozzájárulások támogatják.
+- Használd, tanulmányozd, módosítsd és oszd meg, ahogy szeretnéd; <i>mindenkivel</i>.
+- Nem csak szabad szoftver / nyílt forráskód. <i>Copyleft</i> szabad szoftver (GPLv3+) kártyakezelés.
 
-Egyszerűsítse le az életét és a vásárlást, ne hagyjon el több blokkot, hűségkártyát vagy repjegyet.
-Vigye magával a hűségpontjait és bónuszait, és mentse el azokat útközben.
+Egyszerűsítsd az életed és a vásárlást, és soha többé ne veszíts el papíralapú nyugtát, bolti ajándékkártyát vagy repülőjegyet.
+Vidd magaddal minden jutalmadat és bónuszodat, és spórolj útközben.

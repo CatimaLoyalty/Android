@@ -1,2 +1,2 @@
-- Bluetooth-server toegevoegd voor ondersteuning van de Wear OS companion app
+- Bluetooth-server toegevoegd voor ondersteuning van de Wear OS-companionapp
 - Ingesloten CHANGELOG verwijderd

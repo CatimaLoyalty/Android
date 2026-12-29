@@ -89,7 +89,7 @@
     <string name="balanceSentence">Saldo: <xliff:g>%s</xliff:g></string>
     <string name="chooseImportType">Gegevens importeren uit</string>
     <string name="app_loyalty_card_keychain">Klantenkaartkluis</string>
-    <string name="settings_disable_lockscreen_while_viewing_card">Weergave boven het vergrendelscherm</string>
+    <string name="settings_disable_lockscreen_while_viewing_card">Weergeven boven het vergrendelscherm</string>
     <string name="settings_keep_screen_on">Scherm niet uitschakelen</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="accept">Accepteren</string>
@@ -259,12 +259,12 @@
     <string name="failedLaunchingFileManager">Geen ondersteunde bestandsbeheerder aangetroffen</string>
     <string name="multipleBarcodesFoundPleaseChooseOne">Welke van de gevonden barcodes wil je gebruiken?</string>
     <string name="pageWithNumber">Pagina <xliff:g>%d</xliff:g></string>
-    <string name="noCameraFoundGuideText">Jouw apparaat lijkt niet over een camera te beschikken. Als het dat wel doet, probeer het apparaat dan opnieuw op te starten. Gebruik anders de knop \"Meer opties\" beneden om handmatig een streepjescode in te voeren.</string>
+    <string name="noCameraFoundGuideText">Jouw apparaat lijkt geen camera te hebben. Als het dat wel heeft, probeer het apparaat dan opnieuw op te starten. Gebruik anders de knop \"Meer opties\" hieronder om handmatig een streepjescode in te voeren.</string>
     <string name="importCancelled">Importeren geannuleerd</string>
     <string name="exportCancelled">Exporteren geannuleerd</string>
     <string name="useFrontImage">Gebruik voorzijde van kaart</string>
     <string name="useBackImage">Gebruik achterzijde van kaart</string>
-    <string name="settings_use_volume_keys_navigation">Verwissel kaart met de volume knoppen</string>
+    <string name="settings_use_volume_keys_navigation">Kaart wisselen met volumeknoppen</string>
     <string name="settings_use_volume_keys_navigation_summary">Gebruik de volume knoppen om te wisselen van getoonde kaart</string>
     <string name="settings_category_title_cards_overview">Kaartenoverzicht</string>
     <string name="settings_column_count_landscape">Kolommen in landschapmodus</string>
@@ -277,7 +277,7 @@
     <string name="settings_column_count_1">1</string>
     <string name="settings_column_count_6">6</string>
     <string name="settings_column_count_7">7</string>
-    <string name="addFromPkpass">Kies een Passbook bestand (.pkpass / .pkpasses)</string>
+    <string name="addFromPkpass">Kies een Passbook-bestand (.pkpass / .pkpasses)</string>
     <string name="unsupportedFile">Dit bestand wordt niet ondersteund</string>
     <string name="generic_error_please_retry">Er is een fout opgetreden</string>
     <string name="sort_by_valid_from">Op geldig vanaf</string>
@@ -291,7 +291,7 @@
     <string name="acra_catima_has_crashed">Sorry, <xliff:g id="app_name">%s</xliff:g> is gecrasht. Je kunt ons helpen dit op te lossen door een foutrapport te sturen.</string>
     <string name="acra_explain_crash">Voeg als het kan wat meer details toe over wat je aan het doen was:</string>
     <string name="acra_crash_email_subject"><xliff:g id="app_name">%s</xliff:g> foutrapport</string>
-    <string name="pref_enable_acra">Vraag om foutrapporten te versturen</string>
+    <string name="pref_enable_acra">Vragen om foutrapporten te versturen</string>
     <string name="pref_enable_acra_summary">Als dit aanstaat, zal je gevraagd worden om foutrapporten te sturen als de app crasht. Dit zal nooit automatisch gebeuren.</string>
     <string name="nothing_to_copy">Geen waarde gevonden</string>
     <string name="copied_to_clipboard">Gekopieerd naar klembord</string>

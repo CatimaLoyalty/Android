@@ -8,9 +8,10 @@ Con esta ferramenta de uso esencial (EDC) podes substituír o plástico inútil 
 - Evita o rastrexo ao precisar poucos permisos. Sen acceso a internet nin publicidade.
 - Engade tarxetas e códigos con nome e cores personalizadas.
 - Engade manualmente os códigos se non ten código propio, ou non se pode usar.
-- Importa tarxetas e códigos desde ficheiros, Catima, FidMe, Loyalty Card Keychain, Stocar e Voucher Vault.
+- Importa tarxetas e códigos desde ficheiros, Catima, FidMe, Loyalty Card Keychain e Voucher Vault.
 - Crea unha copia de apoio das tarxetas e transfíreas a outro dispositivo.
 - Comparte cupóns, ofertas exclusivas, códigos promocionais ou tarxetas e códigos usando calquera app.
+- Sincroniza con reloxos Gadgetbridge ou Wear OS compatibles.
 - Decorado escuro e opcións de accesibilidade para persoas con dificultades visuais.
 - Feita para todas as persoas de parte da comunidade do software libre.
 - Traducida a máis de 40 idiomas por persoas voluntarias.

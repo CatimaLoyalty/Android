@@ -304,4 +304,16 @@
     <string name="copy_value">Kopiraj vrijednost</string>
     <string name="copied_to_clipboard">Kopirano u međuspremnik</string>
     <string name="importCatimaMessage">Odaberite izvoz iz Catima za uvoz. \nKreirajte ga iz menija Uvoz/izvoz druge Catima aplikacije pritiskom na Izvoz.</string>
+    <string name="settings_disable_nfc_while_viewing_card">Pauziraj NFC</string>
+    <string name="settings_disable_nfc_while_viewing_card_summary">Privremeno zaustavlja NFC kako bi se spriječilo pokretanje NFC plaćanja tokom pregleda kartice</string>
+    <string name="sort_by_most_recently_added">Najnovije dodano</string>
+    <string name="zoomFrontImage">Uvećaj sliku s prednje strane</string>
+    <string name="zoomBackImage">Umanji sliku</string>
+    <string name="show_card_id">Prikaži ID kartice</string>
+    <string name="settings_wear_sync">Sinhronizacija sa Wear OS-om</string>
+    <string name="settings_wear_sync_summary">Omogućava pratećoj aplikaciji za Wear OS da putem Bluetootha čita vaše kartice</string>
+    <string name="wear_sync_permission_required">Catima treba dozvole koje ste odbili kako bi se sinhronizovala s vašim Wear OS pametnim satom</string>
+    <string name="settings_wear_sync_devices">Dozvoljeni Wear OS uređaji</string>
+    <string name="settings_wear_sync_devices_summary">Upravljajte uređajima kojima je dozvoljena sinhronizacija putem Bluetootha</string>
+    <string name="settings_wear_sync_no_devices">Nema dozvoljenih uređaja</string>
 </resources>

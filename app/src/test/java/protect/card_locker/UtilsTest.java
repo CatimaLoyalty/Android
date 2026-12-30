@@ -1,5 +1,6 @@
 package protect.card_locker;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 
 import android.content.res.TypedArray;
@@ -10,6 +11,10 @@ import androidx.test.core.app.ActivityScenario;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+
+import java.math.BigDecimal;
+import java.util.Currency;
+import java.util.Locale;
 
 import protect.card_locker.shared.ForegroundColorHelper;
 
@@ -31,6 +36,31 @@ public class UtilsTest {
                     assertFalse(ForegroundColorHelper.Companion.needsDarkForeground(color));
                 }
             });
+        }
+    }
+
+    @Test
+    public void parseBalanceRoundsPointsToWholeNumbers() throws Exception {
+        Locale originalLocale = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.US);
+            assertEquals(new BigDecimal("1"), Utils.parseBalance("0.5", null));
+            assertEquals(new BigDecimal("0"), Utils.parseBalance("0.49", null));
+        } finally {
+            Locale.setDefault(originalLocale);
+        }
+    }
+
+    @Test
+    public void parseBalanceRoundsToCurrencyFractionDigits() throws Exception {
+        Locale originalLocale = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.US);
+            Currency usd = Currency.getInstance("USD");
+            assertEquals(new BigDecimal("0.00"), Utils.parseBalance("0.004", usd));
+            assertEquals(new BigDecimal("0.01"), Utils.parseBalance("0.005", usd));
+        } finally {
+            Locale.setDefault(originalLocale);
         }
     }
 }

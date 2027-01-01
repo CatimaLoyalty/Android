@@ -190,7 +190,7 @@ final class LoyaltyCardViewDialogs {
                 }
 
                 input.setError(null);
-                boolean hasNonZeroValue = !balanceChange.equals(new BigDecimal(0));
+                boolean hasNonZeroValue = balanceChange.compareTo(BigDecimal.ZERO) != 0;
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(hasNonZeroValue);
                 dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(hasNonZeroValue);
             }

@@ -97,6 +97,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     public static final String BUNDLE_ID = "id";
     public static final String BUNDLE_CARDLIST = "cardList";
     public static final String BUNDLE_TRANSITION_RIGHT = "transition_right";
+    public static final String BUNDLE_SHOW_CARD_LIST = "showCardList";
 
     private long initTime = System.currentTimeMillis();
 
@@ -209,6 +210,16 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
         if (savedInstanceState == null) {
             Bundle incomingIntentExtras = getIntent().getExtras();
+
+            // The card list widget's "View more" item opens this screen without a card
+            if (incomingIntentExtras != null && incomingIntentExtras.getBoolean(BUNDLE_SHOW_CARD_LIST, false)) {
+                super.onCreate(savedInstanceState);
+                Intent mainIntent = new Intent(this, MainActivity.class);
+                mainIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(mainIntent);
+                finish();
+                return;
+            }
 
             if (incomingIntentExtras == null) {
                 Toast.makeText(this, R.string.noCardExistsError, Toast.LENGTH_LONG).show();

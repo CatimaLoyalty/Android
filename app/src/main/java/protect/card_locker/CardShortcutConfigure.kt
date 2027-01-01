@@ -46,6 +46,7 @@ class CardShortcutConfigure : CatimaAppCompatActivity(), CardAdapterListener, Me
         if (DBHelper.getLoyaltyCardCount(mDatabase) == 0) {
             Toast.makeText(this, R.string.noCardsMessage, Toast.LENGTH_LONG).show()
             finish()
+            return
         }
         
         val cardCursor = DBHelper.getLoyaltyCardCursor(mDatabase, DBHelper.LoyaltyCardArchiveFilter.All)
@@ -60,10 +61,18 @@ class CardShortcutConfigure : CatimaAppCompatActivity(), CardAdapterListener, Me
         layoutManager?.setSpanCount(Settings(this).getPreferredColumnCount())
     }
     
+    override fun onDestroy() {
+        if (mDatabase.isOpen) {
+            mDatabase.close()
+        }
+        super.onDestroy()
+    }
+    
     private fun onClickAction(position: Int) {
         val selected = DBHelper.getLoyaltyCardCursor(mDatabase, DBHelper.LoyaltyCardArchiveFilter.All)
         selected.moveToPosition(position)
         val loyaltyCard = LoyaltyCard.fromCursor(this, selected)
+        selected.close()
         
         Log.d(TAG, "Creating shortcut for card ${loyaltyCard.store}, ${loyaltyCard.id}")
         

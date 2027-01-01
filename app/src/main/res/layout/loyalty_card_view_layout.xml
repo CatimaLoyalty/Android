@@ -143,111 +143,130 @@
                 android:background="@android:color/transparent"/>
         </LinearLayout>
     </LinearLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <protect.card_locker.cardview.FullscreenBarcodeLayout
         android:id="@+id/fullscreen_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
-        <!-- Top white background that stays white even when scaling the fullscreen image-->
-        <ImageView
-            android:importantForAccessibility="no"
-            android:layout_height="0dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/fullscreen_content"
             android:layout_width="match_parent"
-            android:background="#FFFFFFFF"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/scaler_guideline" />
+            android:layout_height="match_parent">
 
-        <ImageView
-            android:importantForAccessibility="no"
-            android:id="@+id/fullscreen_image"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/scaler_guideline"
-            app:layout_constraintStart_toStartOf="@+id/scaler_startwidthguideline"
-            app:layout_constraintEnd_toEndOf="@+id/scaler_endwidthguideline"/>
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/scaler_guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            app:layout_constraintGuide_percent="0.5"/>
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/scaler_startwidthguideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="1"/>
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/scaler_endwidthguideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="1"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toTopOf="@+id/set_width_layout"
-            android:layout_marginBottom="25dp"
-            android:layout_marginStart="15.0dip"
-            android:layout_marginEnd="15.0dip">
-
-            <TextView
+            <!-- Top white background that stays white even when scaling the fullscreen image-->
+            <ImageView
+                android:id="@+id/fullscreen_background"
                 android:importantForAccessibility="no"
+                android:layout_height="0dp"
+                android:layout_width="match_parent"
+                android:background="#FFFFFFFF"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/scaler_guideline" />
+
+            <ImageView
+                android:importantForAccessibility="no"
+                android:id="@+id/fullscreen_image"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/scaler_guideline"
+                app:layout_constraintStart_toStartOf="@+id/scaler_startwidthguideline"
+                app:layout_constraintEnd_toEndOf="@+id/scaler_endwidthguideline"/>
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/scaler_guideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/height"/>
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.5"/>
 
-            <SeekBar
-                android:id="@+id/barcode_scaler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:contentDescription="@string/setBarcodeHeight"
-                android:max="100" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/set_width_layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="15.0dip"
-            android:layout_marginEnd="15.0dip"
-            app:layout_constraintBottom_toTopOf="@+id/fullscreen_button_minimize">
-
-            <TextView
-                android:importantForAccessibility="no"
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/scaler_startwidthguideline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/width"/>
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="1"/>
 
-            <SeekBar
-                android:id="@+id/barcode_widthscaler"
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/scaler_endwidthguideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="1"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ScrollView
+            android:id="@+id/fullscreen_controls"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:contentDescription="@string/setBarcodeWidth"
-                android:min="20"
-                android:max="100" />
-        </LinearLayout>
+                android:gravity="bottom"
+                android:orientation="vertical">
 
-        <ImageButton
-            android:id="@+id/fullscreen_button_minimize"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:src="@drawable/ic_baseline_expand_more_24"
-            android:tooltipText="@string/moveDown"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="25dp"
-            android:background="@android:color/transparent"/>
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                <LinearLayout
+                    android:id="@+id/set_height_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="25dp"
+                    android:layout_marginStart="15.0dip"
+                    android:layout_marginEnd="15.0dip">
+
+                    <TextView
+                        android:importantForAccessibility="no"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="@string/height"/>
+
+                    <SeekBar
+                        android:id="@+id/barcode_scaler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/setBarcodeHeight"
+                        android:max="100" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/set_width_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15.0dip"
+                    android:layout_marginEnd="15.0dip"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:importantForAccessibility="no"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="@string/width"/>
+
+                    <SeekBar
+                        android:id="@+id/barcode_widthscaler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/setBarcodeWidth"
+                        android:min="20"
+                        android:max="100" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/fullscreen_button_minimize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_baseline_expand_more_24"
+                    android:tooltipText="@string/moveDown"
+                    android:layout_marginBottom="25dp"
+                    android:background="@android:color/transparent"/>
+            </LinearLayout>
+        </ScrollView>
+    </protect.card_locker.cardview.FullscreenBarcodeLayout>
 
     <com.google.android.material.bottomappbar.BottomAppBar
         android:id="@+id/bottom_app_bar"

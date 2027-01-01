@@ -1,0 +1,1 @@
+- Correção: o cartão não estava sendo removido da lista de itens usados recentemente ao ser excluído durante a visualização

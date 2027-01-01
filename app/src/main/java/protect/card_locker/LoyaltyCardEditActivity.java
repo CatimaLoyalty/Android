@@ -60,6 +60,8 @@ import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.jaredrummler.android.colorpicker.ColorPickerDialog;
 import com.jaredrummler.android.colorpicker.ColorPickerDialogListener;
 import com.yalantis.ucrop.UCrop;
@@ -118,6 +120,8 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     public static final String BUNDLE_UPDATE = "update";
     public static final String BUNDLE_OPEN_SET_ICON_MENU = "openSetIconMenu";
     public static final String BUNDLE_ADDGROUP = "addGroup";
+
+    private static final String STATE_BARCODE_ERROR_CORRECTION_PAYLOAD = "barcodeErrorCorrectionPayload";
 
     ImageView thumbnail;
     ImageView thumbnailEditIcon;
@@ -210,7 +214,9 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     }
 
     protected void setLoyaltyCardCardId(@NonNull String cardId) {
+        String oldBarcodePayload = getBarcodePayload();
         viewModel.getLoyaltyCard().setCardId(cardId);
+        resetBarcodeErrorCorrectionLevelIfChanged(oldBarcodePayload);
 
         generateBarcode();
 
@@ -218,7 +224,9 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     }
 
     protected void setLoyaltyCardBarcodeId(@Nullable String barcodeId) {
+        String oldBarcodePayload = getBarcodePayload();
         viewModel.getLoyaltyCard().setBarcodeId(barcodeId);
+        resetBarcodeErrorCorrectionLevelIfChanged(oldBarcodePayload);
 
         generateBarcode();
 
@@ -226,11 +234,37 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     }
 
     protected void setLoyaltyCardBarcodeType(@Nullable CatimaBarcode barcodeType) {
+        String oldBarcodePayload = getBarcodePayload();
         viewModel.getLoyaltyCard().setBarcodeType(barcodeType);
+        resetBarcodeErrorCorrectionLevelIfChanged(oldBarcodePayload);
 
         generateBarcode();
 
         viewModel.setHasChanged(true);
+    }
+
+    private String getBarcodePayload() {
+        LoyaltyCard loyaltyCard = viewModel.getLoyaltyCard();
+        return loyaltyCard.barcodeId != null ? loyaltyCard.barcodeId : loyaltyCard.cardId;
+    }
+
+    // The error correction level only describes the original QR code, so drop it once that changes
+    private void resetBarcodeErrorCorrectionLevelIfChanged(String oldBarcodePayload) {
+        LoyaltyCard loyaltyCard = viewModel.getLoyaltyCard();
+        if (!Utils.equals(oldBarcodePayload, getBarcodePayload())
+                || loyaltyCard.barcodeType == null
+                || loyaltyCard.barcodeType.format() != BarcodeFormat.QR_CODE) {
+            loyaltyCard.setBarcodeErrorCorrectionLevel(null);
+        }
+    }
+
+    // Decoded barcodes always provide their own level, other bundles keep it only if the barcode is unchanged
+    private void updateLoyaltyCardFromBundle(@NonNull Bundle bundle) {
+        String oldBarcodePayload = getBarcodePayload();
+        viewModel.getLoyaltyCard().updateFromBundle(bundle, false);
+        if (!bundle.containsKey(LoyaltyCard.BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL)) {
+            resetBarcodeErrorCorrectionLevelIfChanged(oldBarcodePayload);
+        }
     }
 
     protected void setLoyaltyCardBarcodeEncoding(@NonNull Charset barcodeEncoding) {
@@ -285,9 +319,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
 
         // If the intent contains any loyalty card fields, override those fields in our current temp card
         if (b != null) {
-            LoyaltyCard loyaltyCard = viewModel.getLoyaltyCard();
-            loyaltyCard.updateFromBundle(b, false);
-            viewModel.setLoyaltyCard(loyaltyCard);
+            updateLoyaltyCardFromBundle(b);
         }
 
         Log.d(TAG, "Edit activity: id=" + viewModel.getLoyaltyCardId()
@@ -299,12 +331,31 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     @Override
     public void onSaveInstanceState(@NonNull Bundle savedInstanceState) {
         super.onSaveInstanceState(savedInstanceState);
+
+        // The level has no view to restore it, so keep it together with the barcode it belongs to
+        ErrorCorrectionLevel barcodeErrorCorrectionLevel = viewModel.getLoyaltyCard().barcodeErrorCorrectionLevel;
+        savedInstanceState.putString(LoyaltyCard.BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL, barcodeErrorCorrectionLevel != null ? barcodeErrorCorrectionLevel.name() : null);
+        savedInstanceState.putString(STATE_BARCODE_ERROR_CORRECTION_PAYLOAD, getBarcodePayload());
+        // The barcode ID field shows a label for null, which can equal a real barcode ID
+        savedInstanceState.putString(LoyaltyCard.BUNDLE_LOYALTY_CARD_BARCODE_ID, viewModel.getLoyaltyCard().barcodeId);
     }
 
     @Override
     public void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
         onRestoring = true;
         super.onRestoreInstanceState(savedInstanceState);
+
+        // Applied after the restored fields, which may have misread the barcode ID or reset the level of a card reloaded from the database
+        LoyaltyCard loyaltyCard = viewModel.getLoyaltyCard();
+        if (savedInstanceState.containsKey(LoyaltyCard.BUNDLE_LOYALTY_CARD_BARCODE_ID)) {
+            String oldBarcodePayload = getBarcodePayload();
+            loyaltyCard.setBarcodeId(savedInstanceState.getString(LoyaltyCard.BUNDLE_LOYALTY_CARD_BARCODE_ID));
+            resetBarcodeErrorCorrectionLevelIfChanged(oldBarcodePayload);
+        }
+        if (savedInstanceState.containsKey(LoyaltyCard.BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL)
+                && Utils.equals(savedInstanceState.getString(STATE_BARCODE_ERROR_CORRECTION_PAYLOAD), getBarcodePayload())) {
+            loyaltyCard.setBarcodeErrorCorrectionLevel(Utils.parseErrorCorrectionLevel(loyaltyCard.barcodeType, savedInstanceState.getString(LoyaltyCard.BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL)));
+        }
     }
 
     @Override
@@ -503,6 +554,11 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // Showing the stored barcode ID is not a user choice, even if it equals a menu label
+                if ((onResuming || onRestoring) && s.toString().equals(viewModel.getLoyaltyCard().barcodeId)) {
+                    return;
+                }
+
                 if (s.toString().equals(getString(R.string.sameAsCardId))) {
                     // If the user manually changes the barcode again make sure we disable the
                     // request to update it to match the card id (if changed)
@@ -663,9 +719,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
                     return;
                 }
 
-                LoyaltyCard loyaltyCard = viewModel.getLoyaltyCard();
-                loyaltyCard.updateFromBundle(resultIntentBundle, false);
-                viewModel.setLoyaltyCard(loyaltyCard);
+                updateLoyaltyCardFromBundle(resultIntentBundle);
                 generateBarcode();
                 viewModel.setHasChanged(true);
             }
@@ -1521,9 +1575,9 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         // This makes the DBHelper set it to the current date
         // So that new and edited card are always on top when sorting by recently used
         if (viewModel.getUpdateLoyaltyCard()) {
-            DBHelper.updateLoyaltyCard(mDatabase, this, viewModel.getLoyaltyCardId(), viewModel.getLoyaltyCard().store, viewModel.getLoyaltyCard().note, viewModel.getLoyaltyCard().validFrom, viewModel.getLoyaltyCard().expiry, viewModel.getLoyaltyCard().balance, viewModel.getLoyaltyCard().balanceType, viewModel.getLoyaltyCard().cardId, viewModel.getLoyaltyCard().barcodeId, viewModel.getLoyaltyCard().barcodeType, viewModel.getLoyaltyCard().barcodeEncoding, viewModel.getLoyaltyCard().headerColor, viewModel.getLoyaltyCard().starStatus, null, viewModel.getLoyaltyCard().archiveStatus);
+            DBHelper.updateLoyaltyCard(mDatabase, this, viewModel.getLoyaltyCardId(), viewModel.getLoyaltyCard().store, viewModel.getLoyaltyCard().note, viewModel.getLoyaltyCard().validFrom, viewModel.getLoyaltyCard().expiry, viewModel.getLoyaltyCard().balance, viewModel.getLoyaltyCard().balanceType, viewModel.getLoyaltyCard().cardId, viewModel.getLoyaltyCard().barcodeId, viewModel.getLoyaltyCard().barcodeType, viewModel.getLoyaltyCard().barcodeEncoding, viewModel.getLoyaltyCard().barcodeErrorCorrectionLevel, viewModel.getLoyaltyCard().headerColor, viewModel.getLoyaltyCard().starStatus, null, viewModel.getLoyaltyCard().archiveStatus);
         } else {
-            viewModel.setLoyaltyCardId((int) DBHelper.insertLoyaltyCard(mDatabase, this, viewModel.getLoyaltyCard().store, viewModel.getLoyaltyCard().note, viewModel.getLoyaltyCard().validFrom, viewModel.getLoyaltyCard().expiry, viewModel.getLoyaltyCard().balance, viewModel.getLoyaltyCard().balanceType, viewModel.getLoyaltyCard().cardId, viewModel.getLoyaltyCard().barcodeId, viewModel.getLoyaltyCard().barcodeType, viewModel.getLoyaltyCard().barcodeEncoding, viewModel.getLoyaltyCard().headerColor, 0, null, 0));
+            viewModel.setLoyaltyCardId((int) DBHelper.insertLoyaltyCard(mDatabase, this, viewModel.getLoyaltyCard().store, viewModel.getLoyaltyCard().note, viewModel.getLoyaltyCard().validFrom, viewModel.getLoyaltyCard().expiry, viewModel.getLoyaltyCard().balance, viewModel.getLoyaltyCard().balanceType, viewModel.getLoyaltyCard().cardId, viewModel.getLoyaltyCard().barcodeId, viewModel.getLoyaltyCard().barcodeType, viewModel.getLoyaltyCard().barcodeEncoding, viewModel.getLoyaltyCard().barcodeErrorCorrectionLevel, viewModel.getLoyaltyCard().headerColor, 0, null, 0));
         }
 
         try {
@@ -1634,11 +1688,17 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     }
 
     private void generateBarcode() {
+        // Skip intermediate rendering during initialization and state restoration.
+        if (!initDone || (onRestoring && !onResuming)) {
+            return;
+        }
+
         viewModel.getTaskHandler().flushTaskList(TaskHandler.TYPE.BARCODE, true, false, false);
 
         String cardIdString = viewModel.getLoyaltyCard().barcodeId != null ? viewModel.getLoyaltyCard().barcodeId : viewModel.getLoyaltyCard().cardId;
         CatimaBarcode barcodeFormat = viewModel.getLoyaltyCard().barcodeType;
         Charset barcodeEncoding = viewModel.getLoyaltyCard().barcodeEncoding;
+        ErrorCorrectionLevel barcodeErrorCorrectionLevel = viewModel.getLoyaltyCard().barcodeErrorCorrectionLevel;
 
         if (cardIdString == null || cardIdString.isEmpty() || barcodeFormat == null) {
             barcodeImageLayout.setVisibility(View.GONE);
@@ -1658,13 +1718,13 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
                             barcodeImage.getViewTreeObserver().removeOnGlobalLayoutListener(this);
 
                             Log.d(TAG, "ImageView size now known");
-                            BarcodeImageWriterTask barcodeWriter = new BarcodeImageWriterTask(getApplicationContext(), barcodeImage, cardIdString, barcodeFormat, barcodeEncoding, null, false, LoyaltyCardEditActivity.this, true, false);
+                            BarcodeImageWriterTask barcodeWriter = new BarcodeImageWriterTask(getApplicationContext(), barcodeImage, cardIdString, barcodeFormat, barcodeEncoding, barcodeErrorCorrectionLevel, null, false, LoyaltyCardEditActivity.this, true, false);
                             viewModel.getTaskHandler().executeTask(TaskHandler.TYPE.BARCODE, barcodeWriter);
                         }
                     });
         } else {
             Log.d(TAG, "ImageView size known known, creating barcode");
-            BarcodeImageWriterTask barcodeWriter = new BarcodeImageWriterTask(getApplicationContext(), barcodeImage, cardIdString, barcodeFormat, barcodeEncoding, null, false, this, true, false);
+            BarcodeImageWriterTask barcodeWriter = new BarcodeImageWriterTask(getApplicationContext(), barcodeImage, cardIdString, barcodeFormat, barcodeEncoding, barcodeErrorCorrectionLevel, null, false, this, true, false);
             viewModel.getTaskHandler().executeTask(TaskHandler.TYPE.BARCODE, barcodeWriter);
         }
     }

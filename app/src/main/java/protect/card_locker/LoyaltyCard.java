@@ -8,6 +8,9 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+
 import java.math.BigDecimal;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -33,6 +36,8 @@ public class LoyaltyCard {
     @Nullable
     public CatimaBarcode barcodeType;
     public Charset barcodeEncoding;
+    @Nullable
+    public ErrorCorrectionLevel barcodeErrorCorrectionLevel;
     @Nullable
     public Integer headerColor;
     public int starStatus;
@@ -66,6 +71,7 @@ public class LoyaltyCard {
     public static final String BUNDLE_LOYALTY_CARD_BARCODE_ID = "loyaltyCardBarcodeId";
     public static final String BUNDLE_LOYALTY_CARD_BARCODE_TYPE = "loyaltyCardBarcodeType";
     public static final String BUNDLE_LOYALTY_CARD_BARCODE_ENCODING = "loyaltyCardBarcodeEncoding";
+    public static final String BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL = "loyaltyCardBarcodeErrorCorrectionLevel";
     public static final String BUNDLE_LOYALTY_CARD_HEADER_COLOR = "loyaltyCardHeaderColor";
     public static final String BUNDLE_LOYALTY_CARD_STAR_STATUS = "loyaltyCardStarStatus";
     public static final String BUNDLE_LOYALTY_CARD_LAST_USED = "loyaltyCardLastUsed";
@@ -95,6 +101,7 @@ public class LoyaltyCard {
         setBarcodeId(null);
         setBarcodeType(null);
         setBarcodeEncoding(StandardCharsets.ISO_8859_1);
+        setBarcodeErrorCorrectionLevel(null);
         setHeaderColor(null);
         setStarStatus(0);
         setLastUsed(Utils.getUnixTime());
@@ -119,6 +126,7 @@ public class LoyaltyCard {
      * @param cardId
      * @param barcodeId
      * @param barcodeType
+     * @param barcodeErrorCorrectionLevel
      * @param headerColor
      * @param starStatus
      * @param lastUsed
@@ -129,7 +137,8 @@ public class LoyaltyCard {
     public LoyaltyCard(final int id, final String store, final String note, @Nullable final Date validFrom,
                        @Nullable final Date expiry, final BigDecimal balance, @Nullable final Currency balanceType,
                        final String cardId, @Nullable final String barcodeId, @Nullable final CatimaBarcode barcodeType,
-                       @NonNull final Charset barcodeEncoding, @Nullable final Integer headerColor, final int starStatus,
+                       @NonNull final Charset barcodeEncoding, @Nullable final ErrorCorrectionLevel barcodeErrorCorrectionLevel,
+                       @Nullable final Integer headerColor, final int starStatus,
                        final long lastUsed, final int zoomLevel, final int zoomLevelWidth, final int archiveStatus,
                        @Nullable Bitmap imageThumbnail, @Nullable String imageThumbnailPath,
                        @Nullable Bitmap imageFront, @Nullable String imageFrontPath,
@@ -145,6 +154,7 @@ public class LoyaltyCard {
         setBarcodeId(barcodeId);
         setBarcodeType(barcodeType);
         setBarcodeEncoding(barcodeEncoding);
+        setBarcodeErrorCorrectionLevel(barcodeErrorCorrectionLevel);
         setHeaderColor(headerColor);
         setStarStatus(starStatus);
         setLastUsed(lastUsed);
@@ -252,6 +262,10 @@ public class LoyaltyCard {
 
     public void setBarcodeEncoding(@NonNull Charset barcodeEncoding) {
         this.barcodeEncoding = barcodeEncoding;
+    }
+
+    public void setBarcodeErrorCorrectionLevel(@Nullable ErrorCorrectionLevel barcodeErrorCorrectionLevel) {
+        this.barcodeErrorCorrectionLevel = barcodeErrorCorrectionLevel;
     }
 
     public void setHeaderColor(@Nullable Integer headerColor) {
@@ -394,6 +408,11 @@ public class LoyaltyCard {
         } else if (requireFull) {
             throw new IllegalArgumentException("Missing key " + BUNDLE_LOYALTY_CARD_BARCODE_ENCODING);
         }
+        if (bundle.containsKey(BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL)) {
+            setBarcodeErrorCorrectionLevel(Utils.parseErrorCorrectionLevel(barcodeType, bundle.getString(BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL)));
+        } else if (requireFull) {
+            throw new IllegalArgumentException("Missing key " + BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL);
+        }
         if (bundle.containsKey(BUNDLE_LOYALTY_CARD_HEADER_COLOR)) {
             int tmpHeaderColor = bundle.getInt(BUNDLE_LOYALTY_CARD_HEADER_COLOR);
             setHeaderColor(tmpHeaderColor != -1 ? tmpHeaderColor : null);
@@ -480,6 +499,9 @@ public class LoyaltyCard {
         if (!exportIsLimited || exportLimit.contains(BUNDLE_LOYALTY_CARD_BARCODE_ENCODING)) {
             bundle.putString(BUNDLE_LOYALTY_CARD_BARCODE_ENCODING, barcodeEncoding.name());
         }
+        if (!exportIsLimited || exportLimit.contains(BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL)) {
+            bundle.putString(BUNDLE_LOYALTY_CARD_BARCODE_ERROR_CORRECTION_LEVEL, barcodeErrorCorrectionLevel != null ? barcodeErrorCorrectionLevel.name() : null);
+        }
         if (!exportIsLimited || exportLimit.contains(BUNDLE_LOYALTY_CARD_HEADER_COLOR)) {
             bundle.putInt(BUNDLE_LOYALTY_CARD_HEADER_COLOR, headerColor != null ? headerColor : -1);
         }
@@ -559,6 +581,8 @@ public class LoyaltyCard {
         CatimaBarcode barcodeType = !cursor.isNull(barcodeTypeColumn) ? CatimaBarcode.fromName(cursor.getString(barcodeTypeColumn)) : null;
         // barcodeEncoding
         Charset barcodeEncoding = Charset.forName(cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.LoyaltyCardDbIds.BARCODE_ENCODING)));
+        // barcodeErrorCorrectionLevel
+        ErrorCorrectionLevel barcodeErrorCorrectionLevel = Utils.parseErrorCorrectionLevel(barcodeType, cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.LoyaltyCardDbIds.BARCODE_ERROR_CORRECTION_LEVEL)));
         // headerColor
         int headerColorColumn = cursor.getColumnIndexOrThrow(DBHelper.LoyaltyCardDbIds.HEADER_COLOR);
         Integer headerColor = !cursor.isNull(headerColorColumn) ? cursor.getInt(headerColorColumn) : null;
@@ -585,6 +609,7 @@ public class LoyaltyCard {
                 barcodeId,
                 barcodeType,
                 barcodeEncoding,
+                barcodeErrorCorrectionLevel,
                 headerColor,
                 starStatus,
                 lastUsed,
@@ -615,12 +640,23 @@ public class LoyaltyCard {
                 Utils.equals(a.barcodeType == null ? null : a.barcodeType.format(),
                         b.barcodeType == null ? null : b.barcodeType.format()) && // nullable CatimaBarcode with no overridden .equals(), so we need to check .format()
                 a.barcodeEncoding.name().equals(b.barcodeEncoding.name()) && // non-nullable String
+                getEffectiveBarcodeErrorCorrectionLevel(a) == getEffectiveBarcodeErrorCorrectionLevel(b) && // nullable ErrorCorrectionLevel
                 Utils.equals(a.headerColor, b.headerColor) && // nullable Integer
                 a.starStatus == b.starStatus && // non-nullable int
                 a.archiveStatus == b.archiveStatus && // non-nullable int
                 nullableBitmapsEqual(a.getImageThumbnail(context), b.getImageThumbnail(context)) && // nullable Bitmap
                 nullableBitmapsEqual(a.getImageFront(context), b.getImageFront(context)) && // nullable Bitmap
                 nullableBitmapsEqual(a.getImageBack(context), b.getImageBack(context)); // nullable Bitmap
+    }
+
+    // Unknown means zxing's default (L) for QR codes, other formats don't use this value
+    @Nullable
+    private static ErrorCorrectionLevel getEffectiveBarcodeErrorCorrectionLevel(final LoyaltyCard card) {
+        if (card.barcodeType == null || card.barcodeType.format() != BarcodeFormat.QR_CODE) {
+            return null;
+        }
+
+        return card.barcodeErrorCorrectionLevel != null ? card.barcodeErrorCorrectionLevel : ErrorCorrectionLevel.L;
     }
 
     public static boolean nullableBitmapsEqual(@Nullable Bitmap a, @Nullable Bitmap b) {
@@ -641,7 +677,7 @@ public class LoyaltyCard {
     public String toString() {
         return String.format(
                 "LoyaltyCard{%n  id=%s,%n  store=%s,%n  note=%s,%n  validFrom=%s,%n  expiry=%s,%n"
-                        + "  balance=%s,%n  balanceType=%s,%n  cardId=%s,%n  barcodeId=%s,%n  barcodeType=%s,%n barcodeEncoding=%s,%n"
+                        + "  balance=%s,%n  balanceType=%s,%n  cardId=%s,%n  barcodeId=%s,%n  barcodeType=%s,%n barcodeEncoding=%s,%n  barcodeErrorCorrectionLevel=%s,%n"
                         + "  headerColor=%s,%n  starStatus=%s,%n  lastUsed=%s,%n  zoomLevel=%s,%n  zoomLevelWidth=%s,%n  archiveStatus=%s%n"
                         + "  imageThumbnail=%s,%n  imageThumbnailPath=%s,%n  imageFront=%s,%n  imageFrontPath=%s,%n  imageBack=%s,%n  imageBackPath=%s,%n}",
                 this.id,
@@ -655,6 +691,7 @@ public class LoyaltyCard {
                 this.barcodeId,
                 this.barcodeType != null ? this.barcodeType.format() : null,
                 this.barcodeEncoding.name(),
+                this.barcodeErrorCorrectionLevel,
                 this.headerColor,
                 this.starStatus,
                 this.lastUsed,

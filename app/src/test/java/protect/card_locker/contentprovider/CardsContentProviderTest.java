@@ -110,7 +110,7 @@ public class CardsContentProviderTest {
         final int archiveStatus = 1;
         long id = DBHelper.insertLoyaltyCard(
                 mDatabase, RuntimeEnvironment.getApplication(), store, note, validFrom, expiry, balance, balanceType,
-                cardId, barcodeId, barcodeType, barcodeEncoding, headerColor, starStatus, lastUsed,
+                cardId, barcodeId, barcodeType, barcodeEncoding, null, headerColor, starStatus, lastUsed,
                 archiveStatus
         );
         assertEquals("expect first card", 1, id);
@@ -275,7 +275,7 @@ public class CardsContentProviderTest {
             long id = DBHelper.insertLoyaltyCard(
                     mDatabase, RuntimeEnvironment.getApplication(), "store", "note", null, null,
                     new BigDecimal("0"), null, "cardId", null, null, StandardCharsets.UTF_8,
-                    null, 0, null, 0
+                    null, null, 0, null, 0
             );
             assertObserverNotified(changed, "observer notified after card insert");
 
@@ -296,7 +296,7 @@ public class CardsContentProviderTest {
         long id = DBHelper.insertLoyaltyCard(
                 mDatabase, RuntimeEnvironment.getApplication(), "store", "note", null, null,
                 new BigDecimal("0"), null, "cardId", null, null, StandardCharsets.UTF_8,
-                null, 0, null, 0
+                null, null, 0, null, 0
         );
 
         final AtomicBoolean changed = new AtomicBoolean(false);
@@ -340,7 +340,7 @@ public class CardsContentProviderTest {
         long cardId = DBHelper.insertLoyaltyCard(
                 mDatabase, RuntimeEnvironment.getApplication(), "store", "note", null, null,
                 new BigDecimal("0"), null, "cardId", null, null, StandardCharsets.UTF_8,
-                null, 0, null, 0
+                null, null, 0, null, 0
         );
         DBHelper.insertGroup(mDatabase, RuntimeEnvironment.getApplication(), "a group");
         List<Group> groups = new ArrayList<>();
@@ -370,7 +370,7 @@ public class CardsContentProviderTest {
                 DBHelper.insertLoyaltyCard(
                         mDatabase, RuntimeEnvironment.getApplication(), "store", "note", null, null,
                         new BigDecimal("0"), null, "cardId", null, null, StandardCharsets.UTF_8,
-                        null, 0, null, 0
+                        null, null, 0, null, 0
                 );
                 mDatabase.setTransactionSuccessful();
             } finally {

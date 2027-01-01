@@ -14,11 +14,13 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
 import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.common.StringUtils;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 
 import java.lang.ref.WeakReference;
 import java.nio.charset.Charset;
@@ -50,6 +52,8 @@ public class BarcodeImageWriterTask implements CompatCallable<Bitmap> {
     private String cardId;
     private final CatimaBarcode format;
     private final Charset encoding;
+    @Nullable
+    private final ErrorCorrectionLevel errorCorrectionLevel;
     private final int imageHeight;
     private final int imageWidth;
     private final int imagePadding;
@@ -59,7 +63,7 @@ public class BarcodeImageWriterTask implements CompatCallable<Bitmap> {
 
     public BarcodeImageWriterTask(
             Context context, ImageView imageView, String cardIdString,
-            CatimaBarcode barcodeFormat, @NonNull Charset barcodeEncoding, TextView textView,
+            CatimaBarcode barcodeFormat, @NonNull Charset barcodeEncoding, @Nullable ErrorCorrectionLevel barcodeErrorCorrectionLevel, TextView textView,
             boolean showFallback, BarcodeImageWriterResultCallback callback, boolean roundCornerPadding, boolean isFullscreen
     ) {
         mContext = context;
@@ -74,6 +78,7 @@ public class BarcodeImageWriterTask implements CompatCallable<Bitmap> {
         cardId = cardIdString;
         format = barcodeFormat;
         encoding = barcodeEncoding;
+        errorCorrectionLevel = barcodeErrorCorrectionLevel;
 
         int imageViewHeight = imageView.getHeight();
         int imageViewWidth = imageView.getWidth();
@@ -204,6 +209,11 @@ public class BarcodeImageWriterTask implements CompatCallable<Bitmap> {
             encodeHints.put(EncodeHintType.CHARACTER_SET, encoding);
         } else {
             Log.d(TAG, "Not passing encoding as encoding hint");
+        }
+
+        // Keep the error correction level of the original QR code, otherwise zxing defaults to L
+        if (format.format() == BarcodeFormat.QR_CODE && errorCorrectionLevel != null) {
+            encodeHints.put(EncodeHintType.ERROR_CORRECTION, errorCorrectionLevel);
         }
 
         BitMatrix bitMatrix;

@@ -81,6 +81,9 @@ class ListWidget : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val database = DBHelper(context).readableDatabase
 
+            // Create the base empty view
+            var views = RemoteViews(context.packageName, R.layout.list_widget_empty)
+
             // Get cards
             val order = Utils.getLoyaltyCardOrder(context);
             val orderDirection = Utils.getLoyaltyCardOrderDirection(context);
@@ -112,40 +115,37 @@ class ListWidget : AppWidgetProvider() {
             }
             loyaltyCardCursor.close()
 
-            // Calculate max bitmap size per card
-            val bitmapSizePerCard = calculateWidgetMemoryCapBytes(context) / loyaltyCards.size;
-
-            // Bind every card to cell in the grid
-            val remoteCollectionItemsBuilder = RemoteViewsCompat.RemoteCollectionItems.Builder()
-            for (loyaltyCard in loyaltyCards) {
-                remoteCollectionItemsBuilder.addItem(
-                    loyaltyCard.id.toLong(),
-                    createRemoteViews(
-                        context, loyaltyCard, bitmapSizePerCard, true
-                    )
-                )
-            }
-
-            // Add a fake card if too many cards
-            if (tooManyLoyaltyCards) {
-                remoteCollectionItemsBuilder.addItem(
-                    -1,
-                    createRemoteViews(
-                        context,
-                        LoyaltyCard().apply {
-                            store = context.getString(R.string.view_more)
-                        },
-                        bitmapSizePerCard,
-                        false
-                    )
-                )
-            }
-
-            // Create the base empty view
-            var views = RemoteViews(context.packageName, R.layout.list_widget_empty)
-
             if (loyaltyCards.isNotEmpty()) {
-                // If we have cards, create the list
+                // Calculate max bitmap size per card
+                val bitmapSizePerCard = calculateWidgetMemoryCapBytes(context) / loyaltyCards.size;
+
+                // Bind every card to cell in the grid
+                val remoteCollectionItemsBuilder = RemoteViewsCompat.RemoteCollectionItems.Builder()
+                for (loyaltyCard in loyaltyCards) {
+                    remoteCollectionItemsBuilder.addItem(
+                        loyaltyCard.id.toLong(),
+                        createRemoteViews(
+                            context, loyaltyCard, bitmapSizePerCard, true
+                        )
+                    )
+                }
+
+                // Add a fake card if too many cards
+                if (tooManyLoyaltyCards) {
+                    remoteCollectionItemsBuilder.addItem(
+                        -1,
+                        createRemoteViews(
+                            context,
+                            LoyaltyCard().apply {
+                                store = context.getString(R.string.view_more)
+                            },
+                            bitmapSizePerCard,
+                            false
+                        )
+                    )
+                }
+
+                // Create the list
                 views = RemoteViews(context.packageName, R.layout.list_widget)
                 val templateIntent = Intent(context, ListWidget::class.java).apply {
                     action = "${context.packageName}.${ITEM_CLICK}"

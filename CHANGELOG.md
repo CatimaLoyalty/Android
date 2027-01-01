@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (Android) - 1012
+## v2.46.2 (Android) - 1012 (2027-01-01)
 
 - Fix card not being removed from recently used when removing while viewing
 - Fix crash in list widget when user has no cards (regression in 2.46.1)
